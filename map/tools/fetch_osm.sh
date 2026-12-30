@@ -36,5 +36,9 @@ for t in pos:10.628,-61.575,10.718,-61.470 sf:10.232,-61.496,10.332,-61.418 pf:1
   fi
   q ${n}_places "${H}(nwr[name][amenity]($B);nwr[name][shop]($B);nwr[name][tourism]($B);nwr[name][historic]($B);nwr[name][leisure]($B);nwr[name][office]($B);nwr[name][man_made]($B);nwr[name][natural]($B);nwr[name][public_transport]($B);node[highway=bus_stop]($B););out center tags;"
 done
+# Extra places from Overture Maps (needs: pip install overturemaps).
+for t in pos:-61.575,10.628,-61.470,10.718 sf:-61.496,10.232,-61.418,10.332 pf:-61.718,10.138,-61.622,10.208; do
+  overturemaps download --bbox="${t#*:}" -f geojson --type=place -o "${t%%:*}_overture.geojson" || exit 1
+done
 q transit "${H}(rel[route~\"^(bus|ferry|share_taxi)\$\"](10.0,-62.0,10.9,-60.85);way[route=ferry](10.0,-62.0,11.4,-60.4););out geom;"
 q infra "${H}(way[man_made=pipeline](10.0,-62.0,10.9,-60.85);way[power=line](10.0,-62.0,10.9,-60.85);way[landuse=industrial](10.0,-62.0,10.9,-60.85);nwr[power=plant](10.0,-62.0,10.9,-60.85);nwr[amenity~\"^(hospital|university|ferry_terminal|bus_station)\$\"](10.0,-62.0,10.9,-60.85););out geom;"

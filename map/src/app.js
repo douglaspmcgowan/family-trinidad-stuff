@@ -216,7 +216,7 @@ function renderPanel() {
     const keys = Object.keys(TOWN_INFO), n = (k, c) => POIS.filter(p => p.town.key === k && p.cat === c).length;
     body.appendChild(el('table', 'compare', `<thead><tr><th>Mapped places</th>${keys.map(k => `<th>${TOWN_INFO[k].short}</th>`).join('')}</tr></thead><tbody>` +
       DATA.cats.filter(c => keys.some(k => n(k, c))).map(c => `<tr><th>${CAT_INFO[c][0]}</th>${keys.map(k => `<td>${n(k, c)}</td>`).join('')}</tr>`).join('') + '</tbody>'));
-    body.appendChild(el('p', 'note', 'Counts of named places in OpenStreetMap. A low number can mean less mapping, not fewer places.'));
+    body.appendChild(el('p', 'note', 'Counts of places listed in OpenStreetMap and Overture Maps. A low number can mean less mapping, not fewer places.'));
     sub('Fourteen regions');
     body.appendChild(chips(REGION_LIST.map((r, i) => [r.name, { type: 'region', i }, r.info.color])));
     sub('Sights');
@@ -280,7 +280,7 @@ function renderPanel() {
   } else if (sel.type === 'poi') {
     const p = sel.item, k = HOOD_LIST.indexOf(p.hood); crumbs.push(townCrumb(p.town), [p.hood.info.name, { type: 'hood', i: k }], [p.name, sel]);
     head(CAT_INFO[p.cat][0] + ' \u00b7 ' + p.hood.info.name, escapeHTML(p.name));
-    if (p.blurb) para(escapeHTML(p.blurb)); else para('A named place from OpenStreetMap. No description yet.');
+    if (p.blurb) para(escapeHTML(p.blurb)); else para('A place listed in open map data. No description yet.');
     if (p.when) { sub('Usually busiest'); para(escapeHTML(p.when)); }
     if (p.source) { const a = el('a', 'source', 'Where this note comes from'); a.href = p.source; a.target = '_blank'; a.rel = 'noopener'; body.appendChild(a); }
     sub('Nearby');

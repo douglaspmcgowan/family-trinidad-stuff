@@ -5,6 +5,7 @@ World units are kilometres east (x) and south (y) of ORIGIN.
 """
 import base64, json, math, os, sys
 import numpy as np
+from shapely.prepared import prep
 from PIL import Image
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import linemerge, polygonize, unary_union, voronoi_diagram
@@ -255,6 +256,44 @@ def category(t):
         return "shop"
     return None
 
+# Overture Maps places (open licence) fill in what OpenStreetMap lacks. Only kinds someone would look for;
+# services run from people's homes (beauty, repairs, professional) are left out.
+OVERTURE = {
+    "food": "restaurant casual_eatery fast_food_restaurant cafe coffee_shop food_and_drink",
+    "night": "bar lounge music_venue",
+    "shop": "shopping fashion_and_apparel_store hardware_home_and_garden_store food_and_beverage_store electronics_store "
+            "flowers_and_gifts_store department_store convenience_store farmers_market specialty_store vehicle_parts_store "
+            "sporting_goods_store books_music_and_video_store",
+    "culture": "library community_center event_venue",
+    "worship": "christian_place_of_worship hindu_place_of_worship muslim_place_of_worship religious_organization",
+    "school": "place_of_learning preschool elementary_school high_school specialty_school college_university",
+    "health": "hospital outpatient_care_facility dental_clinic pharmacy_and_drug_store health_care",
+    "sport": "sport_or_fitness_facility gym swimming_pool stadium_arena sport_or_recreation_club",
+    "nature": "beach park",
+    "transport": "pier travel_and_transportation",
+    "money": "bank_or_credit_union",
+    "civic": "government_office government_department courthouse",
+    "history": "historic_site",
+    "stay": "hotel lodging",
+    "industry": "manufacturer",
+}
+OVERTURE = {kind: cat for cat, kinds in OVERTURE.items() for kind in kinds.split()}
+
+def overture(key):
+    path = f"{RAW}/{key}_overture.geojson"
+    if not os.path.exists(path):
+        return []
+    with open(path) as fh:
+        features = json.load(fh)["features"]
+    least = 0.6 if key == "pf" else 0.77   # the thin town takes more; the busy ones only surer listings
+    out = []
+    for f in sorted(features, key=lambda f: -(f["properties"].get("confidence") or 0)):
+        p = f["properties"]
+        cat, name = OVERTURE.get(p.get("basic_category")), (p.get("names") or {}).get("primary")
+        if cat and name and 2 < len(name) <= 60 and (p.get("confidence") or 0) >= least:
+            out.append((cat, name.strip(), *xy(*f["geometry"]["coordinates"])))
+    return out
+
 def norm(s):
     s = s.lower().replace("&", "and").replace("saint ", "st ")
     s = "".join(ch if ch.isalnum() else " " for ch in s)
@@ -441,6 +480,21 @@ def build_town(key, cfg):
         note = notes.get(norm(name))
         if note:
             used.add(norm(name))
+            entry += [note["blurb"], note.get("when") or "", note.get("source") or ""]
+        pois.append(entry)
+
+    on_land = prep(town_land)
+    for cat, name, x, y in overture(key):
+        if not on_land.contains(Point(x, y)):
+            continue
+        n = norm(name)
+        if not n or any((nm in n or n in nm) and abs(a - x) + abs(b - y) < 0.25 for nm, a, b in seen if len(nm) > 3 or nm == n):
+            continue
+        seen.append((n, x, y))
+        entry = [CATS.index(cat), round(x, 3), round(y, 3), name, nearest(x, y)]
+        note = notes.get(n)
+        if note and n not in used:
+            used.add(n)
             entry += [note["blurb"], note.get("when") or "", note.get("source") or ""]
         pois.append(entry)
 

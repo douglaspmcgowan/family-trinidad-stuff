@@ -39,9 +39,9 @@ python3 tools/build_data.py /tmp/raw
 - Traffic, boats, birds and connection arcs are illustrative.
 - "Busy by the hour" is a typical pattern for each kind of place, not measured crowds.
 - Walking and driving times are estimates from mapped streets: no traffic, hills or one-way rules.
-- Place counts reflect what OpenStreetMap has mapped; Point Fortin is thinly mapped.
+- Place counts reflect what OpenStreetMap and Overture Maps list; Point Fortin is thinner than the others. Overture listings are unverified and may be closed or misplaced.
 - Research notes were gathered by AI helpers from public web pages. Place notes and "what people do" lists were then checked by AI against their source page; town introductions, neighbourhood blurbs and transport notes were only partly checked. No Google Maps data is used.
 
 ## Sources
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Elevation: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Some descriptions adapted from Wikipedia (CC BY-SA); each researched note records its source page. [three.js](https://threejs.org) (MIT); Fraunces and Figtree fonts (OFL); licences in `vendor/`.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL); more places from the [Overture Maps Foundation](https://overturemaps.org) (CDLA Permissive 2.0, Apache 2.0, CC0). Elevation: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Some descriptions adapted from Wikipedia (CC BY-SA); each researched note records its source page. [three.js](https://threejs.org) (MIT); Fraunces and Figtree fonts (OFL); licences in `vendor/`.
