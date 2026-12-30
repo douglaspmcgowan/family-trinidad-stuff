@@ -136,7 +136,7 @@
  },
  {
   "id": "stollmeyer",
-  "osm": "Stollmeyer’s Castle",
+  "osm": "Stollmeyer\u2019s Castle",
   "name": "Stollmeyer's Castle",
   "hood": "stclair",
   "model": "castle",
@@ -287,7 +287,7 @@
   "hood": "sfdowntown",
   "model": "hall",
   "tier": 1,
-  "text": "The city corporation’s home on Harris Promenade."
+  "text": "The city corporation\u2019s home on Harris Promenade."
  },
  {
   "town": "sf",
@@ -347,7 +347,7 @@
   "hood": "sfdowntown",
   "model": "stadium",
   "tier": 2,
-  "text": "The city’s big sports and event ground."
+  "text": "The city\u2019s big sports and event ground."
  },
  {
   "town": "sf",
@@ -377,7 +377,7 @@
   "hood": "tarodale",
   "model": "stadium",
   "tier": 1,
-  "text": "The south’s main cricket stadium, opened in 2017."
+  "text": "The south\u2019s main cricket stadium, opened in 2017."
  },
  {
   "town": "sf",
@@ -397,7 +397,7 @@
   "hood": "gulfview",
   "model": "white",
   "tier": 2,
-  "text": "The south’s best-known mall."
+  "text": "The south\u2019s best-known mall."
  },
  {
   "town": "sf",
@@ -408,5 +408,135 @@
   "model": "white",
   "tier": 2,
   "text": "Shopping and cinema complex beside the highway."
+ },
+ {
+  "town": "pf",
+  "id": "pfhospital",
+  "osm": "Point Fortin Area Hospital",
+  "name": "Point Fortin Area Hospital",
+  "hood": "cliftonhill",
+  "model": "white",
+  "tier": 0,
+  "text": "The area hospital that serves the borough."
+ },
+ {
+  "town": "pf",
+  "id": "pfmarket",
+  "osm": "Point Fortin Market Square",
+  "name": "Market Square",
+  "hood": "pfcentre",
+  "model": "square",
+  "tier": 0,
+  "text": "The town-centre market square."
+ },
+ {
+  "town": "pf",
+  "id": "pfcorp",
+  "osm": "Point Fortin Borough Corportation",
+  "name": "Borough Corporation",
+  "hood": "pfcentre",
+  "model": "hall",
+  "tier": 1,
+  "text": "Offices of the borough council."
+ },
+ {
+  "town": "pf",
+  "id": "pfmahaica",
+  "osm": "Mahaica Oval",
+  "name": "Mahaica Oval",
+  "hood": "pfcentre",
+  "model": "stadium",
+  "tier": 0,
+  "text": "Recreation ground listed by the Borough Corporation."
+ },
+ {
+  "town": "pf",
+  "id": "pfsporting",
+  "osm": "Point Fortin Sporting Complex",
+  "name": "Sporting Complex",
+  "hood": "egypt",
+  "model": "stadium",
+  "tier": 2,
+  "text": "The sports centre in town."
+ },
+ {
+  "town": "pf",
+  "id": "pflibrary",
+  "osm": "Point Fortin Library",
+  "name": "Point Fortin Library",
+  "hood": "pfcentre",
+  "model": "hall",
+  "tier": 2,
+  "text": "The public library."
+ },
+ {
+  "town": "pf",
+  "id": "pfholyfamily",
+  "osm": "Holy Family RC Church",
+  "name": "Holy Family RC Church",
+  "hood": "capdeville",
+  "model": "church",
+  "tier": 2,
+  "text": "A Roman Catholic church."
+ },
+ {
+  "town": "pf",
+  "id": "pfmandir",
+  "osm": "Cap De Ville Hindu Temple",
+  "name": "Cap-de-Ville Hindu Temple",
+  "hood": "capdeville",
+  "model": "mandir",
+  "tier": 2,
+  "text": "A Hindu temple at Cap-de-Ville."
+ },
+ {
+  "town": "pf",
+  "id": "pfclifton",
+  "osm": "Clifton Hill Savannah",
+  "name": "Clifton Hill Savannah",
+  "hood": "cliftonhill",
+  "model": "savannah",
+  "tier": 2,
+  "text": "Open green space at Clifton Hill."
+ },
+ {
+  "town": "pf",
+  "id": "pfguapo",
+  "osm": "Guapo Beach Facilities",
+  "name": "Guapo Beach",
+  "hood": "cliftonhill",
+  "model": "palms",
+  "tier": 1,
+  "text": "Beach facilities on Guapo Bay."
+ },
+ {
+  "town": "pf",
+  "id": "pfaustin",
+  "osm": "Austin Lyons Park",
+  "name": "Austin Lyons Park",
+  "hood": "pfcentre",
+  "model": "trees",
+  "tier": 3,
+  "text": "A neighbourhood park."
+ },
+ {
+  "town": "pf",
+  "id": "pfcoronation",
+  "osm": "Coronation Park",
+  "name": "Coronation Park",
+  "hood": "egypt",
+  "model": "trees",
+  "tier": 3,
+  "text": "A neighbourhood park."
+ },
+ {
+  "town": "pf",
+  "id": "pfsecondary",
+  "osm": "Point Fortin Senior Comprehensive School",
+  "name": "Senior Comprehensive School",
+  "hood": "egypt",
+  "model": "white",
+  "tier": 3,
+  "text": "A secondary school in the borough."
  }
 ]
