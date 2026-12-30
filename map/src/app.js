@@ -1,0 +1,676 @@
+/* Camera, input, labels, panels and the render loop. */
+const $ = s => document.querySelector(s);
+const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const view = { x: 0, z: 0, d: 420, yaw: -.6, pitch: 1.3 };
+let flight = null, velocity = { x: 0, z: 0 }, hour = 9, targetHour = null;
+let sel = { type: 'island' }, hoverId = 0, activeFlow = null, flowGroup = null, tour = null, showAreas = true;
+let renderer, scene, camera, sun, hemi, isleMat, cityMat, cityGroup, W = 1, H = 1, pad = { r: 0, b: 0 };
+const movers = [], labels = [];
+
+/* ---------- views ---------- */
+const HOME = () => ({ x: W < H ? -16 : -4, z: 2, d: W < H ? 205 : 148, yaw: 0, pitch: 1.0 });
+const CITY_VIEW = () => { const [x, z] = toXZ(10.6655, -61.520); return { x, z, d: 6.6, yaw: -.22, pitch: .7 }; };
+function fit() {
+  // narrow free space needs the camera further back
+  const aspect = (W - pad.r) / Math.max(1, H - pad.b);
+  return clamp(Math.pow(1.35 / aspect, .86), .9, 2.8);
+}
+function fly(to, ms) {
+  const from = { ...view };
+  const end = { ...from, ...to };
+  end.yaw = from.yaw + Math.atan2(Math.sin(end.yaw - from.yaw), Math.cos(end.yaw - from.yaw));
+  const span = Math.hypot(end.x - from.x, end.z - from.z);
+  const lift = Math.max(0, Math.log(Math.max(.1, span * .9)) - Math.max(Math.log(from.d), Math.log(end.d)));
+  const dur = CALM ? 1 : ms || clamp(1100 + Math.abs(Math.log(end.d / from.d)) * 420 + span * 7, 900, 3600);
+  flight = { from, end, lift, dur, t: 0 };
+  velocity.x = velocity.z = 0;
+}
+function stepFlight(dt) {
+  if (!flight) return;
+  flight.t = Math.min(1, flight.t + dt * 1000 / flight.dur);
+  const t = flight.t, e = t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, { from, end } = flight;
+  for (const k of ['x', 'z', 'yaw', 'pitch']) view[k] = from[k] + (end[k] - from[k]) * e;
+  view.d = Math.exp(Math.log(from.d) + (Math.log(end.d) - Math.log(from.d)) * e + Math.sin(Math.PI * e) * flight.lift);
+  if (t >= 1) flight = null;
+}
+function frameRings(rings, extra) {
+  const pts = rings.flat(), xs = pts.map(p => p[0]), zs = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
+  return { x: (x0 + x1) / 2, z: (z0 + z1) / 2, d: Math.max(x1 - x0, (z1 - z0) * 1.4) * (extra || 1.5) };
+}
+function level() {
+  const inCity = CITY.has(view.x, view.z);
+  if (inCity && view.d < 1.6) return 2;
+  if (inCity && view.d < 20) return 1;
+  return 0;
+}
+
+/* ---------- projection and picking ---------- */
+const v3 = new THREE.Vector3();
+function placeCamera() {
+  const d = view.d * fit(), ty = view.x === undefined ? 0 : heightAt(view.x, view.z) * .7;
+  const c = Math.cos(view.pitch);
+  camera.position.set(view.x + Math.sin(view.yaw) * c * d, ty + Math.sin(view.pitch) * d, view.z + Math.cos(view.yaw) * c * d);
+  const floor = heightAt(camera.position.x, camera.position.z) + .12 * Math.min(1, view.d);
+  if (camera.position.y < floor) camera.position.y = floor;
+  camera.lookAt(view.x, ty, view.z);
+  camera.near = Math.max(.01, d * .03); camera.far = d * 6 + 2400;
+  camera.setViewOffset(W, H, pad.r / 2, pad.b / 2, W, H);
+  camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+  SHARED.camDist.value = d;
+}
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function rayAt(px, py) { ndc.set(px / W * 2 - 1, -(py / H) * 2 + 1); ray.setFromCamera(ndc, camera); return ray.ray; }
+function planeHit(px, py, y) {
+  const r = rayAt(px, py), t = (y - r.origin.y) / r.direction.y;
+  return t > 0 && isFinite(t) ? [r.origin.x + r.direction.x * t, r.origin.z + r.direction.z * t] : null;
+}
+function groundHit(px, py) {
+  const r = rayAt(px, py);
+  let t = 0;
+  for (let i = 0; i < 400; i++) {
+    const x = r.origin.x + r.direction.x * t, y = r.origin.y + r.direction.y * t, z = r.origin.z + r.direction.z * t;
+    const gap = y - heightAt(x, z);
+    if (gap < .004) return [x, z];
+    t += Math.max(.003, gap * .45);
+    if (t > 2000 || (y < 0 && r.direction.y < 0)) return [x, z];
+  }
+  return null;
+}
+function areaAt(px, py) {
+  const p = groundHit(px, py);
+  if (!p) return null;
+  if (level() > 0) { const i = findArea(HOOD_LIST, ...p); if (i >= 0) return { type: 'hood', i }; }
+  const i = findArea(REGION_LIST, ...p);
+  return i >= 0 && level() === 0 ? { type: 'region', i } : null;
+}
+
+/* ---------- selection and panel ---------- */
+const hoodIndex = id => HOOD_LIST.findIndex(h => h.id === id);
+function select(next, noFly) {
+  sel = next;
+  if (next.type === 'island' && !noFly) fly(HOME());
+  if (next.type === 'city' && !noFly) fly(CITY_VIEW());
+  if (next.type === 'region' && !noFly) {
+    const r = REGION_LIST[next.i];
+    if (r.info.key === 'port-of-spain') fly(CITY_VIEW()); else fly({ ...frameRings(r.rings, 1.5), pitch: .8, yaw: 0 });
+  }
+  if (next.type === 'hood' && !noFly) {
+    const h = HOOD_LIST[next.i], f = frameRings(h.rings, 1.7);
+    fly({ ...f, d: clamp(f.d, 1.2, 4), pitch: .66, yaw: view.yaw });
+  }
+  if ((next.type === 'landmark' || next.type === 'sight') && !noFly) {
+    const s = next.item;
+    fly({ x: s.x, z: s.z, d: next.type === 'landmark' ? (s.id === 'savannah' ? 2 : .75) : 9, pitch: next.type === 'landmark' ? .92 : .55, yaw: view.yaw + .4 });
+  }
+  if (next.type !== 'flows') clearFlow();
+  renderPanel();
+  const hash = next.type === 'island' ? 'island' : next.type === 'city' ? 'port-of-spain' :
+    next.type === 'region' ? 'region-' + REGION_LIST[next.i].info.key : next.type === 'hood' ? 'hood-' + HOOD_LIST[next.i].id :
+    next.type === 'landmark' ? 'place-' + next.item.id : next.type === 'flows' ? 'connections' : '';
+  if (hash) try { history.replaceState(null, '', '#' + hash); } catch (e) { /* sandboxed */ }
+}
+function fromHash() {
+  const h = location.hash.slice(1);
+  if (h === 'port-of-spain') return { type: 'city' };
+  if (h === 'connections') return { type: 'flows' };
+  if (h.startsWith('region-')) { const i = REGION_LIST.findIndex(r => r.info.key === h.slice(7)); if (i >= 0) return { type: 'region', i }; }
+  if (h.startsWith('hood-')) { const i = hoodIndex(h.slice(5)); if (i >= 0) return { type: 'hood', i }; }
+  if (h.startsWith('place-')) { const item = LANDMARKS.find(l => l.id === h.slice(6)); if (item) return { type: 'landmark', item }; }
+  return null;
+}
+
+/* A small drawn scene for what each kind of place looks like. */
+function vignette(kind, accent) {
+  const sky = { beach: ['#8fd8ff', '#ffe9c2'], swamp: ['#ff8f6b', '#ffd39a'], temple: ['#ffb27a', '#ffe7b8'], derrick: ['#7b6aa8', '#ffc08a'], pan: ['#3b2f6b', '#ff8a6b'] }[kind] || ['#7ec8f0', '#fdeccb'];
+  let s = `<svg viewBox="0 0 320 130" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Illustration"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="320" height="130" fill="url(#sk)"/><circle class="v-sun" cx="248" cy="38" r="17" fill="#fff3c4"/>`;
+  s += '<path d="M0 82 Q50 34 100 66 T200 52 T320 68 V130 H0Z" fill="#5d9a86" opacity=".75"/><path d="M0 94 Q70 58 150 86 T320 82 V130 H0Z" fill="#3e7f5c"/>';
+  const ground = c => `<rect y="102" width="320" height="28" fill="${c}"/>`;
+  const rect = (x, y, w, h, c) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+  const palmS = (x, y, k) => `<g class="v-sway" style="transform-origin:${x}px ${y}px"><path d="M${x} ${y} q${4 * k} -${22 * k} ${1 * k} -${40 * k}" stroke="#6d4c35" stroke-width="${3 * k}" fill="none"/>` +
+    [[-22, 4], [-17, -10], [2, -15], [19, -8], [22, 7]].map(([dx, dy]) => `<path d="M${x + k} ${y - 40 * k} q${dx * k * .6} ${(dy - 8) * k} ${dx * k} ${dy * k}" stroke="#1f7a45" stroke-width="${4 * k}" stroke-linecap="round" fill="none"/>`).join('') + '</g>';
+  const hut = (x, y, w, h, wall, roof) => rect(x, y - h, w, h, wall) + `<path d="M${x - 4} ${y - h} L${x + w / 2} ${y - h - w * .42} L${x + w + 4} ${y - h}Z" fill="${roof}"/>` + rect(x + w * .2, y - h * .7, w * .2, h * .35, '#2e4a62') + rect(x + w * .62, y - h * .62, w * .18, h * .62, '#6d4c35');
+  const roofs = ['#e76f51', '#2a9d8f', '#e9c46a', '#d62828', '#8ecae6', '#ff7aa2'];
+  switch (kind) {
+    case 'towers': s += ground('#1f6f8b') + [[30, 40, 26], [62, 26, 22], [90, 20, 22], [120, 56, 30], [156, 46, 20], [182, 64, 34], [222, 54, 24], [252, 72, 36]].map(([x, y, w], i) => rect(x, y, w, 104 - y, i % 2 ? '#dbe7ee' : '#8fbcd4') + Array.from({ length: Math.floor((96 - y) / 8) }, (_, k) => rect(x + 3, y + 5 + k * 8, w - 6, 3, '#35627e')).join('')).join(''); break;
+    case 'gingerbread': s += ground('#c9a46a') + [16, 86, 156, 226].map((x, i) => hut(x, 108, 56, 34, ['#fff1d6', '#bfe8df', '#ffd5c2', '#d9d0ff'][i], roofs[i]) + Array.from({ length: 9 }, (_, k) => `<circle cx="${x + 2 + k * 6.6}" cy="76" r="3" fill="#fff"/>`).join('')).join(''); break;
+    case 'pan': s += ground('#2b2350') + Array.from({ length: 34 }, (_, i) => hut(4 + (i % 12) * 27 + (i % 24 > 11 ? 13 : 0), 66 + Math.floor(i / 12) * 14, 17, 10, roofs[(i * 5) % 6], '#f1faee')).join('') + [90, 160, 230].map((x, i) => `<ellipse cx="${x}" cy="${112 - i % 2 * 4}" rx="28" ry="9" fill="#dfe7f2"/><path d="M${x - 28} ${112 - i % 2 * 4} v12 a28 9 0 0 0 56 0 v-12" fill="#8c9bb3"/><ellipse cx="${x - 8}" cy="${111 - i % 2 * 4}" rx="7" ry="3" fill="#aab8cc"/><ellipse cx="${x + 10}" cy="${113 - i % 2 * 4}" rx="6" ry="2.6" fill="#aab8cc"/>`).join(''); break;
+    case 'savannah': s += ground('#7ebd3f') + [20, 58, 262, 300].map((x, i) => `<rect x="${x - 2}" y="82" width="4" height="24" fill="#6d4c35"/><circle cx="${x}" cy="76" r="${18 + i % 2 * 4}" fill="${i % 2 ? '#ffd60a' : '#ff8fab'}"/>`).join('') + '<ellipse cx="165" cy="115" rx="92" ry="9" fill="none" stroke="#d9b877" stroke-width="4"/>' + palmS(110, 106, .8) + palmS(214, 108, .9); break;
+    case 'mansion': s += ground('#6fae47') + hut(60, 108, 70, 38, '#efe3cb', '#8d4b3a') + hut(168, 108, 84, 44, '#d8cdb8', '#5c5560') + rect(156, 50, 18, 58, '#c7baa4') + '<path d="M153 50 L165 24 L177 50Z" fill="#5c5560"/>' + palmS(34, 110, 1) + palmS(284, 112, 1.1); break;
+    case 'temple': s += ground('#2f8f8a') + rect(96, 84, 128, 22, '#fff4dc') + [[118, 16], [160, 25], [202, 16]].map(([x, r]) => `<path d="M${x - r} 84 Q${x - r} ${84 - r * 1.7} ${x} ${84 - r * 2} Q${x + r} ${84 - r * 1.7} ${x + r} 84Z" fill="#ffb020"/><rect x="${x - 1}" y="${74 - r * 2}" width="2" height="12" fill="#c0392b"/><path d="M${x} ${74 - r * 2} l12 4 -12 4Z" fill="#e4572e"/>`).join('') + [106, 134, 162, 190].map(x => rect(x, 90, 14, 16, '#b4503a')).join(''); break;
+    case 'church': s += ground('#8fb35a') + hut(110, 108, 100, 42, '#e9d3ad', '#8d4b3a') + [98, 196].map(x => rect(x, 40, 26, 68, '#dcc298') + `<path d="M${x - 2} 40 L${x + 13} 10 L${x + 28} 40Z" fill="#8d4b3a"/>`).join('') + palmS(52, 110, 1); break;
+    case 'derrick': s += ground('#3b3330') + [50, 128, 250].map((x, i) => `<path d="M${x} 108 L${x + 16} ${40 + i * 8} L${x + 32} 108 M${x + 5} 90 H${x + 27} M${x + 9} 72 H${x + 23} M${x + 5} 90 L${x + 23} 72" stroke="#2b2230" stroke-width="3" fill="none"/>`).join('') + [178, 204].map(x => rect(x, 78, 22, 30, '#cfd2d6')).join('') + rect(232, 56, 7, 52, '#b4503a') + '<circle class="v-puff" cx="236" cy="48" r="8" fill="#fff" opacity=".6"/>'; break;
+    case 'fields': s += ground('#b9a94e') + Array.from({ length: 9 }, (_, i) => `<path d="M${-40 + i * 45} 130 L${130 + i * 8} 98" stroke="${i % 2 ? '#5e8f3a' : '#d9c46a'}" stroke-width="7"/>`).join('') + hut(228, 104, 34, 20, '#fff1d6', '#b4503a') + palmS(52, 106, .9); break;
+    case 'beach': s += '<rect y="88" width="320" height="42" fill="#1fa9b8"/><path class="v-wave" d="M0 98 q20 -7 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/><path d="M0 130 V112 Q110 92 320 122 V130Z" fill="#f4d9a0"/>' + palmS(44, 116, 1.3) + palmS(84, 118, 1); break;
+    case 'swamp': s += '<rect y="90" width="320" height="40" fill="#2f6f6a"/>' + Array.from({ length: 16 }, (_, i) => `<ellipse cx="${i * 22}" cy="${92 + (i % 3) * 3}" rx="18" ry="${10 + i % 4}" fill="#205c45"/>`).join('') + [[70, 38], [96, 50], [118, 34], [146, 46], [180, 30], [206, 44]].map(([x, y]) => `<path class="v-bird" d="M${x} ${y} q7 -8 12 0 q5 -8 12 0" stroke="#da1f30" stroke-width="3.4" fill="none" stroke-linecap="round"/>`).join(''); break;
+    case 'harbour': s += ground('#1c6f8f') + [20, 54, 88, 122].map((x, i) => hut(x, 90 - i % 2 * 6, 28, 18, '#f4e6cf', roofs[i])).join('') + '<path d="M168 106 h110 l-14 18 h-86Z" fill="#7a2e24"/>' + rect(182, 92, 56, 14, '#e9c46a') + rect(246, 86, 20, 20, '#fff'); break;
+    case 'yachts': s += ground('#168aad') + [60, 140, 220].map((x, i) => `<path d="M${x - 24} 108 h50 l-9 11 h-33Z" fill="#fff"/><path d="M${x} ${44 + i * 8} V106 H${x + 30}Z" fill="${['#fff8e7', '#e4572e', '#fff8e7'][i]}"/>`).join(''); break;
+    case 'market': s += ground('#b08968') + [16, 90, 164, 238].map((x, i) => rect(x, 84, 62, 24, '#6d4c35') + `<path d="M${x - 4} 68 h70 l-6 18 h-58Z" fill="${roofs[i]}"/>` + Array.from({ length: 6 }, (_, k) => `<circle cx="${x + 8 + k * 9}" cy="86" r="5" fill="${['#ffb703', '#d62828', '#70e000'][(i + k) % 3]}"/>`).join('')).join(''); break;
+    case 'stadium': s += ground('#6fae47') + '<ellipse cx="160" cy="96" rx="112" ry="30" fill="#e8e3da"/><ellipse cx="160" cy="98" rx="84" ry="18" fill="#4f9a3e"/>' + [56, 264].map(x => rect(x - 1, 36, 3, 56, '#6b7780') + rect(x - 9, 30, 19, 9, '#fff')).join(''); break;
+    case 'fort': s += ground('#1f6f8b') + '<path d="M40 130 L106 66 H214 L282 130Z" fill="#4c7a45"/>' + rect(112, 56, 96, 20, '#8f8878') + Array.from({ length: 8 }, (_, i) => rect(112 + i * 13, 50, 7, 8, '#8f8878')).join('') + hut(142, 56, 36, 16, '#f3ead8', '#a63a28') + rect(199, 18, 2, 34, '#fff') + '<path d="M201 18 h22 v13 h-22Z" fill="#da1f30"/>'; break;
+    default: s += '<path d="M0 108 Q80 62 170 102 T320 96 V130 H0Z" fill="#2c6b43"/>' + [44, 96, 222].map((x, i) => hut(x, 112 - i * 4, 30, 18, '#f4e6cf', roofs[i])).join('') + palmS(168, 110, 1);
+  }
+  return s + `<rect y="127" width="320" height="3" fill="${accent}"/></svg>`;
+}
+
+function chips(items) {
+  const wrap = el('div', 'chips');
+  items.forEach(([label, next, color]) => {
+    const b = el('button', 'chip', label); b.type = 'button';
+    if (color) b.style.setProperty('--c', color);
+    b.onclick = () => { stopTour(); select(next); };
+    wrap.appendChild(b);
+  });
+  return wrap;
+}
+function renderPanel() {
+  const body = $('#panel-body'); body.innerHTML = ''; body.scrollTop = 0;
+  const art = (kind, color) => { const f = el('figure', 'art', vignette(kind, color)); body.appendChild(f); };
+  const head = (kicker, title, mood) => { body.appendChild(el('p', 'kicker', kicker)); body.appendChild(el('h2', null, title)); if (mood) body.appendChild(el('p', 'mood', mood)); };
+  const para = t => body.appendChild(el('p', null, t));
+  const sub = t => body.appendChild(el('h3', null, t));
+  const list = items => { const u = el('ul', 'links'); items.forEach(t => u.appendChild(el('li', null, t))); body.appendChild(u); };
+  const crumbs = [['Trinidad', { type: 'island' }]];
+
+  if (sel.type === 'island') {
+    art('beach', '#da1f30');
+    head('The island', 'Trinidad', 'Mountains in the north, a wide working plain, energy and farms in the south.');
+    para('The southern of the two islands of Trinidad and Tobago, a few kilometres off Venezuela. Pick a region on the map or below, or head straight into the capital.');
+    const go = el('button', 'primary', 'Explore Port of Spain'); go.onclick = () => { stopTour(); select({ type: 'city' }); }; body.appendChild(go);
+    sub('Fourteen regions');
+    body.appendChild(chips(REGION_LIST.map((r, i) => [r.name, { type: 'region', i }, r.info.color])));
+    sub('Sights');
+    body.appendChild(chips(SIGHT_ITEMS.map(s => [s.name, { type: 'sight', item: s }])));
+  } else if (sel.type === 'city') {
+    crumbs.push(['Port of Spain', sel]);
+    art('towers', '#e4572e');
+    head('The capital', 'Port of Spain', 'Grid downtown, gingerbread west, pan and bright houses east, green in the middle.');
+    para('It grew from the foot of the Laventille hills: a Spanish grid by the water, then suburbs spreading west and north around the Savannah, and up the valleys and hills.');
+    sub('Neighbourhoods');
+    body.appendChild(chips(HOOD_LIST.map((h, i) => [h.info.name, { type: 'hood', i }, h.info.color])));
+    sub('How the city fits together');
+    list(['Downtown is where people work and change buses.', 'Woodbrook and St. James take over after dark.', 'The Savannah separates the grand west from the hillside east.', 'Laventille, Belmont and Gonzales gave the city its music and mas.']);
+    sub('Landmarks');
+    body.appendChild(chips(LANDMARKS.filter(l => l.tier < 2).map(l => [l.name, { type: 'landmark', item: l }])));
+    body.appendChild(el('p', 'note', 'Neighbourhood edges are drawn by this map as a guide; they are not official boundaries.'));
+  } else if (sel.type === 'region') {
+    const r = REGION_LIST[sel.i], i = r.info; crumbs.push([r.name, sel]);
+    art(i.art, i.color);
+    head(i.tag, r.name, i.mood); para(i.text);
+    body.appendChild(el('dl', 'facts', `<div><dt>Main centre</dt><dd>${i.seat}</dd></div><div><dt>Mapped area</dt><dd>about ${r.area.toLocaleString('en')} km\u00b2</dd></div>`));
+    sub('How it connects'); list(i.links);
+    const here = SIGHT_ITEMS.filter(s => findArea(REGION_LIST, s.x, s.z) === sel.i);
+    if (here.length) { sub('Places here'); body.appendChild(chips(here.map(s => [s.name, { type: 'sight', item: s }]))); }
+    if (i.key === 'port-of-spain') { const go = el('button', 'primary', 'Open the city map'); go.onclick = () => select({ type: 'city' }); body.appendChild(go); }
+  } else if (sel.type === 'hood') {
+    const h = HOOD_LIST[sel.i], i = h.info; crumbs.push(['Port of Spain', { type: 'city' }], [i.name, sel]);
+    art(i.art, i.color);
+    head(i.tag, i.name, i.mood); para(i.text);
+    const here = LANDMARKS.filter(l => l.hood === h.id);
+    if (here.length) { sub('Landmarks here'); body.appendChild(chips(here.map(l => [l.name, { type: 'landmark', item: l }]))); }
+    sub('Next door');
+    const near = HOOD_LIST.map((o, k) => [k, Math.hypot(o.c[0] - h.c[0], o.c[1] - h.c[1])]).filter(([k]) => k !== sel.i).sort((a, b) => a[1] - b[1]).slice(0, 4);
+    body.appendChild(chips(near.map(([k]) => [HOOD_LIST[k].info.name, { type: 'hood', i: k }, HOOD_LIST[k].info.color])));
+  } else if (sel.type === 'landmark') {
+    const l = sel.item, k = hoodIndex(l.hood), i = HOOD_LIST[k].info; crumbs.push(['Port of Spain', { type: 'city' }], [i.name, { type: 'hood', i: k }], [l.name, sel]);
+    art({ redhouse: 'mansion', towers: 'towers', napa: 'towers', clock: 'church', mansion: 'mansion', white: 'mansion', castle: 'mansion', church: 'church', stadium: 'stadium', fort: 'fort', mandir: 'temple', obelisk: 'savannah', hall: 'market', square: 'savannah', palms: 'savannah', trees: 'savannah', pan: 'pan', savannah: 'savannah' }[l.model], i.color);
+    head('Landmark \u00b7 ' + i.name, l.name); para(l.text);
+    body.appendChild(chips([['More of ' + i.name, { type: 'hood', i: k }, i.color]]));
+  } else if (sel.type === 'sight') {
+    const s = sel.item, r = findArea(REGION_LIST, s.x, s.z);
+    if (r >= 0) crumbs.push([REGION_LIST[r].name, { type: 'region', i: r }]);
+    crumbs.push([s.name, sel]);
+    art(s.art, '#da1f30'); head('Sight', s.name); para(s.text);
+    if (r >= 0) body.appendChild(chips([['More of ' + REGION_LIST[r].name, { type: 'region', i: r }, REGION_LIST[r].info.color]]));
+  } else {
+    crumbs.push(['Connections', sel]);
+    head('How it works together', 'One island, many jobs', 'Pick a thread to see it move across the map.');
+    const wrap = el('div', 'flows');
+    Object.entries(FLOWS).forEach(([id, f]) => {
+      const b = el('button', 'flow' + (activeFlow === id ? ' on' : ''), `<b>${f.name}</b><span>${f.text}</span>`);
+      b.style.setProperty('--c', f.color); b.setAttribute('aria-pressed', activeFlow === id);
+      b.onclick = () => { showFlow(id); renderPanel(); };
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+    body.appendChild(el('p', 'note', 'The arcs show direction, not exact routes or pipelines.'));
+  }
+  const nav = $('#crumbs'); nav.innerHTML = '';
+  crumbs.forEach(([label, next], k) => {
+    const b = el('button', null, label); b.type = 'button';
+    if (k === crumbs.length - 1) b.setAttribute('aria-current', 'page');
+    b.onclick = () => { stopTour(); select(next); };
+    nav.appendChild(b);
+  });
+  $('#panel-title').textContent = crumbs[crumbs.length - 1][0];
+}
+
+function showFlow(id) {
+  clearFlow();
+  activeFlow = id; flowGroup = flowArcs(id); scene.add(flowGroup);
+  fly({ ...HOME(), d: id === 'travel' ? 180 : 140, pitch: .66, yaw: -.12 });
+}
+function clearFlow() {
+  if (!flowGroup) return;
+  scene.remove(flowGroup); flowGroup.userData.dispose(); flowGroup = null; activeFlow = null;
+}
+
+/* ---------- labels ---------- */
+function label(kind, text, x, z, min, max, prio, onClick, color, lift) {
+  const b = el(onClick ? 'button' : 'div', 'lb ' + kind, text);
+  if (onClick) { b.type = 'button'; b.onclick = e => { e.stopPropagation(); stopTour(); onClick(); }; }
+  if (color) b.style.setProperty('--c', color);
+  $('#labels').appendChild(b);
+  labels.push({ b, x, z, y: heightAt(x, z) + (lift || 0), min, max, prio, kind, w: 0, h: 0, on: false });
+}
+let SIGHT_ITEMS = [];
+function makeLabels() {
+  SIGHT_ITEMS = SIGHTS.map(s => { const [x, z] = toXZ(...s.at); return { ...s, x, z }; });
+  REGION_LIST.forEach((r, i) => r.info.key !== 'port-of-spain' && label('region', r.name, r.c[0], r.c[1], 24, 1e9, r.info.key === 'port-of-spain' ? 9.5 : 7 + r.area / 2000, () => select({ type: 'region', i }), r.info.color, .5));
+  const [px, pz] = toXZ(10.6520, -61.5150);
+  label('capital', '\u2605 Port of Spain', px, pz, 14, 1e9, 20, () => select({ type: 'city' }), null, .9);
+  SIGHT_ITEMS.forEach(s => label('sight', `<i>${s.icon}</i><span>${s.name}</span>`, s.x, s.z, 3, 90, 5, () => select({ type: 'sight', item: s }), null, .35));
+  DATA.island.towns.forEach(([name, rank, x, z]) => {
+    if (name !== 'Port of Spain' && !(CITY.has(x, z) && rank > 0)) label('town r' + rank, name, x, z, 0, [110, 70, 26][rank], 4 - rank, null, null, .1);
+  });
+  DATA.island.peaks.slice(0, 7).forEach(([name, x, z, m]) => label('peak', `\u25b2 ${name}<small>${m} m</small>`, x, z, 6, 75, 3, null, null, .2));
+  [['Gulf of Paria', 10.42, -61.70], ['Caribbean Sea', 10.90, -61.28], ['Atlantic Ocean', 10.42, -60.82], ['Columbus Channel', 9.97, -61.45], ['to Venezuela \u2190', 10.62, -61.93], ['to Tobago \u2197', 10.93, -60.93]]
+    .forEach(([t, lat, lon]) => { const [x, z] = toXZ(lat, lon); label('sea', t, x, z, 30, 1e9, 6, null); });
+  HOOD_LIST.forEach((h, i) => label('hood', h.info.name, h.c[0], h.c[1], .9, 14, h.id === 'savannah' || h.id === 'downtown' ? 16 : 10, () => select({ type: 'hood', i }), h.info.color, .09));
+  LANDMARKS.forEach(l => label('mark', `<span>${l.name}</span>`, l.x, l.z, 0, [12, 5.5, 3.2, 1.8][l.tier], 14 - l.tier * 2, () => select({ type: 'landmark', item: l }), HOOD_LIST[hoodIndex(l.hood)].info.color, l.model === 'towers' ? .22 : .11));
+  const seen = new Set();
+  STREETS.filter(s => s.name && s.c <= 3).map(s => ({ ...s, m: measure(s.p) })).sort((a, b) => b.m.total - a.m.total).forEach(s => {
+    if (seen.has(s.name) || seen.size > 170) return; seen.add(s.name);
+    const [x, z] = along(s.m, s.m.total / 2);
+    label('street', s.name, x, z, 0, s.c <= 2 ? 3.4 : 1.5, 1, null, null, .01);
+  });
+  labels.sort((a, b) => b.prio - a.prio);
+}
+let chrome = [];
+function updateLabels() {
+  const taken = chrome.slice(), d = view.d;
+  for (const l of labels) {
+    let show = d >= l.min && d < l.max, sx = 0, sy = 0;
+    if (show) {
+      v3.set(l.x, l.y, l.z).project(camera);
+      sx = (v3.x + 1) / 2 * W; sy = (1 - v3.y) / 2 * H;
+      show = v3.z < 1 && sx > -40 && sx < W + 40 && sy > 0 && sy < H + 20;
+      if (show && l.min === 0 && l.max < 130 && Math.hypot(camera.position.x - l.x, camera.position.z - l.z) > d * fit() * 2.6 + 1) show = false;
+    }
+    if (show) {
+      if (!l.w) { l.w = l.b.offsetWidth; l.h = l.b.offsetHeight; }
+      const tries = l.kind === 'region' ? [[0, 0], [0, 26], [0, -26], [-l.w * .6, 0], [l.w * .6, 0], [-l.w * .5, 28], [l.w * .5, -28]] : [[0, 0]];
+      show = tries.some(([ox, oy]) => {
+        const x = sx + ox, y = sy + oy, r = [x - l.w / 2 - 3, y - l.h - 2, x + l.w / 2 + 3, y + 3];
+        if (taken.some(t => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1])) return false;
+        taken.push(r); l.b.style.transform = `translate3d(${(x - l.w / 2).toFixed(1)}px,${(y - l.h).toFixed(1)}px,0)`;
+        return true;
+      });
+    }
+    if (show !== l.on) { l.on = show; l.b.classList.toggle('on', show); if (l.b.tagName === 'BUTTON') l.b.tabIndex = show ? 0 : -1; }
+  }
+}
+
+/* ---------- input ---------- */
+function zoomBy(factor, px, py) {
+  flight = null;
+  const before = px === undefined ? null : planeHit(px, py, heightAt(view.x, view.z) * .7);
+  const next = clamp(view.d * factor, .35, 230), k = next / view.d;
+  view.d = next;
+  if (before) { view.x = before[0] + (view.x - before[0]) * k; view.z = before[1] + (view.z - before[1]) * k; }
+}
+function panPixels(x0, y0, x1, y1) {
+  placeCamera();
+  const y = heightAt(view.x, view.z) * .7, a = planeHit(x0, y0, y), b = planeHit(x1, y1, y);
+  if (!a || !b) return [0, 0];
+  const dx = clamp(a[0] - b[0], -view.d, view.d), dz = clamp(a[1] - b[1], -view.d, view.d);
+  view.x = clamp(view.x + dx, -100, 100); view.z = clamp(view.z + dz, -80, 80);
+  return [dx, dz];
+}
+function bindInput(canvas) {
+  const points = new Map(); let moved = 0, gesture = null, downAt = 0, lastTap = 0;
+  const stage = $('#stage');
+  const pos = e => [e.clientX, e.clientY];
+  let onLabel = false, dragged = false;
+  // capture only once a finger moves, so a still tap still clicks its label
+  const hold = id => { try { stage.setPointerCapture(id); } catch (err) { /* synthetic pointer */ } };
+  stage.addEventListener('click', e => { if (dragged) { e.stopPropagation(); e.preventDefault(); } }, true);
+  stage.addEventListener('pointerdown', e => {
+    if (points.size === 0) { onLabel = !!e.target.closest('.lb'); dragged = false; }
+    if (e.target === canvas) hold(e.pointerId);
+    stopTour(); flight = null; velocity.x = velocity.z = 0;
+    points.set(e.pointerId, { p: pos(e), rot: e.button === 2 || e.ctrlKey || e.shiftKey });
+    if (points.size === 1) { moved = 0; downAt = performance.now(); }
+    else moved = 99;
+    gesture = null;
+  });
+  stage.addEventListener('pointermove', e => {
+    const cur = points.get(e.pointerId);
+    if (!cur) { if (e.pointerType === 'mouse' && e.target === canvas) hover(e); return; }
+    const [x0, y0] = cur.p, [x1, y1] = pos(e);
+    if (points.size === 1) {
+      moved += Math.abs(x1 - x0) + Math.abs(y1 - y0);
+      if (moved > 8 && !dragged) { dragged = true; hold(e.pointerId); }
+      if (cur.rot) { view.yaw -= (x1 - x0) * .006; view.pitch = clamp(view.pitch + (y1 - y0) * .005, .22, 1.5); }
+      else if (moved > 4) { const [dx, dz] = panPixels(x0, y0, x1, y1); velocity.x = dx * 60; velocity.z = dz * 60; canvas.classList.add('drag'); }
+      cur.p = [x1, y1];
+    } else if (points.size === 2) {
+      if (!dragged) { dragged = true; points.forEach((_, id) => hold(id)); }
+      const other = [...points.values()].find(q => q !== cur).p;
+      const before = [(x0 + other[0]) / 2, (y0 + other[1]) / 2], after = [(x1 + other[0]) / 2, (y1 + other[1]) / 2];
+      const d0 = Math.hypot(x0 - other[0], y0 - other[1]), d1 = Math.hypot(x1 - other[0], y1 - other[1]);
+      let turn = Math.atan2(y1 - other[1], x1 - other[0]) - Math.atan2(y0 - other[1], x0 - other[0]);
+      turn = Math.atan2(Math.sin(turn), Math.cos(turn));
+      // each finger reports on its own, so judge the gesture by how far both have travelled
+      if (!gesture) gesture = { from: new Map([...points].map(([id, q]) => [id, q.p.slice()])), mode: null };
+      cur.p = [x1, y1];
+      if (!gesture.mode) {
+        const [a, b] = [...points].map(([id, q]) => { const f = gesture.from.get(id); return { dx: q.p[0] - f[0], dy: q.p[1] - f[1], f }; });
+        if (Math.min(Math.hypot(a.dx, a.dy), Math.hypot(b.dx, b.dy)) > 12) {
+          const together = a.dy * b.dy > 0 && Math.abs(a.dy) > Math.abs(a.dx) * 1.5 && Math.abs(b.dy) > Math.abs(b.dx) * 1.5;
+          gesture.mode = together && Math.abs(a.f[1] - b.f[1]) < 100 ? 'tilt' : 'free';
+        } else if (Math.max(Math.hypot(a.dx, a.dy), Math.hypot(b.dx, b.dy)) > 45) gesture.mode = 'free';
+      }
+      if (gesture.mode === 'tilt') view.pitch = clamp(view.pitch + (after[1] - before[1]) * .007, .22, 1.5);
+      else if (gesture.mode === 'free') {
+        if (d0 > 10 && d1 > 10) zoomBy(d0 / d1, after[0], after[1]);
+        view.yaw += turn;
+        panPixels(before[0], before[1], after[0], after[1]);
+      }
+      cur.p = [x1, y1];
+    }
+  });
+  const up = e => {
+    if (!points.delete(e.pointerId)) return;
+    canvas.classList.remove('drag');
+    if (performance.now() - downAt > 400) velocity.x = velocity.z = 0;
+    if (points.size === 0 && moved < 9 && !onLabel && e.type === 'pointerup') {
+      velocity.x = velocity.z = 0;
+      const now = performance.now();
+      if (now - lastTap < 320) { const p = groundHit(e.clientX, e.clientY); if (p) fly({ x: p[0], z: p[1], d: Math.max(.5, view.d * .4) }, 800); }
+      else { const a = areaAt(e.clientX, e.clientY); if (a) select(a); }
+      lastTap = now;
+    }
+  };
+  stage.addEventListener('pointerup', up);
+  stage.addEventListener('pointercancel', up);
+  stage.addEventListener('contextmenu', e => e.preventDefault());
+  stage.addEventListener('wheel', e => {
+    e.preventDefault(); stopTour();
+    const unit = e.deltaMode === 1 ? 30 : 1;
+    zoomBy(Math.exp(clamp(e.deltaY * unit, -220, 220) * (e.ctrlKey ? .01 : .0016)), e.clientX, e.clientY);
+  }, { passive: false });
+  addEventListener('keydown', e => {
+    if (/input|textarea|select/i.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
+    const step = Math.max(8, Math.min(W, H) * .08), cx = W / 2, cy = H / 2;
+    const act = {
+      ArrowLeft: () => panPixels(cx, cy, cx + step, cy), ArrowRight: () => panPixels(cx, cy, cx - step, cy),
+      ArrowUp: () => panPixels(cx, cy, cx, cy + step), ArrowDown: () => panPixels(cx, cy, cx, cy - step),
+      '+': () => zoomBy(.75), '=': () => zoomBy(.75), '-': () => zoomBy(1.33),
+      q: () => fly({ yaw: view.yaw - .4 }, 300), e: () => fly({ yaw: view.yaw + .4 }, 300),
+      r: () => { view.pitch = clamp(view.pitch + .1, .22, 1.5); }, f: () => { view.pitch = clamp(view.pitch - .1, .22, 1.5); },
+      Escape: () => { closeSearch(); if (sel.type === 'hood' || sel.type === 'landmark') select({ type: 'city' }); else select({ type: 'island' }); },
+      '/': () => openSearch(),
+    }[e.key];
+    if (act) { e.preventDefault(); stopTour(); flight = null; act(); }
+  });
+}
+let hoverAt = 0;
+function hover(e) {
+  if (performance.now() - hoverAt < 60) return;
+  hoverAt = performance.now();
+  const a = areaAt(e.clientX, e.clientY);
+  hoverId = a ? a.i + 1 : 0;
+  e.target.style.cursor = a ? 'pointer' : '';
+}
+
+/* ---------- search ---------- */
+function searchItems() {
+  return [
+    ...REGION_LIST.map((r, i) => [r.name, 'Region', { type: 'region', i }]),
+    ...HOOD_LIST.map((h, i) => [h.info.name, 'Neighbourhood', { type: 'hood', i }]),
+    ...LANDMARKS.map(l => [l.name, 'Landmark', { type: 'landmark', item: l }]),
+    ...SIGHT_ITEMS.map(s => [s.name, 'Sight', { type: 'sight', item: s }]),
+    ...DATA.island.towns.map(([name, , x, z]) => [name, 'Town', { town: { x, z } }]),
+  ];
+}
+let found = [];
+function openSearch() { $('#search').hidden = false; $('#q').value = ''; runSearch(); $('#q').focus(); }
+function closeSearch() { $('#search').hidden = true; }
+function runSearch() {
+  const norm = s => s.toLowerCase().replace(/[\u2019'.]/g, '');
+  const q = norm($('#q').value.trim()), all = searchItems();
+  found = (q ? all.filter(i => norm(i[0]).includes(q)).sort((a, b) => norm(a[0]).indexOf(q) - norm(b[0]).indexOf(q)) : all.filter(i => i[1] !== 'Town')).slice(0, 40);
+  const box = $('#results'); box.innerHTML = '';
+  if (!found.length) box.appendChild(el('p', 'note', 'No place by that name on this map.'));
+  found.forEach(i => {
+    const b = el('button', null, `<span>${i[0]}</span><small>${i[1]}</small>`); b.type = 'button';
+    b.onclick = () => pick(i); box.appendChild(b);
+  });
+}
+function pick([, , next]) {
+  closeSearch(); stopTour();
+  if (next.town) fly({ x: next.town.x, z: next.town.z, d: 7, pitch: .7 }); else select(next);
+}
+
+/* ---------- tour ---------- */
+function startTour() {
+  clearFlow(); tour = { i: -1, left: 0 };
+  document.body.classList.add('touring'); $('#tour').setAttribute('aria-pressed', 'true'); layout();
+}
+function stopTour() {
+  if (!tour) return;
+  tour = null; targetHour = null;
+  document.body.classList.remove('touring'); $('#tour').setAttribute('aria-pressed', 'false'); $('#caption').classList.remove('on'); layout();
+}
+function stepTour(dt) {
+  if (!tour) return;
+  tour.left -= dt;
+  if (tour.left > 0) { if (!flight && !CALM) view.yaw += dt * .045; return; }
+  tour.i = (tour.i + 1) % TOUR.length;
+  const s = TOUR[tour.i], [x, z] = toXZ(s.view.lat, s.view.lon);
+  fly(tour.i === 0 ? HOME() : { x, z, d: s.view.d, yaw: s.view.yaw, pitch: s.view.pitch }, 3400);   // the island stop fits any screen
+  targetHour = s.time; tour.left = 9;
+  const c = $('#caption'); c.innerHTML = `<b>${s.t}</b><span>${s.s}</span>`; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on');
+}
+
+/* ---------- time ---------- */
+function applyTime() {
+  const s = skyAt(hour);
+  const az = (hour - 12) / 12 * Math.PI * .9;
+  SHARED.sunDir.value.set(-Math.sin(az) * Math.cos(s.elev), Math.sin(s.elev), Math.cos(az) * Math.cos(s.elev) * .55).normalize();
+  SHARED.sunColor.value.set(s.sun).multiplyScalar(.72 * (1 - s.night * .55));
+  SHARED.skyColor.value.set(s.amb).multiplyScalar(.78);
+  SHARED.groundColor.value.set(s.ground).multiplyScalar(.62);
+  SHARED.fogColor.value.set(s.horizon);
+  SHARED.deep.value.set(s.deep); SHARED.shallow.value.set(s.shallow); SHARED.night.value = s.night;
+  sun.position.copy(SHARED.sunDir.value); sun.color.copy(SHARED.sunColor.value); sun.intensity = 1.05;
+  hemi.color.copy(SHARED.skyColor.value); hemi.groundColor.copy(SHARED.groundColor.value); hemi.intensity = 1.1;
+  GLOW.forEach(m => { m.emissiveIntensity = s.night * .9; });
+  document.body.style.setProperty('--sky-top', s.top);
+  document.body.style.setProperty('--sky-low', s.horizon);
+  const hh = Math.floor(hour), mm = Math.floor((hour - hh) * 60 / 15) * 15;
+  $('#clock').textContent = `${(hh + 11) % 12 + 1}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'am' : 'pm'}`;
+  $('#time').value = hour;
+}
+
+/* ---------- layout and loop ---------- */
+function layout() {
+  W = innerWidth; H = innerHeight;
+  document.body.style.setProperty('--dockh', $('#dock').offsetHeight + 'px');
+  const sheet = matchMedia('(max-width: 760px)').matches, panel = $('#panel');
+  const open = !panel.classList.contains('closed') && !document.body.classList.contains('touring');
+  pad = { r: open && !sheet ? panel.offsetWidth + 16 : 0, b: sheet ? (document.body.classList.contains('touring') ? 90 : $('#dock').offsetHeight + (open ? Math.min(panel.offsetHeight, H * .5) : 40)) : 0 };
+  if (renderer) { renderer.setSize(W, H, false); camera.aspect = W / H; }
+  // keep labels out from under the controls
+  chrome = [...document.querySelectorAll('[data-chrome]')].filter(e => e.offsetParent !== null || e.id === 'panel')
+    .map(e => e.getBoundingClientRect()).filter(r => r.width && r.height && r.top < H && r.left < W).map(r => [r.left, r.top, r.right, r.bottom]);
+  labels.forEach(l => { l.w = 0; });
+}
+
+let last = 0, frames = 0, slow = 0, ratio = 1, cityOn = false, lastLevel = -1;
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
+  const t = SHARED.time.value += CALM ? dt * .25 : dt;
+  stepFlight(dt); stepTour(dt);
+  if (!flight && (Math.abs(velocity.x) + Math.abs(velocity.z) > view.d * .01) && !document.querySelector('canvas.drag')) {
+    view.x = clamp(view.x + velocity.x * dt, -100, 100); view.z = clamp(view.z + velocity.z * dt, -80, 80);
+    const k = Math.exp(-dt * 5); velocity.x *= k; velocity.z *= k;
+  }
+  if (targetHour !== null) { hour += (targetHour - hour) * Math.min(1, dt * 1.2); applyTime(); }
+  placeCamera();
+
+  const inCity = CITY.has(view.x, view.z) && view.d < 34;
+  if (inCity !== cityOn) { cityOn = inCity; cityGroup.visible = inCity; isleMat.uniforms.holeOn.value = inCity ? 1 : 0; }
+  const want = inCity && view.d < 18 ? 1 : 0;
+  SHARED.grow.value = clamp(SHARED.grow.value + (want ? dt / 2.2 : -dt / .8), 0, 1);
+  cityGroup.userData.props.visible = SHARED.grow.value > .35;
+
+  isleMat.uniforms.tintAmt.value = showAreas ? clamp((view.d - 30) / 60, 0, 1) * .42 : 0;
+  isleMat.uniforms.picked.value = sel.type === 'region' ? sel.i + 1 : 0;
+  isleMat.uniforms.hover.value = level() === 0 ? hoverId : 0;
+  cityMat.uniforms.tintAmt.value = showAreas ? clamp((view.d - 1.2) / 3, 0, 1) * .22 : 0;
+  cityMat.uniforms.picked.value = sel.type === 'hood' ? sel.i + 1 : 0;
+  cityMat.uniforms.hover.value = level() > 0 ? hoverId : 0;
+
+  for (const m of movers) if (m.parent && (m.parent !== cityGroup.userData.props || cityOn)) m.userData.tick(dt, t, view.d, SHARED.night.value);
+  scene.userData.stars.material.opacity = SHARED.night.value;
+  scene.userData.stars.position.copy(camera.position);
+
+  renderer.render(scene, camera);
+  updateLabels();
+
+  const lv = level();
+  if (lv !== lastLevel) {
+    lastLevel = lv; document.body.dataset.level = lv;
+    $('#level-island').setAttribute('aria-pressed', lv === 0); $('#level-city').setAttribute('aria-pressed', lv > 0);
+    if (!flight && !tour) {
+      if (lv === 0 && (sel.type === 'city' || sel.type === 'hood' || sel.type === 'landmark')) select({ type: 'island' }, true);
+      else if (lv > 0 && sel.type === 'island') select({ type: 'city' }, true);
+    }
+  }
+  $('#needle').style.transform = `rotate(${view.yaw}rad)`;
+  const perPx = view.d * fit() * 2 * Math.tan(camera.fov * Math.PI / 360) / H;
+  const nice = [.02, .05, .1, .2, .5, 1, 2, 5, 10, 20, 50].find(n => n / perPx > 46) || 50;
+  $('#scale i').style.width = Math.round(nice / perPx) + 'px';
+  $('#scale span').textContent = nice < 1 ? nice * 1000 + ' m' : nice + ' km';
+
+  // drop resolution if the device cannot keep up
+  if (document.visibilityState === 'visible') { frames++; if (dt > .034) slow++; }
+  if (frames >= 120) { if (slow > 70 && ratio > 1) { ratio = Math.max(1, ratio - .25); renderer.setPixelRatio(ratio); layout(); } frames = slow = 0; }
+}
+
+function wireUI() {
+  $('#level-island').onclick = () => { stopTour(); select({ type: 'island' }); };
+  $('#level-city').onclick = () => { stopTour(); select({ type: 'city' }); };
+  $('#connect').onclick = () => { stopTour(); openPanel(true); select({ type: 'flows' }); if (!activeFlow) { showFlow('commute'); renderPanel(); } };
+  $('#tour').onclick = () => (tour ? stopTour() : startTour());
+  $('#areas').onclick = () => { showAreas = !showAreas; $('#areas').setAttribute('aria-pressed', showAreas); };
+  $('#zin').onclick = () => { stopTour(); fly({ d: clamp(view.d * .55, .35, 230) }, 450); };
+  $('#zout').onclick = () => { stopTour(); fly({ d: clamp(view.d * 1.8, .35, 230) }, 450); };
+  $('#north').onclick = () => fly({ yaw: 0 }, 600);
+  $('#tilt').onclick = () => fly({ pitch: view.pitch > .75 ? .42 : 1.35 }, 700);
+  $('#time').oninput = e => { targetHour = null; hour = +e.target.value; applyTime(); };
+  $('#find').onclick = () => ($('#search').hidden ? openSearch() : closeSearch());
+  $('#q').oninput = runSearch;
+  $('#q').onkeydown = e => { if (e.key === 'Enter' && found[0]) pick(found[0]); if (e.key === 'Escape') closeSearch(); };
+  $('#search-close').onclick = closeSearch;
+  $('#handle').onclick = () => openPanel($('#panel').classList.contains('closed'));
+  $('#help-open').onclick = () => { $('#help').hidden = !$('#help').hidden; };
+  $('#help-close').onclick = () => { $('#help').hidden = true; };
+  let swipe = null;
+  $('#handle').addEventListener('pointerdown', e => { swipe = e.clientY; });
+  $('#handle').addEventListener('pointerup', e => { if (swipe !== null && Math.abs(e.clientY - swipe) > 30) { e.preventDefault(); openPanel(e.clientY < swipe); } swipe = null; });
+  $('#panel').addEventListener('transitionend', layout);
+  addEventListener('resize', layout);
+  addEventListener('hashchange', () => { const n = fromHash(); if (n) select(n); });
+}
+function openPanel(open) {
+  $('#panel').classList.toggle('closed', !open); $('#handle').setAttribute('aria-expanded', open); layout();
+}
+
+function start() {
+  const canvas = $('#map');
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+  ratio = Math.min(devicePixelRatio || 1, PHONE ? 1.75 : 2);
+  renderer.setPixelRatio(ratio);
+  canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); $('#lost').hidden = false; });
+  canvas.addEventListener('webglcontextrestored', () => { $('#lost').hidden = true; });
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(36, 1, .1, 3000);
+  sun = new THREE.DirectionalLight(); hemi = new THREE.HemisphereLight(); scene.add(sun, hemi);
+  const maxTex = renderer.capabilities.maxTextureSize;
+
+  const isleMask = maskMap(ISLE, COAST, Math.min(PHONE ? 2048 : 4096, maxTex));
+  const cityMask = maskMap(CITY, CITY_COAST, 2048);
+  const isleIds = idMap(ISLE, REGION_LIST, Math.min(2048, maxTex)), cityIds = idMap(CITY, HOOD_LIST, 2048);
+  const maps = (paint, ids, mask, lights) => ({
+    paint: texture(paint, false, renderer), ids: texture(ids, true, renderer), mask: texture(mask, false, renderer),
+    lights: texture(lights, false, renderer), texel: new THREE.Vector2(1.3 / ids.width, 1.3 / ids.height),
+  });
+  isleMat = terrainMaterial(maps(paintIsland(maxTex), isleIds, isleMask, islandLights(maxTex)), REGION_LIST, new THREE.Vector4(CITY.x0, CITY.y0, CITY.x1, CITY.y1));
+  cityMat = terrainMaterial(maps(paintCity(maxTex), cityIds, cityMask, cityLights(maxTex)), HOOD_LIST);
+  scene.add(new THREE.Mesh(terrainGeometry(ISLE, 1), isleMat));
+
+  const water = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2),
+    waterMaterial(texture(shoreMap(isleMask, 5), false, renderer), texture(shoreMap(cityMask, 7), false, renderer)));
+  scene.add(water);
+
+  const lm = buildLandmarks();
+  cityGroup = new THREE.Group(); cityGroup.visible = false; scene.add(cityGroup);
+  cityGroup.add(new THREE.Mesh(terrainGeometry(CITY, 1), cityMat));
+  const skip = LANDMARKS.filter(l => FOOTPRINT[l.model]).map(l => ({ x: l.x, z: l.z, r: FOOTPRINT[l.model] * 1.1 }));
+  cityGroup.add(buildingsMesh(skip));
+  const props = new THREE.Group(); cityGroup.add(props); cityGroup.userData.props = props;
+  const cars = cityTraffic();
+  props.add(lm, cityTrees(), cars);
+
+  scene.add(islandForest(isleMask.getContext('2d')));
+  const traffic = islandTraffic(), boats = fleet(), sky = clouds(), st = stars();
+  const ibis = flock(10.585, -61.455, 70, '#ff2b3d', .2, 3.2, .7), ibis2 = flock(10.643, -61.53, 9, '#ff2b3d', .022, .35, .25);
+  const corbeaux = flock(10.69, -61.505, 8, '#1a1a1a', .03, .5, 1.1), far = flock(10.73, -61.28, 16, '#ffffff', .25, 5, 2.6);
+  scene.add(traffic, boats, sky, st, ibis, ibis2, corbeaux, far);
+  scene.userData.stars = st;
+  movers.push(traffic, cars, boats, sky, ibis, ibis2, corbeaux, far);
+
+  makeLabels(); wireUI(); bindInput(canvas);
+  if (matchMedia('(max-width: 760px)').matches) openPanel(false);
+
+  const saved = (window.claude && window.claude.hot && window.claude.hot.data) || {};
+  hour = saved.hour || 9;
+  layout(); applyTime();
+  Object.assign(view, { x: 0, z: 2, d: CALM ? 148 : 340, yaw: CALM ? 0 : -.75, pitch: CALM ? .95 : 1.25 });
+  const deep = fromHash();
+  select({ type: 'island' }, true);
+  if (saved.view) Object.assign(view, saved.view);
+  else if (deep) { select(deep); if (deep.type === 'flows') { showFlow('commute'); renderPanel(); } }
+  else fly(HOME(), 3600);
+  if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ view: { ...view }, hour }));
+  requestAnimationFrame(now => { last = now; frame(now); $('#loading').classList.add('done'); setTimeout(layout, 700); });
+  window.trinidad = { view, fly, select, toXZ, labels, ready: true, setHour: h => { hour = h; applyTime(); },
+    settle: () => { stepFlight(1e6); SHARED.grow.value = 1; velocity.x = velocity.z = 0; } };
+}
+
+/* Without WebGL: a flat, clickable drawing of the same regions. */
+function flatMap(error) {
+  console.error(error);
+  $('#loading').classList.add('done');
+  document.body.classList.add('flat');
+  const ns = 'http://www.w3.org/2000/svg', svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', `${ISLE.x0} ${ISLE.y0} ${ISLE.w} ${ISLE.d}`); svg.id = 'flatmap';
+  const info = el('div', null, '<h2>Trinidad</h2><p>This device could not start the 3D map, so here is the flat one. Tap a region.</p>'); info.id = 'flatinfo';
+  REGION_LIST.forEach(r => {
+    const p = document.createElementNS(ns, 'path');
+    p.setAttribute('d', r.rings.map(ring => 'M' + ring.map(q => q.join(' ')).join('L') + 'Z').join(''));
+    p.setAttribute('fill', r.info.color); p.setAttribute('tabindex', '0');
+    const show = () => { info.innerHTML = `<h2>${r.name}</h2><p>${r.info.text}</p>`; };
+    p.onclick = show; p.onfocus = show; svg.appendChild(p);
+  });
+  document.body.append(svg, info);
+}
+
+requestAnimationFrame(() => setTimeout(() => { try { start(); } catch (e) { flatMap(e); } }, 30));

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trinidad, Zoom by Zoom</title>
+<meta name="claude:search" content="An interactive 3D relief map of Trinidad, drawn in code. Zoom from the whole island and its fourteen regions into Port of Spain, its neighbourhoods and landmarks, with time of day, traffic, boats, scarlet ibis and a guided tour. A travel atlas or diorama of the island.">
+<style>
+/*FONTS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<div id="stage">
+<canvas id="map" aria-label="3D map of Trinidad. Drag to move, pinch or scroll to zoom. Every place is also listed in the panel and search."></canvas>
+<div id="labels"></div>
+</div>
+
+<header id="top">
+  <div id="brand" class="card" data-chrome>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#10303a"/><path d="M6 24c6-1 8-9 15-9 3 0 4 1 6 1l7-3-5 6c-2 6-7 9-12 8l-4 6-1-7c-3 0-5-1-6-2z" fill="#d81f33"/><circle cx="24" cy="18" r="1.2" fill="#fbf4e4"/></svg>
+    <div><h1>Trinidad</h1><p>Zoom from the island to the street</p></div>
+  </div>
+  <nav id="crumbs" aria-label="Where you are" data-chrome></nav>
+</header>
+
+<aside id="panel" class="card" data-chrome aria-label="About this place">
+  <button id="handle" type="button" aria-expanded="true"><span class="t" id="panel-title">Trinidad</span><span class="o">Details</span></button>
+  <div id="panel-body"></div>
+</aside>
+
+<div id="tools">
+  <button id="zin" class="card" type="button" aria-label="Zoom in" data-chrome>+</button>
+  <button id="zout" class="card" type="button" aria-label="Zoom out" data-chrome>&minus;</button>
+  <button id="north" class="card" type="button" aria-label="Face north" data-chrome><svg id="needle" viewBox="0 0 22 22"><path d="M11 1l4 10H7z" fill="#d81f33"/><path d="M11 21l-4-10h8z" fill="#10303a"/></svg></button>
+  <button id="tilt" class="card" type="button" aria-label="Tilt the view" data-chrome>&#9715;</button>
+  <div id="scale" data-chrome><i></i><span></span></div>
+</div>
+
+<div id="dock">
+  <div class="bar card levels" data-chrome>
+    <button id="level-island" type="button" aria-pressed="true">Island</button>
+    <button id="level-city" type="button" aria-pressed="false">Port of Spain</button>
+    <button id="connect" type="button">Connections</button>
+  </div>
+  <div class="bar card" data-chrome>
+    <button id="tour" type="button" aria-pressed="false">&#9654; Tour</button>
+    <button id="find" type="button">Search</button>
+    <button id="areas" type="button" aria-pressed="true">Areas</button>
+    <button id="help-open" type="button">Help</button>
+  </div>
+  <label id="timebar" class="card" data-chrome><span id="clock">9:00 am</span><input id="time" type="range" min="5" max="22" step="0.1" value="9" aria-label="Time of day"></label>
+</div>
+
+<div id="caption" role="status"></div>
+<div id="search" class="card" hidden role="dialog" aria-label="Search places">
+  <div class="row"><input id="q" type="search" placeholder="Find a region, town, landmark&hellip;" autocomplete="off" aria-label="Search places"><button id="search-close" type="button">Close</button></div>
+  <div id="results"></div>
+</div>
+<div id="help" class="card" hidden role="dialog" aria-label="How to use the map">
+  <h2>Getting around</h2>
+  <dl>
+    <dt>Move</dt><dd>Drag with one finger or the mouse. Arrow keys.</dd>
+    <dt>Zoom</dt><dd>Pinch, scroll, double-tap, or + and &minus;.</dd>
+    <dt>Turn</dt><dd>Twist two fingers, right-drag, or Q and E.</dd>
+    <dt>Tilt</dt><dd>Slide two fingers up or down, right-drag, or R and F.</dd>
+    <dt>Pick</dt><dd>Tap a region, neighbourhood or label. Esc steps back out.</dd>
+  </dl>
+  <p>Coastline, streets, buildings and places &copy; OpenStreetMap contributors (ODbL). Elevation from AWS Terrain Tiles (Mapzen, SRTM and others). Some words adapted from Wikipedia (CC BY-SA). Drawn with three.js. Heights are exaggerated; many building heights are estimated; where mapped buildings are sparse, small illustrative houses line the streets; landmark models are small caricatures, not surveys; neighbourhood edges are approximate; traffic, boats and birds are decoration, not live.</p>
+  <button id="help-close" type="button">Close</button>
+</div>
+<div id="lost" class="card" hidden>The graphics paused. If the map does not come back, reload the page.</div>
+<div id="loading" role="status">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 24c8-1 11-12 20-12 4 0 5 2 8 2l9-4-6 8c-3 8-9 11-16 10l-5 8-1-9c-4 0-7-1-9-3z" fill="#d81f33"/></svg>
+  <b>Trinidad</b><span>Raising the hills and painting the streets&hellip;</span>
+</div>
+<noscript><p style="position:fixed;inset:auto 0 0 0;background:#fbf4e4;padding:16px;margin:0;z-index:30">This map needs JavaScript.</p></noscript>
+
+<script type="application/json" id="mapdata">/*DATA*/</script>
+<script>
+/*THREE*/
+</script>
+<script>
+'use strict';
+/*APP*/
+</script>
+</body>
+</html>
