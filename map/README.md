@@ -40,7 +40,7 @@ python3 tools/build_data.py /tmp/raw
 - "Busy by the hour" is a typical pattern for each kind of place, not measured crowds.
 - Walking and driving times are estimates from mapped streets: no traffic, hills or one-way rules.
 - Place counts reflect what OpenStreetMap has mapped; Point Fortin is thinly mapped.
-- Research notes were gathered by AI helpers from public web pages and have only been spot-checked. No Google Maps data is used.
+- Research notes were gathered by AI helpers from public web pages. Place notes and "what people do" lists were then checked by AI against their source page; town introductions, neighbourhood blurbs and transport notes were only partly checked. No Google Maps data is used.
 
 ## Sources
 
