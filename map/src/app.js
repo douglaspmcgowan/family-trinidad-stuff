@@ -6,7 +6,7 @@ const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const view = { x: 0, z: 0, d: 420, yaw: -.6, pitch: 1.3 };
 let flight = null, velocity = { x: 0, z: 0 }, hour = 9, targetHour = null;
-let sel = { type: 'island' }, hoverId = 0, activeFlow = null, flowGroup = null, tour = null, showAreas = true;
+let sel = { type: 'island' }, hoverId = 0, activeFlow = null, flowGroup = null, tour = null, showAreas = true, still = false;
 let renderer, scene, camera, sun, hemi, isleMat, waterMat, activeTown = null, lmSkip = null, W = 1, H = 1, pad = { r: 0, b: 0 };
 const movers = [], labels = [];
 
@@ -209,7 +209,7 @@ function renderPanel() {
     head('The island', 'Trinidad', 'Mountains in the north, a wide working plain, energy and farms in the south.');
     para('The southern of the two islands of Trinidad and Tobago, a few kilometres off Venezuela. Pick a region, or zoom all the way into one of three towns.');
     Object.entries(TOWN_INFO).forEach(([key, info]) => {
-      const go = el('button', 'primary', 'Explore ' + info.name); go.style.background = info.color;
+      const go = el('button', 'primary', 'Explore ' + info.name); go.style.background = `color-mix(in srgb, ${info.color} 72%, #000)`;
       go.onclick = () => { stopTour(); select({ type: 'city', town: key }); }; body.appendChild(go);
     });
     sub('Three towns side by side');
@@ -381,7 +381,7 @@ function updateLabels() {
     }
     if (show) {
       if (!l.w) { l.w = l.b.offsetWidth; l.h = l.b.offsetHeight; }
-      const tries = l.kind === 'region' ? [[0, 0], [0, 26], [0, -26], [-l.w * .6, 0], [l.w * .6, 0], [-l.w * .5, 28], [l.w * .5, -28]] : [[0, 0]];
+      const tries = l.kind === 'region' || l.kind === 'capital' ? [[0, 0], [0, 26], [0, -26], [-l.w * .6, 0], [l.w * .6, 0], [-l.w * .5, 28], [l.w * .5, -28]] : [[0, 0]];
       show = tries.some(([ox, oy]) => {
         const x = sx + ox, y = sy + oy, r = [x - l.w / 2 - 3, y - l.h - 2, x + l.w / 2 + 3, y + 3];
         if (taken.some(t => r[0] < t[2] && r[2] > t[0] && r[1] < t[3] && r[3] > t[1])) return false;
@@ -567,6 +567,7 @@ function bindInput(canvas) {
         select(town ? { type: 'city', town: town.key } : { type: 'island' });
       },
       '/': () => openSearch(),
+      0: () => select(sel),
     }[e.key];
     if (act) { e.preventDefault(); stopTour(); flight = null; act(); }
   });
@@ -677,7 +678,8 @@ let last = 0, frames = 0, slow = 0, ratio = 1, lastLevel = -1, lastHere = '', la
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-  const t = SHARED.time.value += CALM ? dt * .25 : dt;
+  const live = still ? 0 : dt;   // the Pause motion button stops everything that moves on its own
+  const t = SHARED.time.value += CALM ? live * .25 : live;
   stepFlight(dt); stepTour(dt);
   if (!flight && (Math.abs(velocity.x) + Math.abs(velocity.z) > view.d * .01) && !document.querySelector('canvas.drag')) {
     view.x = clamp(view.x + velocity.x * dt, -100, 100); view.z = clamp(view.z + velocity.z * dt, -80, 80);
@@ -703,10 +705,10 @@ function frame(now) {
     t_.mat.uniforms.tintAmt.value = showAreas && !busyMode ? clamp((view.d - 1.2) / 3, 0, 1) * .22 : 0;
     t_.mat.uniforms.picked.value = mine ? HOOD_LIST[sel.i].local + 1 : 0;
     t_.mat.uniforms.hover.value = level() > 0 ? hoverId : 0;
-    t_.traffic.userData.tick(dt, t, view.d, SHARED.night.value);
+    t_.traffic.userData.tick(live, t, view.d, SHARED.night.value);
   }
 
-  for (const m of movers) if (m.parent) m.userData.tick(dt, t, view.d, SHARED.night.value);
+  for (const m of movers) if (m.parent) m.userData.tick(live, t, view.d, SHARED.night.value);
   scene.userData.stars.material.opacity = SHARED.night.value;
   scene.userData.stars.position.copy(camera.position);
 
@@ -750,6 +752,8 @@ function wireUI() {
   $('#tool-off').onclick = () => setTool(null);
   renderCats(); makeMini();
   $('#connect').onclick = () => { stopTour(); setTool(null); openPanel(true); select({ type: 'flows' }); if (!activeFlow) { showFlow('commute'); renderPanel(); } };
+  $('#still').onclick = () => { still = !still; $('#still').setAttribute('aria-pressed', still); document.body.classList.toggle('still', still); };
+  document.querySelector('.skip').onclick = e => { e.preventDefault(); openPanel(true); $('#panel').focus(); };
   $('#tour').onclick = () => (tour ? stopTour() : startTour());
   $('#zin').onclick = () => { stopTour(); fly({ d: clamp(view.d * .55, .35, 230) }, 450); };
   $('#zout').onclick = () => { stopTour(); fly({ d: clamp(view.d * 1.8, .35, 230) }, 450); };
@@ -822,7 +826,7 @@ function start() {
   setTimeout(() => buildTown(townByKey('pos')), 4200);
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ view: { ...view }, hour }));
   requestAnimationFrame(now => { last = now; frame(now); $('#loading').classList.add('done'); setTimeout(layout, 700); });
-  window.trinidad = { view, fly, select, toXZ, labels, ready: true, POIS, setCat, setTool, townByKey, screenOf, heightAt, get town() { return activeTown && activeTown.key; }, setHour: h => { hour = h; applyTime(); },
+  window.trinidad = { time: () => SHARED.time.value, view, fly, select, toXZ, labels, ready: true, POIS, setCat, setTool, townByKey, screenOf, heightAt, get town() { return activeTown && activeTown.key; }, setHour: h => { hour = h; applyTime(); },
     settle: () => { stepFlight(1e6); setActive(view.d < 34 ? townAt(view.x, view.z) || null : null); SHARED.grow.value = 1; velocity.x = velocity.z = 0; } };
 }
 

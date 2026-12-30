@@ -35,6 +35,10 @@ const crumbs = p => p.$$eval('#crumbs button', b => b.map(x => x.textContent).jo
   await p.keyboard.press('ArrowRight'); await p.keyboard.press('+'); await tick(p);
   ok('keys move and zoom', (await V(p)).d < c.d);
 
+  const clock = () => p.evaluate(() => trinidad.time());
+  await p.click('#still'); await tick(p); const t0 = await clock(); await tick(p);
+  ok('pause motion stops the clock', (await clock()) === t0);
+  await p.click('#still'); await tick(p); ok('motion resumes', (await clock()) > t0);
   await p.click('#crumbs button:first-child'); await settle(p);
   const chaguanas = p.locator('.lb.region.on', { hasText: 'Chaguanas' });
   await chaguanas.click({ force: true }); await settle(p);
