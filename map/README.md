@@ -3,7 +3,9 @@
 A 3D relief map of Trinidad that runs from one file: open `index.html` in a browser. No server or network is needed.
 
 - **Island:** 14 regional areas, sights, towns, peaks, highways, rivers, and five "how it works together" views.
-- **Port of Spain:** neighbourhoods, streets, buildings and landmarks on a finer terrain.
+- **Three towns:** Port of Spain, San Fernando and Point Fortin, with neighbourhoods, streets, buildings, landmarks and named places.
+- **Ways of looking:** painted, relief or quiet-paper styles, category dots, "busy by the hour", island layers (ferries, pipelines, power, industry, hospitals and terminals).
+- **Tools:** route between two points, 5/10/15-minute walking reach, saved views, hover cards (hold a finger on a phone).
 - **Also:** time of day, guided tour, search, and links to a place (`index.html#hood-woodbrook`).
 
 ## Changing it
@@ -11,7 +13,10 @@ A 3D relief map of Trinidad that runs from one file: open `index.html` in a brow
 | To change | Edit |
 |---|---|
 | Words, colours, sights, tour | `src/content.js` |
-| Port of Spain landmarks | `src/landmarks.json` |
+| Town introductions, southern neighbourhoods | `src/towns.js` |
+| Landmarks | `src/landmarks.json` |
+| Researched notes on places, transport and events | `data/research/*.json` (then rebuild the data) |
+| Dots, hover cards, styles, route and walking tools | `src/explore.js` |
 | Terrain, water, buildings | `src/world.js` |
 | Models, trees, traffic, sky | `src/scene.js` |
 | Camera, touch, panels | `src/app.js`, `src/style.css`, `src/page.html` |
@@ -32,7 +37,11 @@ python3 tools/build_data.py /tmp/raw
 - Neighbourhood edges are drawn from place points; they are not official.
 - Landmark models and panel pictures are drawings, not surveys or photos.
 - Traffic, boats, birds and connection arcs are illustrative.
+- "Busy by the hour" is a typical pattern for each kind of place, not measured crowds.
+- Walking and driving times are estimates from mapped streets: no traffic, hills or one-way rules.
+- Place counts reflect what OpenStreetMap has mapped; Point Fortin is thinly mapped.
+- Research notes were gathered by AI helpers from public web pages and have only been spot-checked. No Google Maps data is used.
 
 ## Sources
 
-Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Elevation: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Some descriptions adapted from Wikipedia (CC BY-SA). [three.js](https://threejs.org) (MIT); Fraunces and Figtree fonts (OFL); licences in `vendor/`.
+Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL). Elevation: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Some descriptions adapted from Wikipedia (CC BY-SA); each researched note records its source page. [three.js](https://threejs.org) (MIT); Fraunces and Figtree fonts (OFL); licences in `vendor/`.

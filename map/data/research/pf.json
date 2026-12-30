@@ -1,0 +1,198 @@
+{
+ "places": [
+  {
+   "name": "Atlantic LNG Point Fortin plant",
+   "hood": "Point Fortin",
+   "category": "industry",
+   "blurb": "Four-train LNG plant in Point Fortin; Train 1 opened in March 1999 and the first cargo left in April 1999. Owned mainly by Shell and BP.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Atlantic_LNG"
+  },
+  {
+   "name": "Sir Solomon Hochoy Highway Extension to Point Fortin",
+   "hood": "Point Fortin",
+   "category": "transport",
+   "blurb": "The highway extension to Point Fortin has a priority link of approximately 30 km. Packages 2A, 2B and 1A were opened to traffic on 8 June 2018; the page names Fyzabad, Mon Desir and La Brea along the route.",
+   "when": "",
+   "source": "https://www.mowt.gov.tt/Divisions/Highways-Division/Projects/Solomon-Hochoy-Highway-Extension-to-PointFortin"
+  },
+  {
+   "name": "Southern Main Road",
+   "hood": "Point Fortin",
+   "category": "transport",
+   "blurb": "The older main road from San Fernando to Point Fortin, which remains the major road connecting the two towns.",
+   "when": "",
+   "source": "https://en.wikipedia.com/wiki/Southern_Main_Road"
+  },
+  {
+   "name": "Borough Day J'Ouvert",
+   "hood": "Point Fortin",
+   "category": "culture",
+   "blurb": "Early-morning street party on the Southern Main Road with costumed bands and a foam fete; close to 20,000 people attended the 2025 Borough Day celebrations, the climax of the borough's 45th-anniversary festivities.",
+   "when": "In the pre-dawn hours",
+   "source": "https://www.guardian.co.tt/news/rain-and-rhythm-in-point-fortins-jouvert-6.2.2298468.46ad05fb7a"
+  },
+  {
+   "name": "Pot on Point Culinary Festival",
+   "hood": "New Village",
+   "category": "food",
+   "blurb": "Food festival held at the Garden Jewelz Foundation in New Village. Local favourites include doubles, coo coo and callaloo, roti, and bake and shark.",
+   "when": "Held on April 25, during the Point Fortin Borough Day celebrations",
+   "source": "https://www.guardian.co.tt/article/pot-on-point-presents-food-extravaganza-6.2.2565601.343b74f185"
+  },
+  {
+   "name": "Victor Chin Kit Park",
+   "hood": "Point Fortin",
+   "category": "civic",
+   "blurb": "Park in Point Fortin where the start of the borough's 46th anniversary celebrations was signalled.",
+   "when": "",
+   "source": "https://guardian.co.tt/news/point-fortin-mayor-signals-start-of-3week-borough-day-programme-6.2.2561797.87ea60f4a5"
+  },
+  {
+   "name": "Town Hall Auditorium",
+   "hood": "Mahaica",
+   "category": "civic",
+   "blurb": "Public building listed on the borough's parks and facilities page.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "Mahaica Oval",
+   "hood": "Mahaica",
+   "category": "sport",
+   "blurb": "Recreation ground listed by the Borough Corporation in Mahaica.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "Techier Village Recreation Ground",
+   "hood": "Techier Village",
+   "category": "sport",
+   "blurb": "Recreation ground in Techier Village, with a children's playpark beside it.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "Guapo Recreational Ground",
+   "hood": "Guapo",
+   "category": "sport",
+   "blurb": "Recreation ground in Guapo.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "James Park Recreational Ground",
+   "hood": "Egypt Village",
+   "category": "sport",
+   "blurb": "Recreation ground in Egypt Village.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "New Village Recreation Ground",
+   "hood": "New Village",
+   "category": "sport",
+   "blurb": "Recreation ground in New Village.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "Fanny Village Recreation Ground",
+   "hood": "Fanny Village",
+   "category": "sport",
+   "blurb": "Fanny Village Recreation Ground is listed on Guapo Cap De Ville Main Road, and a Fanny Village Children's Playpark is also listed.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "Sherwin Julien Recreation Ground",
+   "hood": "Cap-de-Ville",
+   "category": "sport",
+   "blurb": "Recreation ground in Cap-de-Ville.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "Butler Park",
+   "hood": "New Village",
+   "category": "nature",
+   "blurb": "Park in New Village on the borough's parks list.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "Guapo Bay",
+   "hood": "Guapo",
+   "category": "nature",
+   "blurb": "Guapo Bay is listed in the South West section of this beach guide.",
+   "when": "",
+   "source": "https://trinoutdoors.com/pages/beaches.htm"
+  },
+  {
+   "name": "Point Fortin East Secondary School",
+   "hood": "Point Fortin",
+   "category": "civic",
+   "blurb": "Point Fortin East Secondary School is listed among the government secondary schools in Trinidad.",
+   "when": "",
+   "source": "https://en.wikipedia.com/wiki/List_of_schools_in_Trinidad_and_Tobago"
+  }
+ ],
+ "hoods": {
+  "Techier Village": {
+   "do": [
+    "Techier Village Recreation Ground",
+    "Techier Children's Playpark"
+   ],
+   "daily_rhythm": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  "Egypt Village": {
+   "do": [
+    "James Park Recreational Ground"
+   ],
+   "daily_rhythm": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  "New Village": {
+   "do": [
+    "Pot on Point food festival at the Garden Jewelz Foundation",
+    "Butler Park",
+    "New Village Recreation Ground"
+   ],
+   "daily_rhythm": "",
+   "source": "https://www.guardian.co.tt/article/pot-on-point-presents-food-extravaganza-6.2.2565601.343b74f185"
+  },
+  "Fanny Village": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://www.news.gov.tt/archive/E-Gazette/Gazette%202016/Legal%20Notice/Legal%20Notice%20No.%20127%20of%202016.pdf"
+  },
+  "Cap-de-Ville": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://citypopulation.de/en/trinidad/admin/50__point_fortin/"
+  },
+  "Guapo": {
+   "do": [
+    "Guapo Recreational Ground"
+   ],
+   "daily_rhythm": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  "Clifton Hill": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://pointfortinborough.com/home/history-of-point-fortin"
+  },
+  "Point Ligoure": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://citypopulation.de/en/trinidad/admin/50__point_fortin/"
+  },
+  "Hollywood": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://www.news.gov.tt/archive/E-Gazette/Gazette%202016/Legal%20Notice/Legal%20Notice%20No.%20127%20of%202016.pdf"
+  }
+ }
+}

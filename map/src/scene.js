@@ -134,15 +134,23 @@ const MODELS = {
 };
 const FOOTPRINT = { redhouse: .07, towers: .06, napa: .075, clock: .045, mansion: .028, white: .035, castle: .03, church: .045, stadium: .12, fort: .05, mandir: .03, hall: .038, pan: .03, square: .03, trees: .05, savannah: 0, palms: 0, obelisk: .02 };
 
-const LANDMARKS = DATA.pos.landmarks.map(l => ({ ...l, z: l.y }));
+const LANDMARKS = TOWNS.flatMap(t => t.data.landmarks.map(l => ({ ...l, z: l.y, town: t })));
 
-function buildLandmarks() {
+function buildLandmarks(t) {
   const group = new THREE.Group();
-  for (const l of LANDMARKS) {
+  for (const l of LANDMARKS.filter(l => l.town === t)) {
     const g = new THREE.Group(); MODELS[l.model](g);
     g.scale.setScalar(1.15); g.position.set(l.x, heightAt(l.x, l.z), l.z); group.add(g); l.group = g;
   }
   return group;
+}
+
+/* Oil and gas storage tanks where the map records them. */
+function tanks(t) {
+  const list = t.data.tanks || [];
+  const mesh = new THREE.InstancedMesh(cylG(1, 1, 1, 18), new THREE.MeshLambertMaterial({ color: '#e9e6de' }), list.length), o = new THREE.Object3D();
+  list.forEach(([x, z, r], i) => { o.position.set(x, heightAt(x, z), z); o.scale.set(r, Math.min(.05, r * 1.1), r); o.updateMatrix(); mesh.setMatrixAt(i, o.matrix); });
+  mesh.frustumCulled = false; return mesh;
 }
 
 /* ---------- vegetation ---------- */
@@ -160,22 +168,23 @@ function islandForest(maskCtx) {
   for (let tries = 0; spots.length < want && tries < want * 14; tries++) {
     const x = ISLE.x0 + rand() * ISLE.w, z = ISLE.y0 + rand() * ISLE.d, m = ISLE.metres(x, z);
     const i = (((z - ISLE.y0) / ISLE.d * H) | 0) * W + (((x - ISLE.x0) / ISLE.w * W) | 0);
-    if (px[i * 4] < 128 || CITY.has(x, z) || (m < 90 && rand() > .035)) continue;
+    if (px[i * 4] < 128 || townAt(x, z) || (m < 90 && rand() > .035)) continue;
     spots.push([x, heightAt(x, z) - .02, z, .5 + rand() * .7]);
   }
   return scatter(new THREE.ConeGeometry(.17, .42, 5).translate(0, .2, 0), new THREE.MeshLambertMaterial(), spots, ['#2f6f3a', '#3d8643', '#245c37', '#55983f']);
 }
-function cityTrees() {
+function townTrees(t) {
+  const { field, areas, hoods } = t;
   const spots = [], blossom = [];
   const add = (x, z, s) => spots.push([x, heightAt(x, z), z, s]);
-  const coast = (x, z) => CITY_COAST.some(r => inRing(x, z, r));
+  const coast = (x, z) => t.coast.some(r => inRing(x, z, r));
   const want = PHONE ? 3500 : 8000;
   for (let tries = 0; spots.length < want && tries < want * 8; tries++) {
-    const x = CITY.x0 + rand() * CITY.w, z = CITY.y0 + rand() * CITY.d, m = CITY.metres(x, z);
-    if (!coast(x, z) || (m < 40 && rand() > .05) || (findArea(HOOD_LIST, x, z) >= 0 && rand() > .1)) continue;
+    const x = field.x0 + rand() * field.w, z = field.y0 + rand() * field.d, m = field.metres(x, z);
+    if (!coast(x, z) || (m < 40 && rand() > .05) || (findArea(hoods, x, z) >= 0 && rand() > .1)) continue;
     add(x, z, .7 + rand() * .7);
   }
-  for (const a of AREAS) {
+  for (const a of areas) {
     if (a.k !== 'green' && a.k !== 'wood') continue;
     const xs = a.p.map(p => p[0]), zs = a.p.map(p => p[1]);
     const x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs);
@@ -186,8 +195,8 @@ function cityTrees() {
     }
   }
   // the ring of trees around the Savannah, with flowering poui
-  const sav = LANDMARKS.find(l => l.id === 'savannah');
-  const ring = AREAS.filter(a => a.k === 'green' && inRing(sav.x, sav.z, a.p))[0];
+  const sav = LANDMARKS.find(l => l.id === 'savannah' && l.town === t);
+  const ring = sav && areas.find(a => a.k === 'green' && inRing(sav.x, sav.z, a.p));
   if (ring) for (let i = 0; i < ring.p.length; i++) {
     const a = ring.p[i], b = ring.p[(i + 1) % ring.p.length], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / .022);
     for (let k = 0; k < n; k++) {
@@ -241,9 +250,9 @@ function islandTraffic() {
   };
   return pts;
 }
-function cityTraffic() {
-  const paths = STREETS.filter(s => s.c <= 2).map(s => measure(s.p)).filter(p => p.total > .12);
-  const cars = riders(paths, PHONE ? 220 : 520);
+function townTraffic(t) {
+  const paths = t.streets.filter(s => s.c <= 2).map(s => measure(s.p)).filter(p => p.total > .12);
+  const cars = riders(paths, t.key === 'pos' ? (PHONE ? 220 : 520) : (PHONE ? 120 : 280));
   const mesh = new THREE.InstancedMesh(boxG(.0055, .0045, .012), new THREE.MeshBasicMaterial(), cars.length), o = new THREE.Object3D(), c = new THREE.Color();
   cars.forEach((_, i) => mesh.setColorAt(i, c.set(['#ffffff', '#e63946', '#1d3557', '#ffd166', '#2a9d8f', '#adb5bd'][i % 6])));
   mesh.frustumCulled = false;

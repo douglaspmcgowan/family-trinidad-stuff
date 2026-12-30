@@ -8,7 +8,8 @@ def tile(lon, lat, z):
 out = os.path.join(sys.argv[1], "dem")
 os.makedirs(out, exist_ok=True)
 jobs = []
-for z, (w, s, e, n) in ((11, (-61.99, 9.98, -60.86, 10.90)), (14, (-61.60, 10.605, -61.45, 10.74))):
+for z, (w, s, e, n) in ((11, (-61.99, 9.98, -60.86, 10.90)), (14, (-61.60, 10.605, -61.45, 10.74)),
+                        (14, (-61.496, 10.232, -61.418, 10.332)), (14, (-61.718, 10.138, -61.622, 10.208))):
     x0, y0 = tile(w, n, z)
     x1, y1 = tile(e, s, z)
     jobs += [(z, x, y) for x in range(int(x0), int(x1) + 1) for y in range(int(y0), int(y1) + 1)]

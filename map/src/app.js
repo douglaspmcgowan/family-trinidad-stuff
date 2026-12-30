@@ -7,12 +7,13 @@ const CALM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const view = { x: 0, z: 0, d: 420, yaw: -.6, pitch: 1.3 };
 let flight = null, velocity = { x: 0, z: 0 }, hour = 9, targetHour = null;
 let sel = { type: 'island' }, hoverId = 0, activeFlow = null, flowGroup = null, tour = null, showAreas = true;
-let renderer, scene, camera, sun, hemi, isleMat, cityMat, cityGroup, W = 1, H = 1, pad = { r: 0, b: 0 };
+let renderer, scene, camera, sun, hemi, isleMat, waterMat, activeTown = null, lmSkip = null, W = 1, H = 1, pad = { r: 0, b: 0 };
 const movers = [], labels = [];
 
 /* ---------- views ---------- */
 const HOME = () => ({ x: W < H ? -16 : -4, z: 2, d: W < H ? 205 : 148, yaw: 0, pitch: 1.0 });
-const CITY_VIEW = () => { const [x, z] = toXZ(10.6655, -61.520); return { x, z, d: 6.6, yaw: -.22, pitch: .7 }; };
+const townView = key => { const v = TOWN_INFO[key].view, [x, z] = toXZ(v.lat, v.lon); return { x, z, d: v.d, yaw: v.yaw, pitch: v.pitch }; };
+const townOfRegion = i => Object.keys(TOWN_INFO).find(k => TOWN_INFO[k].region === REGION_LIST[i].info.key);
 function fit() {
   // narrow free space needs the camera further back
   const aspect = (W - pad.r) / Math.max(1, H - pad.b);
@@ -42,7 +43,7 @@ function frameRings(rings, extra) {
   return { x: (x0 + x1) / 2, z: (z0 + z1) / 2, d: Math.max(x1 - x0, (z1 - z0) * 1.4) * (extra || 1.5) };
 }
 function level() {
-  const inCity = CITY.has(view.x, view.z);
+  const inCity = !!townAt(view.x, view.z);
   if (inCity && view.d < 1.6) return 2;
   if (inCity && view.d < 20) return 1;
   return 0;
@@ -83,7 +84,8 @@ function groundHit(px, py) {
 function areaAt(px, py) {
   const p = groundHit(px, py);
   if (!p) return null;
-  if (level() > 0) { const i = findArea(HOOD_LIST, ...p); if (i >= 0) return { type: 'hood', i }; }
+  const t = level() > 0 && townAt(...p);
+  if (t) { const i = findArea(t.hoods, ...p); if (i >= 0) return { type: 'hood', i: HOOD_LIST.indexOf(t.hoods[i]) }; }
   const i = findArea(REGION_LIST, ...p);
   return i >= 0 && level() === 0 ? { type: 'region', i } : null;
 }
@@ -93,29 +95,34 @@ const hoodIndex = id => HOOD_LIST.findIndex(h => h.id === id);
 function select(next, noFly) {
   sel = next;
   if (next.type === 'island' && !noFly) fly(HOME());
-  if (next.type === 'city' && !noFly) fly(CITY_VIEW());
+  if (next.type === 'city') { next.town = next.town || 'pos'; if (!noFly) fly(townView(next.town)); }
   if (next.type === 'region' && !noFly) {
-    const r = REGION_LIST[next.i];
-    if (r.info.key === 'port-of-spain') fly(CITY_VIEW()); else fly({ ...frameRings(r.rings, 1.5), pitch: .8, yaw: 0 });
+    const r = REGION_LIST[next.i], town = townOfRegion(next.i);
+    if (town === 'pos') fly(townView('pos')); else fly({ ...frameRings(r.rings, 1.5), pitch: .8, yaw: 0 });
   }
   if (next.type === 'hood' && !noFly) {
     const h = HOOD_LIST[next.i], f = frameRings(h.rings, 1.7);
     fly({ ...f, d: clamp(f.d, 1.2, 4), pitch: .66, yaw: view.yaw });
   }
+  if (next.type === 'poi') {
+    dotsFocus = next.item; refreshAllDots();
+    if (!noFly) fly({ x: next.item.x, z: next.item.z, d: Math.min(view.d, .9), pitch: .9, yaw: view.yaw });
+  } else if (dotsFocus) { dotsFocus = null; refreshAllDots(); }
   if ((next.type === 'landmark' || next.type === 'sight') && !noFly) {
     const s = next.item;
     fly({ x: s.x, z: s.z, d: next.type === 'landmark' ? (s.id === 'savannah' ? 2 : .75) : 9, pitch: next.type === 'landmark' ? .92 : .55, yaw: view.yaw + .4 });
   }
   if (next.type !== 'flows') clearFlow();
   renderPanel();
-  const hash = next.type === 'island' ? 'island' : next.type === 'city' ? 'port-of-spain' :
+  const hash = next.type === 'island' ? 'island' : next.type === 'city' ? TOWN_INFO[next.town].slug :
     next.type === 'region' ? 'region-' + REGION_LIST[next.i].info.key : next.type === 'hood' ? 'hood-' + HOOD_LIST[next.i].id :
     next.type === 'landmark' ? 'place-' + next.item.id : next.type === 'flows' ? 'connections' : '';
   if (hash) try { history.replaceState(null, '', '#' + hash); } catch (e) { /* sandboxed */ }
 }
 function fromHash() {
   const h = location.hash.slice(1);
-  if (h === 'port-of-spain') return { type: 'city' };
+  const town = Object.keys(TOWN_INFO).find(k => TOWN_INFO[k].slug === h);
+  if (town) return { type: 'city', town };
   if (h === 'connections') return { type: 'flows' };
   if (h.startsWith('region-')) { const i = REGION_LIST.findIndex(r => r.info.key === h.slice(7)); if (i >= 0) return { type: 'region', i }; }
   if (h.startsWith('hood-')) { const i = hoodIndex(h.slice(5)); if (i >= 0) return { type: 'hood', i }; }
@@ -175,26 +182,66 @@ function renderPanel() {
   const list = items => { const u = el('ul', 'links'); items.forEach(t => u.appendChild(el('li', null, t))); body.appendChild(u); };
   const crumbs = [['Trinidad', { type: 'island' }]];
 
+  const placeList = (list, limit) => {
+    const u = el('div', 'places');
+    list.slice(0, limit).forEach(p => {
+      const b = el('button', 'place', `<b>${escapeHTML(p.name)}</b><small>${CAT_INFO[p.cat][0]}${p.blurb ? ' \u00b7 ' + escapeHTML(p.blurb) : ''}</small>`);
+      b.type = 'button'; b.style.setProperty('--c', CAT_INFO[p.cat][1]);
+      b.onclick = () => { stopTour(); setCat(p.cat, true); select({ type: 'poi', item: p }); };
+      u.appendChild(b);
+    });
+    body.appendChild(u);
+  };
+  const counts = list => {
+    const wrap = el('div', 'bars'), rows = countBy(list), max = rows.length ? rows[0][1] : 1;
+    rows.forEach(([c, n]) => {
+      const b = el('button', 'barrow', `<span>${CAT_INFO[c][0]}</span><i style="width:${Math.max(3, n / max * 100)}%"></i><em>${n}</em>`);
+      b.type = 'button'; b.style.setProperty('--c', CAT_INFO[c][1]); b.setAttribute('aria-pressed', cats.has(c));
+      b.onclick = () => { setCat(c); b.setAttribute('aria-pressed', cats.has(c)); };
+      wrap.appendChild(b);
+    });
+    body.appendChild(wrap);
+  };
+  const townCrumb = t => [TOWN_INFO[t.key].name, { type: 'city', town: t.key }];
+
   if (sel.type === 'island') {
     art('beach', '#da1f30');
     head('The island', 'Trinidad', 'Mountains in the north, a wide working plain, energy and farms in the south.');
-    para('The southern of the two islands of Trinidad and Tobago, a few kilometres off Venezuela. Pick a region on the map or below, or head straight into the capital.');
-    const go = el('button', 'primary', 'Explore Port of Spain'); go.onclick = () => { stopTour(); select({ type: 'city' }); }; body.appendChild(go);
+    para('The southern of the two islands of Trinidad and Tobago, a few kilometres off Venezuela. Pick a region, or zoom all the way into one of three towns.');
+    Object.entries(TOWN_INFO).forEach(([key, info]) => {
+      const go = el('button', 'primary', 'Explore ' + info.name); go.style.background = info.color;
+      go.onclick = () => { stopTour(); select({ type: 'city', town: key }); }; body.appendChild(go);
+    });
+    sub('Three towns side by side');
+    const keys = Object.keys(TOWN_INFO), n = (k, c) => POIS.filter(p => p.town.key === k && p.cat === c).length;
+    body.appendChild(el('table', 'compare', `<thead><tr><th>Mapped places</th>${keys.map(k => `<th>${TOWN_INFO[k].short}</th>`).join('')}</tr></thead><tbody>` +
+      DATA.cats.filter(c => keys.some(k => n(k, c))).map(c => `<tr><th>${CAT_INFO[c][0]}</th>${keys.map(k => `<td>${n(k, c)}</td>`).join('')}</tr>`).join('') + '</tbody>'));
+    body.appendChild(el('p', 'note', 'Counts of named places in OpenStreetMap. A low number can mean less mapping, not fewer places.'));
     sub('Fourteen regions');
     body.appendChild(chips(REGION_LIST.map((r, i) => [r.name, { type: 'region', i }, r.info.color])));
     sub('Sights');
     body.appendChild(chips(SIGHT_ITEMS.map(s => [s.name, { type: 'sight', item: s }])));
   } else if (sel.type === 'city') {
-    crumbs.push(['Port of Spain', sel]);
-    art('towers', '#e4572e');
-    head('The capital', 'Port of Spain', 'Grid downtown, gingerbread west, pan and bright houses east, green in the middle.');
-    para('It grew from the foot of the Laventille hills: a Spanish grid by the water, then suburbs spreading west and north around the Savannah, and up the valleys and hills.');
+    const t = townByKey(sel.town), info = TOWN_INFO[sel.town];
+    crumbs.push([info.name, sel]);
+    art(info.art, info.color);
+    head(info.kicker, info.name, info.mood);
+    para(info.text);
     sub('Neighbourhoods');
-    body.appendChild(chips(HOOD_LIST.map((h, i) => [h.info.name, { type: 'hood', i }, h.info.color])));
-    sub('How the city fits together');
-    list(['Downtown is where people work and change buses.', 'Woodbrook and St. James take over after dark.', 'The Savannah separates the grand west from the hillside east.', 'Laventille, Belmont and Gonzales gave the city its music and mas.']);
-    sub('Landmarks');
-    body.appendChild(chips(LANDMARKS.filter(l => l.tier < 2).map(l => [l.name, { type: 'landmark', item: l }])));
+    body.appendChild(chips(t.hoods.map(h => [h.info.name, { type: 'hood', i: HOOD_LIST.indexOf(h) }, h.info.color])));
+    sub('How it fits together');
+    list(info.fits);
+    if (info.timeline) { sub('Through time'); list(info.timeline); }
+    const lms = LANDMARKS.filter(l => l.town === t && l.tier < 2);
+    if (lms.length) { sub('Landmarks'); body.appendChild(chips(lms.map(l => [l.name, { type: 'landmark', item: l }]))); }
+    const mine = POIS.filter(p => p.town === t);
+    sub('What is here (tap to show on the map)'); counts(mine);
+    const noted = mine.filter(p => p.blurb);
+    if (noted.length) { sub('Places people go'); placeList(noted, 40); }
+    if (t.data.extra.length) {
+      sub('Also mentioned (not pinned)');
+      list(t.data.extra.slice(0, 30).map(([name, hood, blurb]) => `<b>${escapeHTML(name)}</b>${hood ? ' (' + escapeHTML(hood) + ')' : ''}. ${escapeHTML(blurb)}`));
+    }
     body.appendChild(el('p', 'note', 'Neighbourhood edges are drawn by this map as a guide; they are not official boundaries.'));
   } else if (sel.type === 'region') {
     const r = REGION_LIST[sel.i], i = r.info; crumbs.push([r.name, sel]);
@@ -204,21 +251,40 @@ function renderPanel() {
     sub('How it connects'); list(i.links);
     const here = SIGHT_ITEMS.filter(s => findArea(REGION_LIST, s.x, s.z) === sel.i);
     if (here.length) { sub('Places here'); body.appendChild(chips(here.map(s => [s.name, { type: 'sight', item: s }]))); }
-    if (i.key === 'port-of-spain') { const go = el('button', 'primary', 'Open the city map'); go.onclick = () => select({ type: 'city' }); body.appendChild(go); }
+    const town = townOfRegion(sel.i);
+    if (town) { const go = el('button', 'primary', 'Open the ' + TOWN_INFO[town].name + ' map'); go.onclick = () => select({ type: 'city', town }); body.appendChild(go); }
   } else if (sel.type === 'hood') {
-    const h = HOOD_LIST[sel.i], i = h.info; crumbs.push(['Port of Spain', { type: 'city' }], [i.name, sel]);
+    const h = HOOD_LIST[sel.i], i = h.info; crumbs.push(townCrumb(h.town), [i.name, sel]);
     art(i.art, i.color);
     head(i.tag, i.name, i.mood); para(i.text);
-    const here = LANDMARKS.filter(l => l.hood === h.id);
+    const life = h.town.data.life[i.name] || h.town.data.life[h.id];
+    if (life) {
+      if (life.daily_rhythm) { sub('A day here'); para(escapeHTML(life.daily_rhythm)); }
+      if (life.do && life.do.length) { sub('What people do'); list(life.do.map(escapeHTML)); }
+    }
+    const here = LANDMARKS.filter(l => l.town === h.town && l.hood === h.id);
     if (here.length) { sub('Landmarks here'); body.appendChild(chips(here.map(l => [l.name, { type: 'landmark', item: l }]))); }
+    const mine = POIS.filter(p => p.hood === h);
+    if (mine.length) {
+      sub('What is here (tap to show on the map)'); counts(mine);
+      sub('Named places'); placeList([...mine].sort((a, b) => !!b.blurb - !!a.blurb || a.name.localeCompare(b.name)), 60);
+    }
     sub('Next door');
-    const near = HOOD_LIST.map((o, k) => [k, Math.hypot(o.c[0] - h.c[0], o.c[1] - h.c[1])]).filter(([k]) => k !== sel.i).sort((a, b) => a[1] - b[1]).slice(0, 4);
-    body.appendChild(chips(near.map(([k]) => [HOOD_LIST[k].info.name, { type: 'hood', i: k }, HOOD_LIST[k].info.color])));
+    const near = h.town.hoods.filter(o => o !== h).map(o => [o, Math.hypot(o.c[0] - h.c[0], o.c[1] - h.c[1])]).sort((a, b) => a[1] - b[1]).slice(0, 4);
+    body.appendChild(chips(near.map(([o]) => [o.info.name, { type: 'hood', i: HOOD_LIST.indexOf(o) }, o.info.color])));
   } else if (sel.type === 'landmark') {
-    const l = sel.item, k = hoodIndex(l.hood), i = HOOD_LIST[k].info; crumbs.push(['Port of Spain', { type: 'city' }], [i.name, { type: 'hood', i: k }], [l.name, sel]);
+    const l = sel.item, k = hoodIndex(l.hood), i = HOOD_LIST[k].info; crumbs.push(townCrumb(l.town), [i.name, { type: 'hood', i: k }], [l.name, sel]);
     art({ redhouse: 'mansion', towers: 'towers', napa: 'towers', clock: 'church', mansion: 'mansion', white: 'mansion', castle: 'mansion', church: 'church', stadium: 'stadium', fort: 'fort', mandir: 'temple', obelisk: 'savannah', hall: 'market', square: 'savannah', palms: 'savannah', trees: 'savannah', pan: 'pan', savannah: 'savannah' }[l.model], i.color);
     head('Landmark \u00b7 ' + i.name, l.name); para(l.text);
     body.appendChild(chips([['More of ' + i.name, { type: 'hood', i: k }, i.color]]));
+  } else if (sel.type === 'poi') {
+    const p = sel.item, k = HOOD_LIST.indexOf(p.hood); crumbs.push(townCrumb(p.town), [p.hood.info.name, { type: 'hood', i: k }], [p.name, sel]);
+    head(CAT_INFO[p.cat][0] + ' \u00b7 ' + p.hood.info.name, escapeHTML(p.name));
+    if (p.blurb) para(escapeHTML(p.blurb)); else para('A named place from OpenStreetMap. No description yet.');
+    if (p.when) { sub('Usually busiest'); para(escapeHTML(p.when)); }
+    if (p.source) { const a = el('a', 'source', 'Where this note comes from'); a.href = p.source; a.target = '_blank'; a.rel = 'noopener'; body.appendChild(a); }
+    sub('Nearby');
+    placeList(POIS.filter(o => o !== p && o.town === p.town).map(o => [o, Math.hypot(o.x - p.x, o.z - p.z)]).sort((a, b) => a[1] - b[1]).slice(0, 8).map(o => o[0]), 8);
   } else if (sel.type === 'sight') {
     const s = sel.item, r = findArea(REGION_LIST, s.x, s.z);
     if (r >= 0) crumbs.push([REGION_LIST[r].name, { type: 'region', i: r }]);
@@ -237,6 +303,21 @@ function renderPanel() {
     });
     body.appendChild(wrap);
     body.appendChild(el('p', 'note', 'The arcs show direction, not exact routes or pipelines.'));
+    const links = DATA.island.links, src = o => (/^https?:/.test(o.source || '') ? ` <a class="source" href="${escapeHTML(o.source)}" target="_blank" rel="noopener">source</a>` : '');
+    sub('On the map');
+    const opts = el('div', 'opts');
+    Object.entries(LAYERS).forEach(([id, l]) => {
+      const b = el('button', 'opt', l.name); b.type = 'button'; b.style.setProperty('--c', l.color); b.setAttribute('aria-pressed', !!layerOn[id]);
+      b.onclick = () => { setLayer(id, !layerOn[id]); b.setAttribute('aria-pressed', !!layerOn[id]); };
+      opts.appendChild(b);
+    });
+    body.appendChild(opts);
+    const maxi = (links.maxi || []).filter(m => !/tobago/i.test(m.area || ''));
+    if (maxi.length) { sub('Maxi taxi colours'); list(maxi.map(m => `<b class="band" style="--c:${escapeHTML(m.band)}">${escapeHTML(m.band)}</b> ${escapeHTML(m.area || '')}${m.from && m.to ? ': ' + escapeHTML(m.from) + ' to ' + escapeHTML(m.to) : ''}${src(m)}`)); }
+    const routes = links.routes || [];
+    if (routes.length) { sub('Getting between places'); list(routes.map(r => `<b>${escapeHTML(r.from)} to ${escapeHTML(r.to)}</b> by ${escapeHTML(r.mode)}${r.minutes ? ', about ' + r.minutes + ' min' : ''}${r.rush_minutes ? ' (' + r.rush_minutes + ' at rush hour)' : ''}. ${escapeHTML(r.note || '')}${src(r)}`)); }
+    if ((links.events || []).length) { sub('Through the year'); list(links.events.map(e => `<b>${escapeHTML(e.name)}</b> (${escapeHTML(e.month || '')}). ${escapeHTML(e.what || '')}${src(e)}`)); }
+    if ((links.facts || []).length) { sub('Worth knowing'); list(links.facts.map(f => `<b>${escapeHTML(f.title)}</b>. ${escapeHTML(f.text)}${src(f)}`)); }
   }
   const nav = $('#crumbs'); nav.innerHTML = '';
   crumbs.forEach(([label, next], k) => {
@@ -269,24 +350,22 @@ function label(kind, text, x, z, min, max, prio, onClick, color, lift) {
 let SIGHT_ITEMS = [];
 function makeLabels() {
   SIGHT_ITEMS = SIGHTS.map(s => { const [x, z] = toXZ(...s.at); return { ...s, x, z }; });
-  REGION_LIST.forEach((r, i) => r.info.key !== 'port-of-spain' && label('region', r.name, r.c[0], r.c[1], 24, 1e9, r.info.key === 'port-of-spain' ? 9.5 : 7 + r.area / 2000, () => select({ type: 'region', i }), r.info.color, .5));
-  const [px, pz] = toXZ(10.6520, -61.5150);
-  label('capital', '\u2605 Port of Spain', px, pz, 14, 1e9, 20, () => select({ type: 'city' }), null, .9);
-  SIGHT_ITEMS.forEach(s => label('sight', `<i>${s.icon}</i><span>${s.name}</span>`, s.x, s.z, 3, 90, 5, () => select({ type: 'sight', item: s }), null, .35));
-  DATA.island.towns.forEach(([name, rank, x, z]) => {
-    if (name !== 'Port of Spain' && !(CITY.has(x, z) && rank > 0)) label('town r' + rank, name, x, z, 0, [110, 70, 26][rank], 4 - rank, null, null, .1);
+  const tag = (i, next) => { labels[labels.length - 1].next = next; };
+  REGION_LIST.forEach((r, i) => { if (townOfRegion(i)) return; label('region', r.name, r.c[0], r.c[1], 24, 1e9, 7 + r.area / 2000, () => select({ type: 'region', i }), r.info.color, .5); tag(i, { type: 'region', i }); });
+  Object.entries(TOWN_INFO).forEach(([key, info], k) => {
+    const [x, z] = toXZ(...info.pin);
+    label('capital', (key === 'pos' ? '\u2605 ' : '') + info.name, x, z, 14, 1e9, 20 - k, () => select({ type: 'city', town: key }), info.color, .9);
+    tag(k, { type: 'city', town: key });
   });
-  DATA.island.peaks.slice(0, 7).forEach(([name, x, z, m]) => label('peak', `\u25b2 ${name}<small>${m} m</small>`, x, z, 6, 75, 3, null, null, .2));
+  SIGHT_ITEMS.forEach(s => { label('sight', `<i>${s.icon}</i><span>${s.name}</span>`, s.x, s.z, 3, 90, 5, () => select({ type: 'sight', item: s }), null, .35); tag(0, { type: 'sight', item: s }); });
+  DATA.island.towns.forEach(([name, rank, x, z]) => {
+    if (!Object.values(TOWN_INFO).some(i => i.name === name) && !(townAt(x, z) && rank > 0)) label('town r' + rank, name, x, z, 0, [110, 70, 26][rank], 4 - rank, null, null, .1);
+  });
+  DATA.island.peaks.slice(0, 7).filter(([name]) => !HOOD_LIST.some(h => h.info.name === name)).forEach(([name, x, z, m]) => label('peak', `\u25b2 ${name}<small>${m} m</small>`, x, z, 6, 75, 3, null, null, .2));
   [['Gulf of Paria', 10.42, -61.70], ['Caribbean Sea', 10.90, -61.28], ['Atlantic Ocean', 10.42, -60.82], ['Columbus Channel', 9.97, -61.45], ['to Venezuela \u2190', 10.62, -61.93], ['to Tobago \u2197', 10.93, -60.93]]
     .forEach(([t, lat, lon]) => { const [x, z] = toXZ(lat, lon); label('sea', t, x, z, 30, 1e9, 6, null); });
-  HOOD_LIST.forEach((h, i) => label('hood', h.info.name, h.c[0], h.c[1], .9, 14, h.id === 'savannah' || h.id === 'downtown' ? 16 : 10, () => select({ type: 'hood', i }), h.info.color, .09));
-  LANDMARKS.forEach(l => label('mark', `<span>${l.name}</span>`, l.x, l.z, 0, [12, 5.5, 3.2, 1.8][l.tier], 14 - l.tier * 2, () => select({ type: 'landmark', item: l }), HOOD_LIST[hoodIndex(l.hood)].info.color, l.model === 'towers' ? .22 : .11));
-  const seen = new Set();
-  STREETS.filter(s => s.name && s.c <= 3).map(s => ({ ...s, m: measure(s.p) })).sort((a, b) => b.m.total - a.m.total).forEach(s => {
-    if (seen.has(s.name) || seen.size > 170) return; seen.add(s.name);
-    const [x, z] = along(s.m, s.m.total / 2);
-    label('street', s.name, x, z, 0, s.c <= 2 ? 3.4 : 1.5, 1, null, null, .01);
-  });
+  HOOD_LIST.forEach((h, i) => { label('hood', h.info.name, h.c[0], h.c[1], .9, 14, h.info.major ? 16 : 10, () => select({ type: 'hood', i }), h.info.color, .09); tag(i, { type: 'hood', i }); });
+  LANDMARKS.forEach(l => { label('mark', `<span>${l.name}</span>`, l.x, l.z, 0, [12, 5.5, 3.2, 1.8][l.tier], 14 - l.tier * 2, () => select({ type: 'landmark', item: l }), HOOD_LIST[hoodIndex(l.hood)].info.color, l.model === 'towers' ? .22 : .11); tag(0, { type: 'landmark', item: l }); });
   labels.sort((a, b) => b.prio - a.prio);
 }
 let chrome = [];
@@ -314,6 +393,54 @@ function updateLabels() {
   }
 }
 
+/* Street names are added when a town is first built. */
+function streetLabels(t) {
+  const seen = new Set();
+  t.streets.filter(s => s.name && s.c <= 3).map(s => ({ ...s, m: measure(s.p) })).sort((a, b) => b.m.total - a.m.total).forEach(s => {
+    if (seen.has(s.name) || seen.size > 170) return; seen.add(s.name);
+    const [x, z] = along(s.m, s.m.total / 2);
+    label('street', s.name, x, z, 0, s.c <= 2 ? 3.4 : 1.5, 1, null, null, .01);
+  });
+  labels.sort((a, b) => b.prio - a.prio);
+}
+
+/* ---------- towns are painted and built the first time they are visited ---------- */
+function buildTown(t) {
+  if (t.built) return;
+  t.built = true;
+  const maxTex = renderer.capabilities.maxTextureSize;
+  unpackTown(t);
+  const mask = maskMap(t.field, t.coast, 2048), ids = idMap(t.field, t.hoods, 2048);
+  t.mat = terrainMaterial({
+    paint: texture(paintTown(t, maxTex), false, renderer), ids: texture(ids, true, renderer), mask: texture(mask, false, renderer),
+    lights: texture(townLights(t, maxTex), false, renderer), texel: new THREE.Vector2(1.3 / ids.width, 1.3 / ids.height),
+  }, t.hoods);
+  t.shore = texture(shoreMap(mask, 7), false, renderer);
+  t.group = new THREE.Group(); t.group.visible = false; scene.add(t.group);
+  t.group.add(new THREE.Mesh(terrainGeometry(t.field, 1), t.mat));
+  const skip = LANDMARKS.filter(l => l.town === t && FOOTPRINT[l.model]).map(l => ({ x: l.x, z: l.z, r: FOOTPRINT[l.model] * 1.1 }));
+  t.group.add(buildingsMesh(t, skip));
+  t.props = new THREE.Group(); t.group.add(t.props);
+  t.traffic = townTraffic(t);
+  t.props.add(buildLandmarks(t), townTrees(t), t.traffic, tanks(t));
+  t.dots = makeDots(t); t.group.add(t.dots); refreshDots(t);
+  t.dots.material.uniforms.dpr.value = ratio;
+  streetLabels(t);
+}
+function setActive(t) {
+  if (t === activeTown) return;
+  if (activeTown) activeTown.group.visible = false;
+  activeTown = t;
+  isleMat.uniforms.holeOn.value = t ? 1 : 0;
+  waterMat.uniforms.cityOn.value = t ? 1 : 0;
+  if (!t) return;
+  buildTown(t);
+  t.group.visible = true; SHARED.grow.value = 0;
+  isleMat.uniforms.hole.value.set(t.field.x0, t.field.y0, t.field.x1, t.field.y1);
+  waterMat.uniforms.city.value = t.shore;
+  waterMat.uniforms.cityBox.value.set(t.field.x0, t.field.y0, t.field.w, t.field.d);
+}
+
 /* ---------- input ---------- */
 function zoomBy(factor, px, py) {
   flight = null;
@@ -331,7 +458,7 @@ function panPixels(x0, y0, x1, y1) {
   return [dx, dz];
 }
 function bindInput(canvas) {
-  const points = new Map(); let moved = 0, gesture = null, downAt = 0, lastTap = 0;
+  const points = new Map(); let moved = 0, gesture = null, downAt = 0, lastTap = 0, press = 0, held = false;
   const stage = $('#stage');
   const pos = e => [e.clientX, e.clientY];
   let onLabel = false, dragged = false;
@@ -346,11 +473,26 @@ function bindInput(canvas) {
     if (points.size === 1) { moved = 0; downAt = performance.now(); }
     else moved = 99;
     gesture = null;
+    // a finger held still shows the same card a mouse gets on hover
+    clearTimeout(press); hideTip(); held = false;
+    if (points.size === 1 && e.pointerType === 'touch') {
+      const label_ = e.target.closest('.lb'), [px, py] = pos(e);
+      press = setTimeout(() => {
+        const l = label_ && labels.find(o => o.b === label_);
+        const thing = l ? (l.tip ? { tip: l.tip } : l.next && { next: l.next }) : thingAt(px, py, 24);
+        if (thing && moved < 9) { held = true; dragged = true; showTip(thing, px, py - 90); }
+      }, 450);
+    }
   });
   stage.addEventListener('pointermove', e => {
     const cur = points.get(e.pointerId);
-    if (!cur) { if (e.pointerType === 'mouse' && e.target === canvas) hover(e); return; }
+    if (!cur) { if (e.pointerType === 'mouse') hover(e, canvas); return; }
     const [x0, y0] = cur.p, [x1, y1] = pos(e);
+    if (moved > 8 || points.size > 1) { clearTimeout(press); hideTip(); }
+    if (held) {
+      if (Math.hypot(x1 - x0, y1 - y0) < 10) return;
+      held = false; hideTip();   // the finger moved off: carry on as a drag
+    }
     if (points.size === 1) {
       moved += Math.abs(x1 - x0) + Math.abs(y1 - y0);
       if (moved > 8 && !dragged) { dragged = true; hold(e.pointerId); }
@@ -387,14 +529,19 @@ function bindInput(canvas) {
     if (!points.delete(e.pointerId)) return;
     canvas.classList.remove('drag');
     if (performance.now() - downAt > 400) velocity.x = velocity.z = 0;
-    if (points.size === 0 && moved < 9 && !onLabel && e.type === 'pointerup') {
+    clearTimeout(press);
+    if (points.size === 0 && moved < 9 && !onLabel && !held && e.type === 'pointerup') {
       velocity.x = velocity.z = 0;
       const now = performance.now();
+      if (toolClick(e.clientX, e.clientY)) { lastTap = 0; return; }
+      const poi = poiAt(e.clientX, e.clientY, e.pointerType === 'mouse' ? 12 : 24);
+      if (poi) { select({ type: 'poi', item: poi }); lastTap = 0; return; }
       if (now - lastTap < 320) { const p = groundHit(e.clientX, e.clientY); if (p) fly({ x: p[0], z: p[1], d: Math.max(.5, view.d * .4) }, 800); }
       else { const a = areaAt(e.clientX, e.clientY); if (a) select(a); }
       lastTap = now;
     }
   };
+  stage.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hideTip(); hoverId = 0; } });
   stage.addEventListener('pointerup', up);
   stage.addEventListener('pointercancel', up);
   stage.addEventListener('contextmenu', e => e.preventDefault());
@@ -412,19 +559,31 @@ function bindInput(canvas) {
       '+': () => zoomBy(.75), '=': () => zoomBy(.75), '-': () => zoomBy(1.33),
       q: () => fly({ yaw: view.yaw - .4 }, 300), e: () => fly({ yaw: view.yaw + .4 }, 300),
       r: () => { view.pitch = clamp(view.pitch + .1, .22, 1.5); }, f: () => { view.pitch = clamp(view.pitch - .1, .22, 1.5); },
-      Escape: () => { closeSearch(); if (sel.type === 'hood' || sel.type === 'landmark') select({ type: 'city' }); else select({ type: 'island' }); },
+      Escape: () => {
+        closeSearch(); hideTip();
+        if (!$('#layers').hidden) { $('#layers').hidden = true; return; }
+        if (tool) { setTool(null); return; }
+        const town = sel.type === 'hood' ? HOOD_LIST[sel.i].town : (sel.type === 'landmark' || sel.type === 'poi') ? sel.item.town : null;
+        select(town ? { type: 'city', town: town.key } : { type: 'island' });
+      },
       '/': () => openSearch(),
     }[e.key];
     if (act) { e.preventDefault(); stopTour(); flight = null; act(); }
   });
 }
 let hoverAt = 0;
-function hover(e) {
-  if (performance.now() - hoverAt < 60) return;
+function hover(e, canvas) {
+  if (performance.now() - hoverAt < 50) return;
   hoverAt = performance.now();
-  const a = areaAt(e.clientX, e.clientY);
-  hoverId = a ? a.i + 1 : 0;
-  e.target.style.cursor = a ? 'pointer' : '';
+  const b = e.target.closest && e.target.closest('.lb');
+  let thing = null;
+  if (b) { const l = labels.find(o => o.b === b); thing = l && (l.tip ? { tip: l.tip } : l.next ? { next: l.next } : null); }
+  else if (e.target === canvas) thing = thingAt(e.clientX, e.clientY, 12);
+  // the area under the pointer lights up even when a dot or street is in front of it
+  const area = thing && thing.next ? thing.next : e.target === canvas ? areaAt(e.clientX, e.clientY) : null;
+  hoverId = !area ? 0 : area.type === 'hood' ? HOOD_LIST[area.i].local + 1 : area.type === 'region' ? area.i + 1 : 0;
+  canvas.style.cursor = tool ? 'crosshair' : thing && !thing.street ? 'pointer' : '';
+  showTip(thing, e.clientX, e.clientY);
 }
 
 /* ---------- search ---------- */
@@ -434,7 +593,9 @@ function searchItems() {
     ...HOOD_LIST.map((h, i) => [h.info.name, 'Neighbourhood', { type: 'hood', i }]),
     ...LANDMARKS.map(l => [l.name, 'Landmark', { type: 'landmark', item: l }]),
     ...SIGHT_ITEMS.map(s => [s.name, 'Sight', { type: 'sight', item: s }]),
+    ...Object.entries(TOWN_INFO).map(([town, i]) => [i.name, 'City map', { type: 'city', town }]),
     ...DATA.island.towns.map(([name, , x, z]) => [name, 'Town', { town: { x, z } }]),
+    ...POIS.map(p => [p.name, CAT_INFO[p.cat][0] + ' \u00b7 ' + TOWN_INFO[p.town.key].short, { type: 'poi', item: p }]),
   ];
 }
 let found = [];
@@ -443,17 +604,18 @@ function closeSearch() { $('#search').hidden = true; }
 function runSearch() {
   const norm = s => s.toLowerCase().replace(/[\u2019'.]/g, '');
   const q = norm($('#q').value.trim()), all = searchItems();
-  found = (q ? all.filter(i => norm(i[0]).includes(q)).sort((a, b) => norm(a[0]).indexOf(q) - norm(b[0]).indexOf(q)) : all.filter(i => i[1] !== 'Town')).slice(0, 40);
+  found = (q ? all.filter(i => norm(i[0]).includes(q)).sort((a, b) => norm(a[0]).indexOf(q) - norm(b[0]).indexOf(q)) : all.filter(i => i[1] !== 'Town' && i[2].type !== 'poi')).slice(0, 60);
   const box = $('#results'); box.innerHTML = '';
   if (!found.length) box.appendChild(el('p', 'note', 'No place by that name on this map.'));
   found.forEach(i => {
-    const b = el('button', null, `<span>${i[0]}</span><small>${i[1]}</small>`); b.type = 'button';
+    const b = el('button', null, `<span>${escapeHTML(i[0])}</span><small>${i[1]}</small>`); b.type = 'button';
     b.onclick = () => pick(i); box.appendChild(b);
   });
 }
 function pick([, , next]) {
   closeSearch(); stopTour();
-  if (next.town) fly({ x: next.town.x, z: next.town.z, d: 7, pitch: .7 }); else select(next);
+  if (next.type === 'poi') setCat(next.item.cat, true);
+  if (next.town && !next.type) fly({ x: next.town.x, z: next.town.z, d: 7, pitch: .7 }); else select(next);
 }
 
 /* ---------- tour ---------- */
@@ -511,7 +673,7 @@ function layout() {
   labels.forEach(l => { l.w = 0; });
 }
 
-let last = 0, frames = 0, slow = 0, ratio = 1, cityOn = false, lastLevel = -1;
+let last = 0, frames = 0, slow = 0, ratio = 1, lastLevel = -1, lastHere = '', lastBusy = 0;
 function frame(now) {
   requestAnimationFrame(frame);
   const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
@@ -522,22 +684,29 @@ function frame(now) {
     const k = Math.exp(-dt * 5); velocity.x *= k; velocity.z *= k;
   }
   if (targetHour !== null) { hour += (targetHour - hour) * Math.min(1, dt * 1.2); applyTime(); }
+  if (busyMode && Math.abs(hour - lastBusy) > .2) { lastBusy = hour; refreshDots(activeTown); }
   placeCamera();
 
-  const inCity = CITY.has(view.x, view.z) && view.d < 34;
-  if (inCity !== cityOn) { cityOn = inCity; cityGroup.visible = inCity; isleMat.uniforms.holeOn.value = inCity ? 1 : 0; }
-  const want = inCity && view.d < 18 ? 1 : 0;
-  SHARED.grow.value = clamp(SHARED.grow.value + (want ? dt / 2.2 : -dt / .8), 0, 1);
-  cityGroup.userData.props.visible = SHARED.grow.value > .35;
+  // a long flight passing over a town should not stop to build it
+  const near = view.d < 34 ? townAt(view.x, view.z) : null;
+  if (!near || near.built || !flight || flight.t > .72) setActive(near || null);
+  const t_ = activeTown;
+  SHARED.grow.value = clamp(SHARED.grow.value + (t_ && view.d < 18 ? dt / 2.2 : -dt / .8), 0, 1);
+  if (t_) t_.props.visible = SHARED.grow.value > .35;
+  if (dayPlaying) { hour += dt * 1.1; if (hour > 22) hour = 5; applyTime(); }
 
   isleMat.uniforms.tintAmt.value = showAreas ? clamp((view.d - 30) / 60, 0, 1) * .42 : 0;
   isleMat.uniforms.picked.value = sel.type === 'region' ? sel.i + 1 : 0;
   isleMat.uniforms.hover.value = level() === 0 ? hoverId : 0;
-  cityMat.uniforms.tintAmt.value = showAreas ? clamp((view.d - 1.2) / 3, 0, 1) * .22 : 0;
-  cityMat.uniforms.picked.value = sel.type === 'hood' ? sel.i + 1 : 0;
-  cityMat.uniforms.hover.value = level() > 0 ? hoverId : 0;
+  if (t_) {
+    const mine = sel.type === 'hood' && HOOD_LIST[sel.i].town === t_;
+    t_.mat.uniforms.tintAmt.value = showAreas && !busyMode ? clamp((view.d - 1.2) / 3, 0, 1) * .22 : 0;
+    t_.mat.uniforms.picked.value = mine ? HOOD_LIST[sel.i].local + 1 : 0;
+    t_.mat.uniforms.hover.value = level() > 0 ? hoverId : 0;
+    t_.traffic.userData.tick(dt, t, view.d, SHARED.night.value);
+  }
 
-  for (const m of movers) if (m.parent && (m.parent !== cityGroup.userData.props || cityOn)) m.userData.tick(dt, t, view.d, SHARED.night.value);
+  for (const m of movers) if (m.parent) m.userData.tick(dt, t, view.d, SHARED.night.value);
   scene.userData.stars.material.opacity = SHARED.night.value;
   scene.userData.stars.position.copy(camera.position);
 
@@ -547,12 +716,18 @@ function frame(now) {
   const lv = level();
   if (lv !== lastLevel) {
     lastLevel = lv; document.body.dataset.level = lv;
-    $('#level-island').setAttribute('aria-pressed', lv === 0); $('#level-city').setAttribute('aria-pressed', lv > 0);
     if (!flight && !tour) {
-      if (lv === 0 && (sel.type === 'city' || sel.type === 'hood' || sel.type === 'landmark')) select({ type: 'island' }, true);
-      else if (lv > 0 && sel.type === 'island') select({ type: 'city' }, true);
+      if (lv === 0 && (sel.type === 'city' || sel.type === 'hood' || sel.type === 'landmark' || sel.type === 'poi')) select({ type: 'island' }, true);
+      else if (lv > 0 && sel.type === 'island' && activeTown) select({ type: 'city', town: activeTown.key }, true);
     }
+    layout();
   }
+  const here = level() > 0 && activeTown ? activeTown.key : 'island';
+  if (here !== lastHere) {
+    lastHere = here;
+    document.querySelectorAll('[data-go]').forEach(b => b.setAttribute('aria-pressed', b.dataset.go === here));
+  }
+  updateMini();
   $('#needle').style.transform = `rotate(${view.yaw}rad)`;
   const perPx = view.d * fit() * 2 * Math.tan(camera.fov * Math.PI / 360) / H;
   const nice = [.02, .05, .1, .2, .5, 1, 2, 5, 10, 20, 50].find(n => n / perPx > 46) || 50;
@@ -565,11 +740,17 @@ function frame(now) {
 }
 
 function wireUI() {
-  $('#level-island').onclick = () => { stopTour(); select({ type: 'island' }); };
-  $('#level-city').onclick = () => { stopTour(); select({ type: 'city' }); };
-  $('#connect').onclick = () => { stopTour(); openPanel(true); select({ type: 'flows' }); if (!activeFlow) { showFlow('commute'); renderPanel(); } };
+  // a mouse wheel has no sideways motion, so turn it into one for the category row
+  $('#cats').addEventListener('wheel', e => { e.preventDefault(); $('#cats').scrollLeft += e.deltaY + e.deltaX; }, { passive: false });
+  document.querySelectorAll('[data-go]').forEach(b => {
+    b.onclick = () => { stopTour(); select(b.dataset.go === 'island' ? { type: 'island' } : { type: 'city', town: b.dataset.go }); };
+  });
+  $('#layers-open').onclick = () => { $('#layers').hidden = !$('#layers').hidden; if (!$('#layers').hidden) renderLayers(); };
+  $('#layers-close').onclick = () => { $('#layers').hidden = true; };
+  $('#tool-off').onclick = () => setTool(null);
+  renderCats(); makeMini();
+  $('#connect').onclick = () => { stopTour(); setTool(null); openPanel(true); select({ type: 'flows' }); if (!activeFlow) { showFlow('commute'); renderPanel(); } };
   $('#tour').onclick = () => (tour ? stopTour() : startTour());
-  $('#areas').onclick = () => { showAreas = !showAreas; $('#areas').setAttribute('aria-pressed', showAreas); };
   $('#zin').onclick = () => { stopTour(); fly({ d: clamp(view.d * .55, .35, 230) }, 450); };
   $('#zout').onclick = () => { stopTour(); fly({ d: clamp(view.d * 1.8, .35, 230) }, 450); };
   $('#north').onclick = () => fly({ yaw: 0 }, 600);
@@ -606,28 +787,16 @@ function start() {
   const maxTex = renderer.capabilities.maxTextureSize;
 
   const isleMask = maskMap(ISLE, COAST, Math.min(PHONE ? 2048 : 4096, maxTex));
-  const cityMask = maskMap(CITY, CITY_COAST, 2048);
-  const isleIds = idMap(ISLE, REGION_LIST, Math.min(2048, maxTex)), cityIds = idMap(CITY, HOOD_LIST, 2048);
+  const isleIds = idMap(ISLE, REGION_LIST, Math.min(2048, maxTex));
   const maps = (paint, ids, mask, lights) => ({
     paint: texture(paint, false, renderer), ids: texture(ids, true, renderer), mask: texture(mask, false, renderer),
     lights: texture(lights, false, renderer), texel: new THREE.Vector2(1.3 / ids.width, 1.3 / ids.height),
   });
-  isleMat = terrainMaterial(maps(paintIsland(maxTex), isleIds, isleMask, islandLights(maxTex)), REGION_LIST, new THREE.Vector4(CITY.x0, CITY.y0, CITY.x1, CITY.y1));
-  cityMat = terrainMaterial(maps(paintCity(maxTex), cityIds, cityMask, cityLights(maxTex)), HOOD_LIST);
+  isleMat = terrainMaterial(maps(paintIsland(maxTex), isleIds, isleMask, islandLights(maxTex)), REGION_LIST, new THREE.Vector4());
   scene.add(new THREE.Mesh(terrainGeometry(ISLE, 1), isleMat));
 
-  const water = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2),
-    waterMaterial(texture(shoreMap(isleMask, 5), false, renderer), texture(shoreMap(cityMask, 7), false, renderer)));
-  scene.add(water);
-
-  const lm = buildLandmarks();
-  cityGroup = new THREE.Group(); cityGroup.visible = false; scene.add(cityGroup);
-  cityGroup.add(new THREE.Mesh(terrainGeometry(CITY, 1), cityMat));
-  const skip = LANDMARKS.filter(l => FOOTPRINT[l.model]).map(l => ({ x: l.x, z: l.z, r: FOOTPRINT[l.model] * 1.1 }));
-  cityGroup.add(buildingsMesh(skip));
-  const props = new THREE.Group(); cityGroup.add(props); cityGroup.userData.props = props;
-  const cars = cityTraffic();
-  props.add(lm, cityTrees(), cars);
+  waterMat = waterMaterial(texture(shoreMap(isleMask, 5), false, renderer));
+  scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2), waterMat));
 
   scene.add(islandForest(isleMask.getContext('2d')));
   const traffic = islandTraffic(), boats = fleet(), sky = clouds(), st = stars();
@@ -635,7 +804,7 @@ function start() {
   const corbeaux = flock(10.69, -61.505, 8, '#1a1a1a', .03, .5, 1.1), far = flock(10.73, -61.28, 16, '#ffffff', .25, 5, 2.6);
   scene.add(traffic, boats, sky, st, ibis, ibis2, corbeaux, far);
   scene.userData.stars = st;
-  movers.push(traffic, cars, boats, sky, ibis, ibis2, corbeaux, far);
+  movers.push(traffic, boats, sky, ibis, ibis2, corbeaux, far);
 
   makeLabels(); wireUI(); bindInput(canvas);
   if (matchMedia('(max-width: 760px)').matches) openPanel(false);
@@ -649,10 +818,12 @@ function start() {
   if (saved.view) Object.assign(view, saved.view);
   else if (deep) { select(deep); if (deep.type === 'flows') { showFlow('commute'); renderPanel(); } }
   else fly(HOME(), 3600);
+  // the capital is ready before anyone asks for it
+  setTimeout(() => buildTown(townByKey('pos')), 4200);
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ view: { ...view }, hour }));
   requestAnimationFrame(now => { last = now; frame(now); $('#loading').classList.add('done'); setTimeout(layout, 700); });
-  window.trinidad = { view, fly, select, toXZ, labels, ready: true, setHour: h => { hour = h; applyTime(); },
-    settle: () => { stepFlight(1e6); SHARED.grow.value = 1; velocity.x = velocity.z = 0; } };
+  window.trinidad = { view, fly, select, toXZ, labels, ready: true, POIS, setCat, setTool, townByKey, screenOf, heightAt, get town() { return activeTown && activeTown.key; }, setHour: h => { hour = h; applyTime(); },
+    settle: () => { stepFlight(1e6); setActive(view.d < 34 ? townAt(view.x, view.z) || null : null); SHARED.grow.value = 1; velocity.x = velocity.z = 0; } };
 }
 
 /* Without WebGL: a flat, clickable drawing of the same regions. */

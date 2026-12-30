@@ -268,5 +268,145 @@
   "model": "pan",
   "tier": 3,
   "text": "A leading steel orchestra with its pan yard in Woodbrook."
+ },
+ {
+  "town": "sf",
+  "id": "sfhillview",
+  "osm": "San Fernando Hill",
+  "name": "San Fernando Hill",
+  "hood": "sfhill",
+  "model": "trees",
+  "tier": 1,
+  "text": "The hill the city climbs, with picnic grounds and wide views over the plains and the Gulf."
+ },
+ {
+  "town": "sf",
+  "id": "sfhall",
+  "osm": "San Fernando City Hall",
+  "name": "City Hall",
+  "hood": "sfdowntown",
+  "model": "hall",
+  "tier": 1,
+  "text": "The city corporation’s home on Harris Promenade."
+ },
+ {
+  "town": "sf",
+  "id": "lasttrain",
+  "osm": "The Last Train To San Fernando",
+  "name": "The Last Train to San Fernando",
+  "hood": "sfdowntown",
+  "model": "obelisk",
+  "tier": 2,
+  "text": "A steam locomotive built in 1895, on display on Harris Promenade since 1966."
+ },
+ {
+  "town": "sf",
+  "id": "sfcarnegie",
+  "osm": "Carnegie Free Library",
+  "name": "Carnegie Free Library",
+  "hood": "sfdowntown",
+  "model": "mansion",
+  "tier": 2,
+  "text": "A library funded by Andrew Carnegie in 1911."
+ },
+ {
+  "town": "sf",
+  "id": "sfjama",
+  "osm": "San Fernando Jama Masjid",
+  "name": "San Fernando Jama Masjid",
+  "hood": "sfdowntown",
+  "model": "white",
+  "tier": 3,
+  "text": "A long-standing mosque of the city."
+ },
+ {
+  "town": "sf",
+  "id": "watersouth",
+  "osm": "Water Taxi South Terminal",
+  "name": "Water taxi terminal",
+  "hood": "sfdowntown",
+  "model": "palms",
+  "tier": 2,
+  "text": "The southern end of the run across the Gulf of Paria to Port of Spain."
+ },
+ {
+  "town": "sf",
+  "id": "naparimabowl",
+  "osm": "Naparima Bowl",
+  "name": "Naparima Bowl",
+  "hood": "sfhill",
+  "model": "hall",
+  "tier": 1,
+  "text": "A theatre and amphitheatre for concerts, dance and festivals since 1962."
+ },
+ {
+  "town": "sf",
+  "id": "skinner",
+  "osm": "Skinner Park",
+  "name": "Skinner Park",
+  "hood": "sfdowntown",
+  "model": "stadium",
+  "tier": 2,
+  "text": "The city’s big sports and event ground."
+ },
+ {
+  "town": "sf",
+  "id": "teaching",
+  "osm": "San Fernando Teaching Hospital",
+  "name": "Teaching Hospital",
+  "hood": "sfdowntown",
+  "model": "towers",
+  "tier": 2,
+  "text": "The tall hospital block linked to the General Hospital."
+ },
+ {
+  "town": "sf",
+  "id": "ramjohn",
+  "osm": "Mannie Ramjohn Stadium",
+  "name": "Mannie Ramjohn Stadium",
+  "hood": "marabella",
+  "model": "stadium",
+  "tier": 1,
+  "text": "A stadium of about 10,000 used for football, athletics and rugby."
+ },
+ {
+  "town": "sf",
+  "id": "lara",
+  "osm": "Brian Lara Cricket Academy",
+  "name": "Brian Lara Cricket Academy",
+  "hood": "tarodale",
+  "model": "stadium",
+  "tier": 1,
+  "text": "The south’s main cricket stadium, opened in 2017."
+ },
+ {
+  "town": "sf",
+  "id": "wildfowl",
+  "osm": "Pointe-a-Pierre Wildfowl Trust",
+  "name": "Wild Fowl Trust",
+  "hood": "pointeapierre",
+  "model": "trees",
+  "tier": 1,
+  "text": "A wetland reserve inside the old refinery compound."
+ },
+ {
+  "town": "sf",
+  "id": "gulfcity",
+  "osm": "Gulf City Mall",
+  "name": "Gulf City Mall",
+  "hood": "gulfview",
+  "model": "white",
+  "tier": 2,
+  "text": "The south’s best-known mall."
+ },
+ {
+  "town": "sf",
+  "id": "c3",
+  "osm": "C3 Centre",
+  "name": "C3 Centre",
+  "hood": "corinth",
+  "model": "white",
+  "tier": 2,
+  "text": "Shopping and cinema complex beside the highway."
  }
 ]

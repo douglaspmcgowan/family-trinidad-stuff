@@ -8,6 +8,7 @@ const ok = (name, cond, extra) => { if (!cond) fails++; console.log((cond ? 'PAS
 async function open(browser, opts, hash) {
   const ctx = await browser.newContext(opts);
   const p = await ctx.newPage(); p.errs = [];
+  p.setDefaultTimeout(150000);   // software rendering can take a long time per frame
   p.on('pageerror', e => p.errs.push(e.message));
   p.on('console', m => { if (m.type() === 'error') p.errs.push(m.text().slice(0, 300)); });
   await p.goto(URL_ + (hash || ''));
@@ -43,7 +44,7 @@ const crumbs = p => p.$$eval('#crumbs button', b => b.map(x => x.textContent).jo
   await p.mouse.click(...spot); await settle(p);
   ok('click on the land selects the region', (await crumbs(p)).startsWith('Trinidad > '), await crumbs(p));
 
-  await p.click('#level-city'); await settle(p);
+  await p.click('[data-go=pos]'); await settle(p);
   ok('Port of Spain button', (await crumbs(p)) === 'Trinidad > Port of Spain' && (await V(p)).d < 10);
   await p.locator('#panel .chip', { hasText: 'Belmont' }).first().click(); await settle(p);
   ok('neighbourhood chip', (await crumbs(p)).endsWith('Belmont'));
@@ -56,7 +57,7 @@ const crumbs = p => p.$$eval('#crumbs button', b => b.map(x => x.textContent).jo
   await p.screenshot({ path: out + 'e_redhouse.png' });
   await p.click('#find'); await p.fill('#q', 'zzzz'); ok('empty search says so', await p.isVisible('#results .note')); await p.click('#search-close');
 
-  for (const sel of ['#zin', '#zout', '#north', '#tilt', '#areas', '#areas']) await p.click(sel);
+  for (const sel of ['#zin', '#zout', '#north', '#tilt']) await p.click(sel);
   await p.click('#help-open'); ok('help opens', await p.isVisible('#help')); await p.click('#help-close');
   await p.fill('#time', '20'); await tick(p); ok('time slider', (await p.textContent('#clock')) === '8:00 pm', await p.textContent('#clock'));
 
@@ -84,6 +85,50 @@ const crumbs = p => p.$$eval('#crumbs button', b => b.map(x => x.textContent).jo
   ok('no errors (desktop)', p.errs.length === 0, p.errs.slice(0, 4).join(' | '));
   await p.context().close();
 
+  // ---- towns, dots, hover card, tools, layers
+  p = await open(b, { viewport: { width: 1280, height: 800 } });
+  const pointAt = () => p.evaluate(() => {
+    const { POIS, screenOf, heightAt, town } = trinidad;
+    for (const q of POIS) {
+      if (q.town.key !== town || !q.shown) continue;
+      const s = screenOf(q.x, heightAt(q.x, q.z) + .012, q.z);
+      if (s && s[0] > 80 && s[0] < 700 && s[1] > 150 && s[1] < 600 && document.elementFromPoint(...s).id === 'map') return { s, name: q.name };
+    }
+  });
+  for (const [key, title] of [['sf', 'San Fernando'], ['pf', 'Point Fortin'], ['pos', 'Port of Spain']]) {
+    await p.click(`[data-go=${key}]`); await settle(p); await p.waitForTimeout(1500);
+    ok(title + ' opens', (await crumbs(p)) === 'Trinidad > ' + title && (await p.evaluate(() => trinidad.town)) === key, await crumbs(p));
+    ok(title + ' has neighbourhoods and places', (await p.$$('#panel .chip')).length > 5 && (await p.$$('#panel .barrow')).length > 3);
+    await p.screenshot({ path: out + `e_${key}.png` });
+  }
+  await p.click('#cats [data-cat=food]'); await p.evaluate(() => trinidad.setCat('worship', true)); await tick(p);
+  let dot = await pointAt(); ok('category chip shows dots', !!dot);
+  if (dot) {
+    await p.mouse.move(dot.s[0] - 3, dot.s[1]); await p.waitForTimeout(150); await p.mouse.move(...dot.s); await p.waitForTimeout(400);
+    ok('hover card names what is under the mouse', await p.$eval('#tip', e => e.classList.contains('on') && e.textContent.length > 3));
+    await p.mouse.click(...dot.s); await settle(p);
+    ok('clicking a dot opens the place', (await crumbs(p)).split(' > ').length === 4, await crumbs(p));
+  }
+  await p.click('[data-go=pos]'); await settle(p);
+  const tap = async (dx, dy) => { await p.mouse.click(420 + dx, 420 + dy); await p.waitForTimeout(500); };
+  const tool = async n => { await p.click('#layers-open'); await p.locator('#layers .opt', { hasText: n }).click(); };
+  await tool('How far can I walk?'); await tap(0, 0);
+  ok('walking reach', (await p.textContent('#toolmsg')).includes('within 15 minutes'), await p.textContent('#toolmsg'));
+  await p.screenshot({ path: out + 'e_reach.png' });
+  await tool('Route between two points'); await tap(-120, -40); await tap(120, 60);
+  ok('route between two points', /km.*on foot/.test(await p.textContent('#toolmsg')), await p.textContent('#toolmsg'));
+  await p.screenshot({ path: out + 'e_route.png' });
+  await p.click('#tool-off');
+  for (const n of ['Relief', 'Quiet paper', 'Busy by the hour', 'Painted']) { await tool(n); await p.click('#layers-close'); await tick(p); if (n !== 'Painted') await p.screenshot({ path: out + 'e_' + n.split(' ')[0] + '.png' }); }
+  await p.click('#crumbs button:first-child'); await settle(p);
+  for (const n of ['Ferry and water', 'Mapped pipelines', 'Power lines', 'Industrial land', 'Hospitals']) { await tool(n); await p.click('#layers-close'); }
+  await tick(p); ok('island layers draw', (await p.$$('.lb.fac')).length > 3);
+  await p.screenshot({ path: out + 'e_layers.png' });
+  await tool('+ Save this view'); ok('view saved', (await p.$$('#layers .opt.forget')).length === 1); await p.click('#layers-close');
+  await p.click('#connect'); await settle(p); ok('connections lists routes and events', (await p.textContent('#panel-body')).includes('Through the year'));
+  ok('no errors (towns and tools)', p.errs.length === 0, p.errs.slice(0, 4).join(' | '));
+  await p.context().close();
+
   // ---- phone, real touch events
   p = await open(b, { ...devices['iPhone 13'], deviceScaleFactor: 1 });
   await settle(p); await p.screenshot({ path: out + 'p_island.png' });
@@ -94,10 +139,14 @@ const crumbs = p => p.$$eval('#crumbs button', b => b.map(x => x.textContent).jo
   a = c; await gesture([[150, 300], [240, 300]], [[90, 300], [300, 300]]); c = await V(p); ok('pinch zooms', c.d < a.d * .7, `${a.d.toFixed(0)} -> ${c.d.toFixed(0)}`);
   a = c; await gesture([[140, 250], [250, 250]], [[140, 390], [250, 390]]); c = await V(p); ok('two-finger slide tilts', Math.abs(c.pitch - a.pitch) > .15, `${a.pitch.toFixed(2)} -> ${c.pitch.toFixed(2)}`);
   a = c; await gesture([[145, 300], [245, 300]], [[160, 250], [230, 350]]); c = await V(p); ok('twist turns', Math.abs(c.yaw - a.yaw) > .3);
-  await p.tap('#level-city'); await settle(p); ok('tap Port of Spain', (await crumbs(p)) === 'Trinidad > Port of Spain');
+  await p.tap('[data-go=pos]'); await settle(p); ok('tap Port of Spain', (await crumbs(p)) === 'Trinidad > Port of Spain');
   await p.tap('#handle'); await p.waitForTimeout(1500); ok('sheet opens', !(await p.$eval('#panel', e => e.classList.contains('closed'))));
   await p.locator('#panel .chip', { hasText: 'Woodbrook' }).first().tap(); await settle(p); await p.tap('#handle'); await p.waitForTimeout(1500); await settle(p);
   await p.screenshot({ path: out + 'p_hood.png' });
+  await p.tap('[data-go=sf]'); await settle(p); await p.waitForTimeout(1500);
+  await touch('touchStart', [[195, 330]]); await p.waitForTimeout(900);
+  ok('long press shows the card', await p.$eval('#tip', e => e.classList.contains('on')));
+  await touch('touchEnd', []); await tick(p); await p.screenshot({ path: out + 'p_sf.png' });
   const overflow = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);
   ok('no sideways scroll', overflow <= 0, String(overflow));
   const small = await p.$$eval('#dock button, #tools button', els => els.filter(e => e.getBoundingClientRect().height < 36).length);

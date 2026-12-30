@@ -27,17 +27,22 @@ function makeField(h) {
   return f;
 }
 const ISLE = makeField(DATA.island.h);
-const CITY = makeField(DATA.pos.h);
-const heightAt = (x, z) => 0.035 + (CITY.has(x, z) ? CITY : ISLE).metres(x, z) / 1000 * VEX;
+const TOWNS = Object.entries(DATA.towns).map(([key, d]) => ({ key, data: d, field: makeField(d.h), built: false }));
+const townByKey = key => TOWNS.find(t => t.key === key);
+const townAt = (x, z) => TOWNS.find(t => t.field.has(x, z));
+const heightAt = (x, z) => { const t = townAt(x, z); return 0.035 + (t ? t.field : ISLE).metres(x, z) / 1000 * VEX; };
 
 const COAST = DATA.island.coast.map(c => unpack(c, 100));
-const CITY_COAST = DATA.pos.coast.map(c => unpack(c, 1000));
 const REGION_LIST = DATA.island.regions.map(r => ({
   ...r, info: REGIONS[r.name], rings: r.rings.map(c => unpack(c, 100)),
 }));
-const HOOD_LIST = DATA.pos.hoods.map(h => ({
-  ...h, info: HOODS[h.id], rings: h.rings.map(c => unpack(c, 1000)),
-}));
+// Neighbourhoods of every town in one list; `local` is the index inside its own town.
+const HOOD_LIST = [];
+for (const t of TOWNS) {
+  t.hoods = t.data.hoods.map((h, local) => ({ ...h, town: t, local, info: HOODS[h.id], rings: h.rings.map(c => unpack(c, 1000)) }));
+  HOOD_LIST.push(...t.hoods);
+  t.coast = t.data.coast.map(c => unpack(c, 1000));
+}
 function inRing(x, z, ring) {
   let inside = false;
   for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
@@ -194,50 +199,58 @@ function islandLights(maxTex) {
   return c;
 }
 
-/* ---------- city painting ---------- */
-const AREAS = DATA.pos.areas.map(([k, p]) => ({ k, p: unpack(p, 1000) }));
-const STREETS = DATA.pos.streets.map(([c, p, name]) => ({ c, p: unpack(p, 1000), name }));
-const WATERWAYS = DATA.pos.waterways.map(p => unpack(p, 1000));
-const PIERS = DATA.pos.piers.map(p => unpack(p, 1000));
+/* ---------- town painting ---------- */
+/* Unpack a town's drawing data the first time it is needed. */
+function unpackTown(t) {
+  if (t.streets) return t;
+  const d = t.data;
+  t.areas = d.areas.map(([k, p]) => ({ k, p: unpack(p, 1000) }));
+  t.streets = d.streets.map(([c, p, name]) => ({ c, p: unpack(p, 1000), name }));
+  t.waterways = d.waterways.map(p => unpack(p, 1000));
+  t.piers = d.piers.map(p => unpack(p, 1000));
+  return t;
+}
 
-function paintCity(maxTex) {
-  const { c, g } = canvasFor(CITY, Math.min(PHONE ? 2048 : 4096, maxTex));
-  fillRings(g, CITY_COAST, '#b4cb86');
-  g.save(); g.beginPath(); CITY_COAST.forEach(r => trace(g, r, true)); g.clip();
+function paintTown(t, maxTex) {
+  const { field, coast, areas, streets, waterways, piers, hoods } = unpackTown(t);
+  const { c, g } = canvasFor(field, Math.min(PHONE ? 2048 : 4096, maxTex));
+  fillRings(g, coast, '#b4cb86');
+  g.save(); g.beginPath(); coast.forEach(r => trace(g, r, true)); g.clip();
   const canopy = ['#3f7d3d', '#2f6b39', '#4d8c42', '#6aa04c', '#285c36'];
   for (let i = 0; i < 52000; i++) {
-    const x = CITY.x0 + rand() * CITY.w, z = CITY.y0 + rand() * CITY.d, m = CITY.metres(x, z);
+    const x = field.x0 + rand() * field.w, z = field.y0 + rand() * field.d, m = field.metres(x, z);
     if (m < 45 && rand() > .08) continue;
     g.globalAlpha = Math.min(.92, .3 + m / 220); g.fillStyle = canopy[(rand() * canopy.length) | 0];
     g.beginPath(); g.arc(x, z, .012 + rand() * .03, 0, 7); g.fill();
   }
   g.globalAlpha = .48;
-  HOOD_LIST.forEach(h => fillRings(g, h.rings, h.id === 'savannah' || h.id === 'gardens' ? '#8dc63f' : '#f1e3c6'));
-  g.globalAlpha = .2; HOOD_LIST.forEach(h => fillRings(g, h.rings, h.info.color));
+  hoods.forEach(h => fillRings(g, h.rings, h.info.open ? '#8dc63f' : '#f1e3c6'));
+  g.globalAlpha = .2; hoods.forEach(h => fillRings(g, h.rings, h.info.color));
   g.globalAlpha = 1;
   const colors = { green: '#8ccb55', wood: '#4d8c42', port: '#cdbfae', civic: '#efd9ae', commercial: '#e3cfc0', water: '#4fb3c4' };
   for (const kind of ['commercial', 'port', 'civic', 'wood', 'green', 'water']) {
-    fillRings(g, AREAS.filter(a => a.k === kind).map(a => a.p), colors[kind]);
+    fillRings(g, areas.filter(a => a.k === kind).map(a => a.p), colors[kind]);
   }
-  strokeLines(g, WATERWAYS, '#4fb3c4', .014);
-  const cls = n => STREETS.filter(s => s.c === n).map(s => s.p);
+  strokeLines(g, waterways, '#4fb3c4', .014);
+  const cls = n => streets.filter(s => s.c === n).map(s => s.p);
   strokeLines(g, cls(5), '#f7efdd', .0022);
   const widths = [.028, .021, .016, .011, .006];
   for (let i = 4; i >= 0; i--) strokeLines(g, cls(i), '#7b6a55', widths[i] + .005);
   const fills = ['#ffb066', '#ffd68a', '#fff0c2', '#fffaf0', '#f4ecdc'];
   for (let i = 4; i >= 0; i--) strokeLines(g, cls(i), fills[i], widths[i]);
   g.restore();
-  strokeLines(g, CITY_COAST.map(r => [...r, r[0]]), '#efe3c0', .022);
-  strokeLines(g, PIERS, '#cbbfa8', .014);
+  strokeLines(g, coast.map(r => [...r, r[0]]), '#efe3c0', .022);
+  strokeLines(g, piers, '#cbbfa8', .014);
   return c;
 }
-function cityLights(maxTex) {
-  const { c, g } = canvasFor(CITY, Math.min(2048, maxTex));
-  g.fillStyle = '#000'; g.fillRect(CITY.x0, CITY.y0, CITY.w, CITY.d);
+function townLights(t, maxTex) {
+  const { field, streets } = unpackTown(t);
+  const { c, g } = canvasFor(field, Math.min(2048, maxTex));
+  g.fillStyle = '#000'; g.fillRect(field.x0, field.y0, field.w, field.d);
   g.globalCompositeOperation = 'lighter';
-  const cls = n => STREETS.filter(s => s.c === n).map(s => s.p);
+  const cls = n => streets.filter(s => s.c === n).map(s => s.p);
   strokeLines(g, cls(3), '#3a2408', .016); strokeLines(g, cls(2), '#70420f', .022); strokeLines(g, cls(1), '#9a5a16', .03); strokeLines(g, cls(0), '#c06a20', .034);
-  for (const s of STREETS) {
+  for (const s of streets) {
     if (s.c > 3) continue;
     for (let i = 0; i < s.p.length; i++) if (rand() > .45) { g.fillStyle = '#ffd590'; g.fillRect(s.p[i][0], s.p[i][1], .007, .007); }
   }
@@ -251,7 +264,7 @@ const SHARED = {
   sunColor: { value: new THREE.Color() }, skyColor: { value: new THREE.Color() },
   groundColor: { value: new THREE.Color() }, fogColor: { value: new THREE.Color() },
   deep: { value: new THREE.Color() }, shallow: { value: new THREE.Color() },
-  camDist: { value: 100 },
+  camDist: { value: 100 }, lens: { value: 0 },
 };
 const FOG = `
   uniform vec3 fogColor; uniform float camDist;
@@ -269,6 +282,7 @@ function terrainMaterial(maps, list, cityBox) {
   const tints = list.map(a => new THREE.Color(a.info.color));
   while (tints.length < 24) tints.push(new THREE.Color(0));
   return new THREE.ShaderMaterial({
+    extensions: { derivatives: true },
     uniforms: {
       ...SHARED, paint: { value: maps.paint }, ids: { value: maps.ids }, mask: { value: maps.mask },
       lights: { value: maps.lights }, idTexel: { value: maps.texel }, tints: { value: tints },
@@ -281,13 +295,23 @@ function terrainMaterial(maps, list, cityBox) {
         gl_Position = projectionMatrix * viewMatrix * w; }`,
     fragmentShader: `
       uniform sampler2D paint, ids, mask, lights; uniform vec2 idTexel; uniform vec3 tints[24];
-      uniform vec3 sunDir, sunColor, skyColor, groundColor; uniform float night, time, tintAmt, pickAmt, holeOn; uniform int picked, hover; uniform vec4 hole;
+      uniform vec3 sunDir, sunColor, skyColor, groundColor; uniform float night, time, tintAmt, pickAmt, holeOn; uniform int lens; uniform int picked, hover; uniform vec4 hole;
       varying vec2 vUv; varying vec3 vN; varying vec3 vW; ${FOG}
       int idAt(vec2 p){ return int(floor(texture2D(ids,p).r*255.0+0.5)); }
       void main(){
         if (texture2D(mask,vUv).r < 0.5) discard;
         if (holeOn > 0.5 && vW.x > hole.x && vW.x < hole.z && vW.z > hole.y && vW.z < hole.w) discard;
         vec3 col = texture2D(paint,vUv).rgb;
+        if (lens == 1) {   // relief: colour by height, with 50 m contour lines
+          float m = max(vW.y - 0.035, 0.0) / 2.2 * 1000.0;
+          col = mix(vec3(.55,.74,.45), vec3(.86,.82,.48), smoothstep(10.0, 90.0, m));
+          col = mix(col, vec3(.72,.48,.28), smoothstep(90.0, 320.0, m));
+          col = mix(col, vec3(.96,.93,.88), smoothstep(380.0, 850.0, m));
+          float c50 = abs(fract(m / 50.0 - 0.5) - 0.5) / max(fwidth(m / 50.0), 1e-4);
+          col *= 1.0 - 0.28 * (1.0 - min(c50, 1.0)) * step(8.0, m);
+        } else if (lens == 2) {   // quiet: faded paper so dots and lines stand out
+          col = mix(vec3(dot(col, vec3(.3,.55,.15))), vec3(.93,.88,.76), 0.62);
+        }
         int id = idAt(vUv);
         if (id > 0) {
           vec3 tint = tints[0];
@@ -328,16 +352,16 @@ function terrainGeometry(f, step) {
   return g;
 }
 
-function waterMaterial(isleShore, cityShore) {
+function waterMaterial(isleShore) {
   return new THREE.ShaderMaterial({
     uniforms: {
-      ...SHARED, isle: { value: isleShore }, city: { value: cityShore },
+      ...SHARED, isle: { value: isleShore }, city: { value: isleShore }, cityOn: { value: 0 },
       isleBox: { value: new THREE.Vector4(ISLE.x0, ISLE.y0, ISLE.w, ISLE.d) },
-      cityBox: { value: new THREE.Vector4(CITY.x0, CITY.y0, CITY.w, CITY.d) },
+      cityBox: { value: new THREE.Vector4(0, 0, 1, 1) },
     },
     vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW=w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }`,
     fragmentShader: `
-      uniform sampler2D isle, city; uniform vec4 isleBox, cityBox; uniform float time, night;
+      uniform sampler2D isle, city; uniform vec4 isleBox, cityBox; uniform float time, night, cityOn;
       uniform vec3 deep, shallow, sunDir, sunColor; varying vec3 vW; ${FOG}
       float hash(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
       float noise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
@@ -350,7 +374,7 @@ function waterMaterial(isleShore, cityShore) {
         float near = texture2D(isle, vec2(iu.x,1.0-iu.y)).r * inIsle;
         // fade to the finer city shoreline without a visible seam at its edges
         vec2 rim = smoothstep(vec2(0.0), vec2(0.15), cu) * smoothstep(vec2(0.0), vec2(0.15), 1.0-cu);
-        float fine = rim.x * rim.y * (1.0 - smoothstep(14.0, 36.0, camDist));
+        float fine = cityOn * rim.x * rim.y * (1.0 - smoothstep(14.0, 36.0, camDist));
         if (fine > 0.0) near = mix(near, texture2D(city, vec2(cu.x,1.0-cu.y)).r, fine);
         float scale = clamp(26.0/camDist, 0.22, 14.0);
         float e = 0.22;
@@ -376,17 +400,17 @@ function waterMaterial(isleShore, cityShore) {
 }
 
 /* Buildings: one mesh, rising from the ground as you arrive. */
-function buildingsMesh(skip) {
+function buildingsMesh(t, skip) {
   const pos = [], nor = [], col = [], base = [], uvw = [];
   const tmp = new THREE.Color(), wall = new THREE.Color();
   const push = (x, y, z, nx, ny, nz, c, by, u) => { pos.push(x, y, z); nor.push(nx, ny, nz); col.push(c.r, c.g, c.b); base.push(by); uvw.push(u); };
-  for (const [hi, hm, packed] of DATA.pos.buildings) {
+  for (const [hi, hm, packed] of t.data.buildings) {
     const ring = unpack(packed, 1000);
     let cx = 0, cz = 0; ring.forEach(p => { cx += p[0]; cz += p[1]; }); cx /= ring.length; cz /= ring.length;
     if (skip.some(s => (s.x - cx) ** 2 + (s.z - cz) ** 2 < s.r * s.r)) continue;
     const ys = ring.map(p => heightAt(p[0], p[1]));
     const low = Math.min(...ys) - .004, top = heightAt(cx, cz) + hm / 1000 * BEX;
-    const roofs = HOOD_LIST[hi].info.roof;
+    const roofs = t.hoods[hi].info.roof;
     tmp.set(roofs[(rand() * roofs.length) | 0]);
     if (hm > 30) wall.set(rand() > .5 ? '#9fc3d4' : '#d8e1e6'); else wall.set('#f6ecdc').lerp(tmp, .3);
     const pts = ring.map(p => new THREE.Vector2(p[0], p[1]));

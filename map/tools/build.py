@@ -30,7 +30,7 @@ parts = {
     "/*STYLE*/": read("src/style.css"),
     "/*DATA*/": read("data/map.json").replace("</", "<\\/"),
     "/*THREE*/": read("vendor/three.min.js"),
-    "/*APP*/": "\n".join(read(f"src/{n}.js") for n in ("content", "world", "scene", "app")),
+    "/*APP*/": "\n".join(read(f"src/{n}.js") for n in ("content", "towns", "world", "scene", "explore", "app")),
 }
 page = read("src/page.html")
 for marker in parts:

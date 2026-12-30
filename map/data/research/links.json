@@ -1,0 +1,166 @@
+{
+ "maxi": [
+  {
+   "band": "red",
+   "area": "Port of Spain eastward to Arima and Sangre Grande",
+   "from": "Port of Spain",
+   "to": "Sangre Grande",
+   "via": [
+    "Arima",
+    "City Gate (Port of Spain Transit Centre) terminal"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  },
+  {
+   "band": "yellow",
+   "area": "Port of Spain west to Diego Martin and Chaguaramas",
+   "from": "Port of Spain",
+   "to": "Diego Martin",
+   "via": [
+    "Chaguaramas (alternative endpoint)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  },
+  {
+   "band": "green",
+   "area": "Port of Spain to San Fernando through the centre and south",
+   "from": "Port of Spain",
+   "to": "San Fernando",
+   "via": [
+    "Curepe",
+    "Chaguanas",
+    "Couva"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  },
+  {
+   "band": "black",
+   "area": "San Fernando to Princes Town, onward to Mayaro",
+   "from": "San Fernando",
+   "to": "Princes Town",
+   "via": [
+    "Mayaro (onward)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  },
+  {
+   "band": "brown",
+   "area": "South-west of San Fernando: Point Fortin and Cedros to Siparia",
+   "from": "Point Fortin / Cedros",
+   "to": "Siparia",
+   "via": [],
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  }
+ ],
+ "routes": [
+  {
+   "mode": "water taxi",
+   "from": "Port of Spain",
+   "to": "San Fernando",
+   "note": "Runs between the two cities across the Gulf of Paria. Check the timetable.",
+   "source": "https://en.wikipedia.org/wiki/Water_Taxi_Service"
+  },
+  {
+   "mode": "highway",
+   "from": "San Fernando",
+   "to": "Point Fortin",
+   "minutes": 30,
+   "note": "Commuters quoted about 30 minutes on the new highway, against 45 to 60 on the old main road.",
+   "source": "https://www.guardian.co.tt/news/smooth-sailing-for-commuters-on-new-point-fortin-highway-extension-6.2.1793366.e4b5c57681"
+  },
+  {
+   "mode": "bus",
+   "from": "Port of Spain",
+   "to": "San Fernando",
+   "note": "The public bus service works in both cities.",
+   "source": "https://en.wikipedia.org/wiki/Public_Transport_Service_Corporation"
+  },
+  {
+   "mode": "ferry",
+   "from": "Port of Spain",
+   "to": "Tobago",
+   "note": "The operator lists about three to three and a half hours on the fast ferry.",
+   "source": "https://www.ttitferry.com/"
+  }
+ ],
+ "events": [
+  {
+   "name": "Carnival",
+   "month": "February or March",
+   "where": [],
+   "what": "The national festival. It moves with Easter.",
+   "source": "https://www.insandoutstt.com/articles/trinidad-and-tobago-in-celebration"
+  },
+  {
+   "name": "Phagwah (Phagwa)",
+   "month": "March or early April",
+   "where": [
+    "central Trinidad"
+   ],
+   "what": "The Hindu spring festival of colour, biggest in central Trinidad.",
+   "source": "https://www.insandoutstt.com/articles/trinidad-and-tobago-in-celebration"
+  },
+  {
+   "name": "Hosay",
+   "month": "June",
+   "where": [
+    "St. James",
+    "Cedros",
+    "Tunapuna"
+   ],
+   "what": "A Muharram procession of model tombs, seen in St. James, Cedros and Tunapuna.",
+   "source": "https://www.insandoutstt.com/articles/trinidad-and-tobago-in-celebration"
+  },
+  {
+   "name": "Divali",
+   "month": "October or November",
+   "where": [],
+   "what": "The Hindu festival of lights, a national holiday.",
+   "source": "https://www.officeholidays.com/holidays/trinidad-and-tobago/diwali"
+  },
+  {
+   "name": "Point Fortin Borough Day",
+   "month": "May",
+   "where": [
+    "Point Fortin"
+   ],
+   "what": "A month of celebrations, peaking with a dawn J’Ouvert.",
+   "source": "https://www.guardian.co.tt/news/rain-and-rhythm-in-point-fortins-jouvert-6.2.2298468.46ad05fb7a"
+  },
+  {
+   "name": "Arima Borough Day (Emancipation Day)",
+   "month": "August",
+   "where": [
+    "Arima"
+   ],
+   "what": "Borough celebrations on the day that marks the end of slavery.",
+   "source": "https://newsday.co.tt/2025/08/01/arima-borough-celebrations-begin/"
+  },
+  {
+   "name": "Chaguanas Borough Day",
+   "month": "October",
+   "where": [
+    "Chaguanas"
+   ],
+   "what": "Borough celebrations in October.",
+   "source": "https://www.triniview.com/articles/Chaguanas.html"
+  }
+ ],
+ "facts": [
+  {
+   "title": "Rush hour is long",
+   "text": "A 2023 survey found weekday delays averaging 52 minutes between 4 and 9 in the morning, and 58 in the late afternoon. Those are delays, not whole journeys.",
+   "source": "https://repositorio.cepal.org/bitstreams/eeec1174-66c1-4b02-8afe-353d581e8a6c/download"
+  },
+  {
+   "title": "Everyone heads to town",
+   "text": "A development bank study found Port of Spain the island’s most visited destination, with trips starting as far south as Siparia and as far east as Sangre Grande.",
+   "source": "https://blogs.iadb.org/caribbean-dev-trends/en/?p=13761"
+  },
+  {
+   "title": "Where water comes from",
+   "text": "The Caroni-Arena dam is the largest source. The Navet works have supplied the south since 1962, and a desalination plant at Point Lisas since 2002.",
+   "source": "https://en.wikipedia.org/wiki/List_of_dams_and_reservoirs_in_Trinidad_and_Tobago"
+  }
+ ]
+}
