@@ -81,6 +81,34 @@
    "to": "Tobago",
    "note": "The operator lists about three to three and a half hours on the fast ferry.",
    "source": "https://www.ttitferry.com/"
+  },
+  {
+   "mode": "highway",
+   "from": "Chaguanas",
+   "to": "San Fernando",
+   "note": "The highway runs south from Chaguanas through Couva and Gasparillo to San Fernando interchanges (Tarouba Link Road, Corinth, Golconda). The page gives its length as 51.2 km and ends it at Debe.",
+   "source": "https://en.wikipedia.org/wiki/Solomon_Hochoy_Highway"
+  },
+  {
+   "mode": "highway",
+   "from": "Mon Desir",
+   "to": "Point Fortin",
+   "note": "The Archibald-De Leon Highway begins at the South Trunk Road interchange at Mon Desir and runs to La Brea. The page calls it the second continuous section; the planned extension to Point Fortin is not contiguous with the main route.",
+   "source": "https://en.wikipedia.org/wiki/Solomon_Hochoy_Highway"
+  },
+  {
+   "mode": "highway",
+   "from": "Caroni",
+   "to": "Piarco International Airport",
+   "note": "Caroni South Bank Road connects the airport from the south to the Uriah Butler Highway at Caroni. The Churchill-Roosevelt Highway runs north of the airport.",
+   "source": "https://en.wikipedia.org/wiki/Piarco_International_Airport"
+  },
+  {
+   "mode": "gas pipeline",
+   "from": "BP fields on Trinidad's east coast",
+   "to": "Atlantic LNG, Point Fortin",
+   "note": "Train 1 is fed by a 36-inch pipeline owned by the National Gas Company of Trinidad and Tobago. Train 2 takes 50% BP land gas from the east coast and 50% British Gas-operated land gas, through a 24-inch pipeline.",
+   "source": "https://en.wikipedia.org/wiki/Atlantic_LNG"
   }
  ],
  "events": [
@@ -161,6 +189,46 @@
    "title": "Where water comes from",
    "text": "The Caroni-Arena dam is the largest source. The Navet works have supplied the south since 1962, and a desalination plant at Point Lisas since 2002.",
    "source": "https://en.wikipedia.org/wiki/List_of_dams_and_reservoirs_in_Trinidad_and_Tobago"
+  },
+  {
+   "title": "Maxi taxis run fixed routes, not timetables",
+   "text": "Maxi taxis operate along fixed routes, with fixed fares and meeting points, but do not operate under a timetable. They come in 12- and 25-seat versions, and the maxi taxi was introduced in 1978.",
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  },
+  {
+   "title": "Maxis and buses in town at rush hour",
+   "text": "The page says maxi-taxis and buses are preferable for speedily entering and exiting the cities, and are most useful in Port of Spain during rush hour, given as 7-9am and 4-6pm. Car taxis are not allowed to use the Priority Bus Route.",
+   "source": "https://en.wikipedia.org/wiki/Transport_in_Trinidad_and_Tobago"
+  },
+  {
+   "title": "San Fernando commutes by car",
+   "text": "San Fernando is dominated by private car commuting and has a very dense network of roadways. The city is often plagued by heavy traffic delays, and many people go to school and work in the city every day.",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "title": "Water taxi crossing time",
+   "text": "The page gives a water taxi trip of 50 minutes between Port of Spain and San Fernando, with a heavily subsidised cost. Each sailing carries approximately 400 passengers, and there is a peak rate of five sailings from San Fernando to Port of Spain per morning.",
+   "source": "https://en.wikipedia.org/wiki/Transport_in_Trinidad_and_Tobago"
+  },
+  {
+   "title": "Getting to Point Fortin Beach Park",
+   "text": "The page says Point Fortin Beach Park is best reached by car or taxi from Point Fortin, and that public buses run irregularly.",
+   "source": "https://plizio.com/en/trinidad-tobago/tt-ptf/point-fortin-beach-park/"
+  },
+  {
+   "title": "Port of Spain is the container port",
+   "text": "The article says Port of Spain is home to the largest container port on the island, and that the Port of Port of Spain is the country's major port for containerised shipping, followed by the Port of Point Lisas.",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "title": "Port of Spain central market",
+   "text": "The article describes an agricultural market known as the central market, where food produced in the surrounding hinterland is traded.",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "title": "Atlantic LNG capacity and Train 1",
+   "text": "The four trains have a combined capacity of about 14.8 million tonnes per year. In March 2025, BP confirmed that Train 1 will be permanently decommissioned and decoupled from the rest of the facility.",
+   "source": "https://en.wikipedia.org/wiki/Atlantic_LNG"
   }
  ]
 }

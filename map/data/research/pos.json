@@ -1079,6 +1079,238 @@
    "blurb": "Cricket, football and rugby pitches; horse racing was held there frequently until the early 1990s.",
    "when": "",
    "source": "https://en.wikipedia.org/wiki/Queen%27s_Park_Savannah"
+  },
+  {
+   "name": "Kanhai's Roti",
+   "hood": "St James",
+   "category": "food",
+   "blurb": "Roti shop in St. James, known for its dosti roti, according to the visittrinidad.tt street food guide.",
+   "when": "",
+   "source": "https://visittrinidad.tt/things-to-do/cuisine/street-food-in-trinidad-with-mark-wiens/"
+  },
+  {
+   "name": "Yousef Gyros",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Gyros spot on Ariapita Avenue, Port of Spain, listed in the visittrinidad.tt street food guide; the page lists lamb, chicken, beef, shrimp, veggies and fish gyros.",
+   "when": "Sunday-Thursday 9AM-4AM; Friday-Saturday 9AM-7AM",
+   "source": "https://visittrinidad.tt/things-to-do/cuisine/street-food-in-trinidad-with-mark-wiens/"
+  },
+  {
+   "name": "Pizza Hut, Tragarete Road",
+   "hood": "St James",
+   "category": "food",
+   "blurb": "The St. James article says the largest Pizza Hut in the world is on Tragarete Road.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Zazou",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "French restaurant in Woodbrook, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Buzo",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Italian restaurant in Woodbrook, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Hakka",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Asian fusion restaurant in Woodbrook, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Svaada",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Indian restaurant in Woodbrook, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "The Meena House",
+   "hood": "St Clair",
+   "category": "food",
+   "blurb": "Indian restaurant in St Clair, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Kava",
+   "hood": "St Clair",
+   "category": "food",
+   "blurb": "International restaurant in St Clair, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Trotter's",
+   "hood": "St Clair",
+   "category": "food",
+   "blurb": "International restaurant in St Clair, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Tiki Village",
+   "hood": "St Clair",
+   "category": "food",
+   "blurb": "Asian restaurant in St Clair, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Waterfront Restaurant at the Hyatt",
+   "hood": "Downtown",
+   "category": "food",
+   "blurb": "Caribbean and international restaurant at the Hyatt in Port of Spain, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Apsara",
+   "hood": "Queen's Park Savannah",
+   "category": "food",
+   "blurb": "Indian restaurant at Queen's Park Savannah, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "HADCO Phase II Pan Groove",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Woodbrook steelpan venue that the visittrinidad.tt street food guide describes as a place to hear the steelpan.",
+   "when": "Generally from 7:00PM daily",
+   "source": "https://visittrinidad.tt/things-to-do/cuisine/street-food-in-trinidad-with-mark-wiens/"
+  },
+  {
+   "name": "Hosay Festival",
+   "hood": "St James",
+   "category": "culture",
+   "blurb": "The St. James article calls St. James the mecca for the annual Hosay Festival.",
+   "when": "Annual",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Peter Sheppard Studio",
+   "hood": "Laventille",
+   "category": "culture",
+   "blurb": "Studio within the Fernandes Industrial Centre that produces artwork recreating historical scenes of Trinidad and Tobago.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  {
+   "name": "Fernandes Industrial Centre",
+   "hood": "Laventille",
+   "category": "civic",
+   "blurb": "Industrial centre on Eastern Main Road close to Morvant Junction; the Laventille article says the Peter Sheppard Studio is within it.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  {
+   "name": "Victoria Square",
+   "hood": "Woodbrook",
+   "category": "nature",
+   "blurb": "Park on Duke Street West and Park Street that the Port of Spain article categorises as a park in Woodbrook.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Maraval River (edge of St Clair)",
+   "hood": "St Clair",
+   "category": "nature",
+   "blurb": "The St Clair article says the district is a business and residential district between the Queen's Park Savannah and the Maraval River.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St_Clair,_Port_of_Spain"
+  },
+  {
+   "name": "Flagstaff Hill",
+   "hood": "St James",
+   "category": "view",
+   "blurb": "A small rise enclosed by a road circle in St. James, with the US ambassador's residence at its summit.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Police Barracks grounds",
+   "hood": "St James",
+   "category": "civic",
+   "blurb": "Grounds of the Police Barracks on the corner of Long Circular Road and Western Main Road, per the St. James article.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "First Citizens Bank, Newtown",
+   "hood": "Newtown",
+   "category": "civic",
+   "blurb": "The Newtown article lists First Citizens Bank among the businesses in Newtown.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "SBCS",
+   "hood": "Newtown",
+   "category": "civic",
+   "blurb": "A branch of the tertiary educational institute SBCS has offered its services from two locations on Picton Street, per the Newtown article. (Name: the page does not expand SBCS; use SBCS only.)",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "St. Jude's Home for Girls",
+   "hood": "Belmont",
+   "category": "civic",
+   "blurb": "Home for girls on Belmont Circular Road; the Belmont article gives 1923 as its founding year, taken from an image on its website.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Belmont,_Port_of_Spain"
+  },
+  {
+   "name": "St. Margaret of Antioch Anglican Church Cemetery",
+   "hood": "Belmont",
+   "category": "history",
+   "blurb": "Anglican church cemetery on St. Margaret's Lane in Belmont, listed in the Belmont article.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Belmont,_Port_of_Spain"
+  },
+  {
+   "name": "Roomor",
+   "hood": "Queen's Park Savannah",
+   "category": "history",
+   "blurb": "Ornate black-and-white chateau-like building that remains a private residence, per the Port of Spain article.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Peschier cemetery site",
+   "hood": "Queen's Park Savannah",
+   "category": "history",
+   "blurb": "Site that served as the Peschier cemetery; the Savannah article says it remains in private hands.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Queen%27s_Park_Savannah"
+  },
+  {
+   "name": "Fort San Andres",
+   "hood": "Downtown",
+   "category": "history",
+   "blurb": "Fort San Andres, located on South Quay opposite City Gate, per the Port of Spain article. (Name: drop '(National Museum branch)'; the page does not call it a museum branch.)",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Crematorium, St James",
+   "hood": "St James",
+   "category": "history",
+   "blurb": "Crematorium close to the Military Cemetery and Flagstaff Villas, per the St. James article.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
   }
  ],
  "hoods": {

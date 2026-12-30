@@ -73,7 +73,18 @@ function setCat(cat, on) {
   cats[on ? 'add' : 'delete'](cat);
   refreshAllDots(); renderCats();
 }
+/* How many places of the chosen kinds (or of any kind) each neighbourhood has, written on its name. */
+let hoodCounts = false;
+const hoodTotal = h => POIS.filter(p => p.hood === h && (!cats.size || cats.has(p.cat))).length;
+function countHoods() {
+  labels.forEach(l => {
+    if (l.kind !== 'hood') return;
+    if (hoodCounts) l.b.dataset.n = hoodTotal(HOOD_LIST[l.next.i]); else delete l.b.dataset.n;
+    l.w = 0;
+  });
+}
 function renderCats() {
+  countHoods();
   const bar = $('#cats'); if (!bar) return;
   if (!bar.childElementCount) {
     const all = el('button', 'cat all', 'All'); all.type = 'button';
@@ -389,6 +400,12 @@ function renderLayers() {
   opt(show, 'Area colours and edges', showAreas, () => { showAreas = !showAreas; });
   opt(show, 'Place dots (all kinds)', cats.size === DATA.cats.length, () => $('#cats .all').click());
   Object.entries(LAYERS).forEach(([id, l]) => opt(show, l.name, !!layerOn[id], () => { setLayer(id, !layerOn[id]); if (!activeTown) return; select({ type: 'island' }); }, l.color));
+  opt(show, 'Count places by neighbourhood', hoodCounts, () => { hoodCounts = !hoodCounts; countHoods(); });
+  if (hoodCounts && activeTown) {
+    const most = group('Most mapped places here');
+    HOOD_LIST.map((h, i) => [h, i, hoodTotal(h)]).filter(x => x[0].town === activeTown && x[2]).sort((a, b) => b[2] - a[2]).slice(0, 6)
+      .forEach(([h, i, n]) => opt(most, `${h.info.name}: ${n}`, false, () => { $('#layers').hidden = true; select({ type: 'hood', i }); }, h.info.color));
+  }
   const tools = group('Tools');
   opt(tools, 'Route between two points', tool === 'route', () => { setTool(tool === 'route' ? null : 'route'); $('#layers').hidden = true; });
   opt(tools, 'How far can I walk?', tool === 'reach', () => { setTool(tool === 'reach' ? null : 'reach'); $('#layers').hidden = true; });

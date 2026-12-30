@@ -35,6 +35,9 @@ const crumbs = p => p.$$eval('#crumbs button', b => b.map(x => x.textContent).jo
   await p.keyboard.press('ArrowRight'); await p.keyboard.press('+'); await tick(p);
   ok('keys move and zoom', (await V(p)).d < c.d);
 
+  await p.click('#layers-open'); await p.click('#layers-body button:has-text("Count places by neighbourhood")');
+  ok('neighbourhoods show place counts', await p.$$eval('.lb.hood[data-n]', e => e.length > 30 && e.some(x => +x.dataset.n > 0)));
+  await p.click('#layers-body button:has-text("Count places by neighbourhood")'); await p.click('#layers-close');
   const clock = () => p.evaluate(() => trinidad.time());
   await p.click('#still'); await tick(p); const t0 = await clock(); await tick(p);
   ok('pause motion stops the clock', (await clock()) === t0);

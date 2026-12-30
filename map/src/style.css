@@ -250,3 +250,4 @@ button.lb.mark:hover span{background:var(--scarlet)}
 body.still *,body.still *::before,body.still *::after{animation-play-state:paused!important}
 #still .play,#still[aria-pressed="true"] .pause{display:none}
 #still[aria-pressed="true"] .play{display:inline}
+.lb.hood[data-n]::after{content:attr(data-n);background:var(--ink);color:var(--paper);border-radius:99px;padding:0 7px;margin-left:2px;font:700 14px var(--body);position:static;border:0;animation:none}

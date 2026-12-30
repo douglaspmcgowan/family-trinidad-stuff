@@ -135,6 +135,102 @@
    "blurb": "Point Fortin East Secondary School is listed among the government secondary schools in Trinidad.",
    "when": "",
    "source": "https://en.wikipedia.com/wiki/List_of_schools_in_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Dunlop Tyre Factory",
+   "hood": "Point Fortin",
+   "category": "industry",
+   "blurb": "The Point Fortin page says the government eventually succeeded in establishing the Dunlop Tyre Factory after the decline of the 1960s.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Point_Fortin"
+  },
+  {
+   "name": "La Fortunee Estate oil well",
+   "hood": "Point Fortin",
+   "category": "industry",
+   "blurb": "The history page says the first well was spudded on the La Fortunee Estate on 1st May 1907.",
+   "when": "1 May 1907",
+   "source": "https://pointfortinborough.com/home/history-of-point-fortin"
+  },
+  {
+   "name": "Trinidad Oilfields Limited, Point Fortin",
+   "hood": "Point Fortin",
+   "category": "industry",
+   "blurb": "The history page says the Trinidad Oilfields Limited moved to Point Fortin in 1907.",
+   "when": "1907",
+   "source": "https://pointfortinborough.com/home/history-of-point-fortin"
+  },
+  {
+   "name": "Point Fortin oil refinery (closed)",
+   "hood": "Point Fortin",
+   "category": "industry",
+   "blurb": "The Wikipedia page says the town was hit by the closure of its oil refinery. Shell Trinidad was acquired by the government in 1974 and named TRINTOC, later known as Petrotrin.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Point_Fortin"
+  },
+  {
+   "name": "Point Fortin West Secondary School",
+   "hood": "Point Fortin",
+   "category": "civic",
+   "blurb": "Listed among the secondary schools in Point Fortin; the page says it was formerly known as the Junior Secondary.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Point_Fortin"
+  },
+  {
+   "name": "Point Fortin Roman Catholic Primary School",
+   "hood": "Point Fortin",
+   "category": "civic",
+   "blurb": "Listed among the primary schools in Point Fortin on the Wikipedia page.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Point_Fortin"
+  },
+  {
+   "name": "Cap-de-Ville Government Primary School",
+   "hood": "Cap-de-Ville",
+   "category": "civic",
+   "blurb": "Listed among the primary schools in Point Fortin on the Wikipedia page.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Point_Fortin"
+  },
+  {
+   "name": "Fanny Village Government Primary School",
+   "hood": "Fanny Village",
+   "category": "civic",
+   "blurb": "Listed among the primary schools in Point Fortin on the Wikipedia page.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Point_Fortin"
+  },
+  {
+   "name": "Egypt Village Government School",
+   "hood": "Egypt Village",
+   "category": "civic",
+   "blurb": "The history page says the Egypt Village Government School was erected. The page gives no date.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/history-of-point-fortin"
+  },
+  {
+   "name": "Mahaica Roman Catholic Intermediate School",
+   "hood": "Mahaica",
+   "category": "civic",
+   "blurb": "The history page says the Roman Catholic Church erected its Intermediate School in Mahaica.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/history-of-point-fortin"
+  },
+  {
+   "name": "Mahaica Park",
+   "hood": "Mahaica",
+   "category": "sport",
+   "blurb": "The history page names the Mahaica Park, with its pavilion.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/history-of-point-fortin"
+  },
+  {
+   "name": "Point Fortin Beach Park (Clifton Hill Beach)",
+   "hood": "Clifton Hill",
+   "category": "nature",
+   "blurb": "Free public beach park in southwestern Trinidad, frequently called Clifton Hill Beach. The page says it is open from sunrise to sunset, with landscaped green spaces, shaded spots, tables, basic public restrooms and food kiosks; food stalls may be limited.",
+   "when": "Daylight hours, from sunrise to sunset; hours may vary seasonally",
+   "source": "https://plizio.com/en/trinidad-tobago/tt-ptf/point-fortin-beach-park/"
   }
  ],
  "hoods": {
