@@ -4,7 +4,8 @@ A 3D relief map of Trinidad that runs from one file: open `index.html` in a brow
 
 - **Island:** 14 regional areas, sights, towns, peaks, highways, rivers, and five "how it works together" views.
 - **Three towns:** Port of Spain, San Fernando and Point Fortin, with neighbourhoods, streets, buildings, landmarks and named places.
-- **Ways of looking:** painted, relief or quiet-paper styles, category dots, "busy by the hour", island layers (ferries, pipelines, power, industry, hospitals and terminals).
+- **Ways of looking:** satellite ground (the default), painted, relief or quiet-paper styles, category dots, "busy by the hour", island layers (ferries, pipelines, power, industry, hospitals and terminals).
+- **Figures:** each town compares its neighbourhoods in a table, and the map can be coloured and numbered by places, density, food, building height, streets or area.
 - **Tools:** route between two points, 5/10/15-minute walking reach, saved views, hover cards (hold a finger on a phone).
 - **Also:** time of day, guided tour, search, and links to a place (`index.html#hood-woodbrook`).
 
@@ -45,3 +46,5 @@ python3 tools/build_data.py /tmp/raw
 ## Sources
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) (ODbL); more places from the [Overture Maps Foundation](https://overturemaps.org) (CDLA Permissive 2.0, Apache 2.0, CC0). Elevation: [AWS Terrain Tiles](https://registry.opendata.aws/terrain-tiles/). Some descriptions adapted from Wikipedia (CC BY-SA); each researched note records its source page. [three.js](https://threejs.org) (MIT); Fraunces and Figtree fonts (OFL); licences in `vendor/`.
+
+Satellite imagery: Sentinel-2 cloudless 2016 by EOX (https://s2maps.eu), CC BY 4.0, contains modified Copernicus Sentinel data 2016. `python3 tools/fetch_sat.py` refetches it.
