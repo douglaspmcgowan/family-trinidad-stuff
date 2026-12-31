@@ -1,0 +1,671 @@
+{
+ "places": [
+  {
+   "name": "San Fernando Hill",
+   "hood": "San Fernando Hill",
+   "category": "view",
+   "blurb": "The summit has been landscaped, with shaded picnic tables, a children's playground, a café and several lookouts over the city and the agricultural plains of the interior.",
+   "when": "",
+   "source": "https://www.roughguides.com/trinidad-tobago/san-fernando-south"
+  },
+  {
+   "name": "Alexander Hill",
+   "hood": "San Fernando Hill",
+   "category": "view",
+   "blurb": "The second hill the main town sits on, with mansions at its top that belong to some prominent San Fernando families.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Harris Promenade",
+   "hood": "Downtown",
+   "category": "culture",
+   "blurb": "A 0.46 km walkway originally conceptualised by Lord Harris, Governor of Trinidad from 1846 to 1854, and overhauled using reinforced concrete. City Hall and the statues are named as neighbouring it; the page calls it a hub for leisure and community activities.",
+   "when": "",
+   "source": "https://udecott.com/projects/harris-promenade-development/"
+  },
+  {
+   "name": "Engine No 11 (The Last Train to San Fernando)",
+   "hood": "Downtown",
+   "category": "history",
+   "blurb": "A 20-ton locomotive built in 1895 by Kitson and Company, overhauled in 1924 and on permanent display at Harris Promenade since 1966.",
+   "when": "",
+   "source": "https://www.guardian.co.tt/news/new-life-for-last-train-to-san-fernando-6.2.2319266.2ba137bb30"
+  },
+  {
+   "name": "Pro-Cathedral of Our Lady of Perpetual Help",
+   "hood": "Downtown",
+   "category": "worship",
+   "blurb": "The Roman Catholic pro-cathedral on Harris Promenade, rebuilt in Romanesque style in 1950 after demolition in 1948. It was renamed the Church of Our Lady of Perpetual Help in 1975.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Pro-Cathedral_of_Our_Lady_of_Perpetual_Help"
+  },
+  {
+   "name": "Harris Promenade Bandstand",
+   "hood": "Downtown",
+   "category": "culture",
+   "blurb": "A refurbished bandstand on the promenade, where open-air events are held.",
+   "when": "",
+   "source": "https://udecott.com/projects/harris-promenade-development/"
+  },
+  {
+   "name": "Vendors' Court, Harris Promenade",
+   "hood": "Downtown",
+   "category": "shopping",
+   "blurb": "A revitalised space beside the locomotive where booths have been installed to relocate vendors; the article is dated 29 May 2025.",
+   "when": "",
+   "source": "https://www.guardian.co.tt/news/new-life-for-last-train-to-san-fernando-6.2.2319266.2ba137bb30"
+  },
+  {
+   "name": "San Fernando City Hall",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "City Hall is named as neighbouring Harris Promenade.",
+   "when": "",
+   "source": "https://udecott.com/projects/harris-promenade-development/"
+  },
+  {
+   "name": "High Street",
+   "hood": "Downtown",
+   "category": "shopping",
+   "blurb": "High Street is the centre of most commercial activity in the city, with numerous taxi stands around it.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Coffee Street",
+   "hood": "Downtown",
+   "category": "history",
+   "blurb": "Presentation College is at 32 to 34 Coffee Street.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Presentation_College,_San_Fernando"
+  },
+  {
+   "name": "San Fernando Water Taxi Terminal",
+   "hood": "Downtown",
+   "category": "transport",
+   "blurb": "The San Fernando terminal of the water taxi service to Port of Spain; the service's listed owner is the National Infrastructure Development Company (NIDCO).",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Water_Taxi_Service"
+  },
+  {
+   "name": "San Fernando Bus Terminal",
+   "hood": "Downtown",
+   "category": "transport",
+   "blurb": "The San Fernando Bus Terminal is located north of King's Wharf, on the waterfront.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "King's Wharf",
+   "hood": "Downtown",
+   "category": "transport",
+   "blurb": "King's Wharf is part of the UDeCOTT-led San Fernando waterfront redevelopment, listed as ongoing, with improved fishing facilities planned at Kings Wharf North.",
+   "when": "",
+   "source": "https://udecott.com/projects/the-san-fernando-waterfront-redevelopment-project/"
+  },
+  {
+   "name": "Independence Avenue",
+   "hood": "Downtown",
+   "category": "history",
+   "blurb": "Independence Avenue, commonly known by its pre-independence name of Broadway, runs through the city; the San Fernando General Hospital is located on it.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Naparima Bowl",
+   "hood": "San Fernando Hill",
+   "category": "culture",
+   "blurb": "A venue at 19 Paradise Pasture, San Fernando, used for cultural shows, concerts, conferences, and dance, music and art festivals.",
+   "when": "",
+   "source": "https://visittrinidad.tt/attractions/naparima-bowl"
+  },
+  {
+   "name": "Naparima College",
+   "hood": "San Fernando Hill",
+   "category": "civic",
+   "blurb": "A public boys' secondary school linked to the Canadian Presbyterian mission. It moved to its Paradise Hill campus in 1917, overlooking the Gulf of Paria.",
+   "when": "",
+   "source": "https://naparimacollege.org/about/our-history/"
+  },
+  {
+   "name": "Naparima Girls' High School",
+   "hood": "San Fernando Hill",
+   "category": "civic",
+   "blurb": "A Presbyterian-affiliated girls' school at 4 La Pique Road on La Pique Hill, founded 12 January 1912. Its tamarind tree, planted in 1925, is described as iconic.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Naparima_Girls%27_High_School"
+  },
+  {
+   "name": "Presentation College, San Fernando",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "A government-assisted Roman Catholic boys' secondary school at 32 to 34 Coffee Street, established around 1930. It is considered by many to be one of the premier secondary schools in Trinidad and Tobago and has a talented football team.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Presentation_College,_San_Fernando"
+  },
+  {
+   "name": "San Fernando General Hospital",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "The main trauma unit for the southern region of Trinidad, on Independence Avenue; it falls under the South West Regional Health Authority and has an emergency department.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando_General_Hospital"
+  },
+  {
+   "name": "San Fernando Teaching Hospital",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "A teaching hospital linked to the General Hospital by a bridge. The retrofitted hospital has 216 beds.",
+   "when": "",
+   "source": "https://udecott.com/projects/the-san-fernando-teaching-hospital/"
+  },
+  {
+   "name": "Gulf View Medical Center",
+   "hood": "Gulf View",
+   "category": "civic",
+   "blurb": "Listed among private medical institutions in San Fernando.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Hassanali Meah Mosque",
+   "hood": "Victoria Village",
+   "category": "worship",
+   "blurb": "The original mosque was constructed around 1888 and erected by the late Hassanali Meah of Victoria Village; the enlarged building was completed in February 1988.",
+   "when": "",
+   "source": "https://www.caribbeanmuslims.com/?p=6732"
+  },
+  {
+   "name": "Mannie Ramjohn Stadium",
+   "hood": "Marabella",
+   "category": "sport",
+   "blurb": "A stadium with a capacity of approximately 10,007 that hosts football matches, athletic meets and rugby matches.",
+   "when": "",
+   "source": "https://visittrinidad.tt/things-to-do/sports/mannie-ramjohn-stadium/"
+  },
+  {
+   "name": "Brian Lara Cricket Academy",
+   "hood": "Tarouba",
+   "category": "sport",
+   "blurb": "A multi-purpose stadium in Tarouba, completed and inaugurated in 2017, built to hold 15,000 people, with four indoor cricket training pitches. The government purchased the rights to hold the CPL finals there from 2018 through 2020.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Brian_Lara_Cricket_Academy"
+  },
+  {
+   "name": "Guaracara Park",
+   "hood": "Pointe-a-Pierre",
+   "category": "sport",
+   "blurb": "A cricket ground located within the Pointe-à-Pierre oil refinery, where 75 first-class matches were played between 1960 and 2011.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Guaracara_Park"
+  },
+  {
+   "name": "Pointe-a-Pierre golf course (18-hole)",
+   "hood": "Pointe-a-Pierre",
+   "category": "sport",
+   "blurb": "An 18-hole golf course remains in Pointe-à-Pierre, alongside a staff club with a pool, tennis courts and squash courts.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Pointe-%C3%A0-Pierre"
+  },
+  {
+   "name": "Carlton Centre",
+   "hood": "San Fernando (general)",
+   "category": "shopping",
+   "blurb": "Carlton Centre is listed among the malls of San Fernando.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Gopaul Lands shopping centre",
+   "hood": "San Fernando (general)",
+   "category": "shopping",
+   "blurb": "A shopping centre listed among San Fernando's malls; no further detail was found.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Space La Nouba",
+   "hood": "Gulf View",
+   "category": "nightlife",
+   "blurb": "The futuristic Space La Nouba nightclub, which Discover Trinidad and Tobago describes as the place to be in the Southland.",
+   "when": "",
+   "source": "https://www.discovertnt.com/?p=66"
+  },
+  {
+   "name": "Pointe-a-Pierre oil refinery",
+   "hood": "Pointe-a-Pierre",
+   "category": "industry",
+   "blurb": "The Pointe-à-Pierre refinery was closed in 2018.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Pointe-%C3%A0-Pierre"
+  },
+  {
+   "name": "Guaracara River",
+   "hood": "Pointe-a-Pierre",
+   "category": "nature",
+   "blurb": "The Guaracara River separates Pointe-à-Pierre from Marabella.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Pointe-%C3%A0-Pierre"
+  },
+  {
+   "name": "Oropouche River",
+   "hood": "San Fernando (general)",
+   "category": "nature",
+   "blurb": "A river that forms the south boundary of San Fernando.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Sir Solomon Hochoy Highway",
+   "hood": "San Fernando (general)",
+   "category": "transport",
+   "blurb": "The Marabella article says Marabella's location near the Solomon Hochoy highway and Southern Main Road makes accessibility to all parts of Trinidad easy.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Marabella"
+  },
+  {
+   "name": "San Fernando Bypass",
+   "hood": "San Fernando (general)",
+   "category": "transport",
+   "blurb": "A bypass road on the eastern edge of the city, along which Mon Repos and Cocoyea sit.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Southern Main Road",
+   "hood": "San Fernando (general)",
+   "category": "transport",
+   "blurb": "The Marabella article names Southern Main Road alongside the Solomon Hochoy highway as contributing to accessibility across Trinidad.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Marabella"
+  },
+  {
+   "name": "Rienzi Kirton Highway",
+   "hood": "San Fernando (general)",
+   "category": "transport",
+   "blurb": "The Rienzi Kirton Highway runs from Cipero Street to Ruth Avenue, where it becomes Independence Avenue.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Piarco International Airport",
+   "hood": "San Fernando (general)",
+   "category": "transport",
+   "blurb": "Piarco International Airport is approximately 37 km from the city centre.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Marabella Junction railway",
+   "hood": "Marabella",
+   "category": "history",
+   "blurb": "Early 19th-century maps highlighted Marabella as 'Marabella Junction' because of a railway intersection to Williamsville.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Marabella"
+  },
+  {
+   "name": "Union Park Turf Club",
+   "hood": "Marabella",
+   "category": "history",
+   "blurb": "A horse racing venue later converted into the Manny Ramjohn Stadium.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Marabella"
+  },
+  {
+   "name": "National Academy for the Performing Arts (South)",
+   "hood": "San Fernando (general)",
+   "category": "culture",
+   "blurb": "A performing arts venue on Todd Street, San Fernando, listed on buzz.tt as the Southern Academy for the Performing Arts (SAPA/NAPA South).",
+   "when": "",
+   "source": "https://buzz.tt/venue/national-academy-for-the-performing-arts-south-145"
+  },
+  {
+   "name": "Point Lisas industrial estate",
+   "hood": "San Fernando (general)",
+   "category": "industry",
+   "blurb": "San Fernando is referred to by some as Trinidad and Tobago's 'industrial capital' because of its proximity to refining and petrochemical industries in places such as Point Lisas in Couva.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Gulf of Paria waterfront",
+   "hood": "San Fernando Hill",
+   "category": "view",
+   "blurb": "The Naparima College campus on Paradise Hill sits atop the hill, with the Gulf of Paria to the west.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Naparima_College"
+  },
+  {
+   "name": "Pointe-a-Pierre yacht club",
+   "hood": "Pointe-a-Pierre",
+   "category": "sport",
+   "blurb": "A yacht club listed in the Pointe-a-Pierre town article; no hours or details were found.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Pointe-%C3%A0-Pierre"
+  },
+  {
+   "name": "Cross Crossing food strip",
+   "hood": "San Fernando (general)",
+   "category": "shopping",
+   "blurb": "The Cross Crossing food strip was originally established to encourage night-time commerce. In March 2026, four street food vendors there faced eviction over unpaid rent owed to the San Fernando City Corporation.",
+   "when": "",
+   "source": "https://guardian.co.tt/news/cross-crossing-food-vendors-face-eviction-amid-rent-dispute-6.2.2538039.cdac6ebdd9"
+  },
+  {
+   "name": "Fruit Court, Harris Promenade",
+   "hood": "Downtown",
+   "category": "shopping",
+   "blurb": "The Fruit Court at Harris Promenade, near Engine No 11, was announced by Mayor Robert Parris to open in June. The space is meant for fruit sellers, craftspeople and leather workers.",
+   "when": "",
+   "source": "https://guardian.co.tt/news/high-street-vendors-resist-relocation-to-fruit-court-6.2.2323157.9722eaa57b"
+  },
+  {
+   "name": "Carnegie Free Library",
+   "hood": "Downtown",
+   "category": "culture",
+   "blurb": "Andrew Carnegie gave the Borough Council £2,500 for the library on 15 July 1911, and it opened in 1919. The National Trust has reported further deterioration of the building, which is under the National Library and Information System Authority.",
+   "when": "1919",
+   "source": "https://nationaltrust.tt/?p=17989"
+  },
+  {
+   "name": "Pointe-à-Pierre Wild Fowl Trust",
+   "hood": "Pointe-a-Pierre",
+   "category": "nature",
+   "blurb": "A wetland habitat and conservation group with two lakes and about 30 hectares, where the birds fly freely and visitors can see waterfowl up close. The page lists breakfast, lunch and a restaurant among its amenities.",
+   "when": "",
+   "source": "https://www.exceptionalcaribbean.com/2022/09/22/wild-fowl-trust-trinidad/"
+  },
+  {
+   "name": "San Fernando ASJA Mosque",
+   "hood": "San Fernando (general)",
+   "category": "worship",
+   "blurb": "Mosqpedia lists this mosque as owned by the Anjuman Sunnat ul Jamaat Association (ASJA), with the year 1917 and a floor area of 300 m². The page gives no street address.",
+   "when": "1917",
+   "source": "https://mosqpedia.org/masajid/san-fernando-asja-mosque/"
+  },
+  {
+   "name": "ASJA Boys' College",
+   "hood": "San Fernando (general)",
+   "category": "civic",
+   "blurb": "An all-boys Islamic institution at 19-21 Park St, San Fernando, according to its principal's message. The page gives no founding year.",
+   "when": "",
+   "source": "https://asjaboys.edu.tt/?p=66"
+  },
+  {
+   "name": "San Fernando Central Secondary School",
+   "hood": "San Fernando (general)",
+   "category": "civic",
+   "blurb": "The school reported an 83 per cent full certificate pass rate in 2025, despite severe overcrowding and shortages of classrooms and equipment. The Education Minister pledged to prioritise repairs to the school, which is more than 60 years old.",
+   "when": "",
+   "source": "https://guardian.co.tt/news/top-results-despite-poor-facilities-at-sando-central-6.2.2620630.8a5c633cd8"
+  },
+  {
+   "name": "San Fernando West Secondary School",
+   "hood": "San Fernando (general)",
+   "category": "civic",
+   "blurb": "The school's awards and graduation ceremony was held at Naparima Bowl, according to a July 2025 Guardian article. The Ministry of Education listed the school among its priority schools for the July/August repair programme.",
+   "when": "",
+   "source": "https://www.guardian.co.tt/news/san-fernando-west-secondary-listed-for-priority-repairs-6.2.2351975.f1827de299"
+  },
+  {
+   "name": "Vistabella River",
+   "hood": "Vistabella",
+   "category": "nature",
+   "blurb": "The Cipero, Vistabella, Marabella and Godineau Rivers all enter the sea within San Fernando's city limits. The Vistabella River is one of them.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Skinner Park",
+   "hood": "San Fernando (general)",
+   "category": "sport",
+   "blurb": "Just past SAPA, Skinner Park cricket ground serves as a venue for regular concerts and fetes as well as sporting events.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/san-fernando-south/san-fernando"
+  },
+  {
+   "name": "Happy Corner",
+   "hood": "Downtown",
+   "category": "history",
+   "blurb": "Rough Guides calls Happy Corner the most run-down area in the city, with colonial buildings including Hotel Happy Corner, a flophouse with a pretty balcony. It gives onto King's Wharf.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/san-fernando-south/san-fernando"
+  },
+  {
+   "name": "Library Corner",
+   "hood": "Downtown",
+   "category": "transport",
+   "blurb": "A chaotic junction of seven roads just east of the library, with a modern clock tower. Rough Guides calls it the focal point at the main junction of Harris Promenade.",
+   "when": "",
+   "source": "https://www.roughguides.com/trinidad-tobago/san-fernando-south/"
+  },
+  {
+   "name": "San Fernando fish market",
+   "hood": "Downtown",
+   "category": "shopping",
+   "blurb": "A fish market beside King's Wharf, next to the Water Taxi Terminal.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/san-fernando-south/san-fernando"
+  },
+  {
+   "name": "Skiffle Bunch panyard",
+   "hood": "Downtown",
+   "category": "culture",
+   "blurb": "A panyard on Coffee Street, opposite the Southern Food Basket supermarket, and a regular participant in the Panorama Finals at Carnival. The area is especially lively in the run-up to Carnival.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/san-fernando-south/san-fernando/coffee"
+  },
+  {
+   "name": "Fonclaire steel band",
+   "hood": "Downtown",
+   "category": "culture",
+   "blurb": "Rough Guides describes the Fonclaire steel band as highly acclaimed and says it is now on Dottin Street, one block south of Coffee Street. Coffee Street was the original home of many of the south's steel bands.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/san-fernando-south/san-fernando/coffee"
+  },
+  {
+   "name": "Pan player statue, Coffee and Cipero streets",
+   "hood": "Downtown",
+   "category": "culture",
+   "blurb": "A brightly painted statue of a pan player at the junction of Coffee and Cipero streets celebrates the area's musical heritage.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/san-fernando-south/san-fernando/coffee"
+  },
+  {
+   "name": "Gulf City Mall",
+   "hood": "San Fernando (general)",
+   "category": "shopping",
+   "blurb": "Rough Guides calls Gulf City one of San Fernando's two major malls, with a food court. Wikipedia lists it among the city's commercial centres and malls.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/san-fernando-south/san-fernando"
+  },
+  {
+   "name": "South Park mall",
+   "hood": "San Fernando (general)",
+   "category": "shopping",
+   "blurb": "Wikipedia lists South Park among San Fernando's commercial centres and malls, alongside C3 Centre, Carlton Centre, Gulf City Mall and Gopaul Lands.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "C3 Centre",
+   "hood": "San Fernando (general)",
+   "category": "shopping",
+   "blurb": "Wikipedia lists C3 Centre among San Fernando's commercial centres and malls, alongside South Park, Carlton Centre, Gulf City Mall and Gopaul Lands.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Gandhi and Garvey statues, Harris Promenade",
+   "hood": "Downtown",
+   "category": "culture",
+   "blurb": "Harris Promenade has statues of Mahatma Gandhi and Marcus Garvey, according to Rough Guides.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/san-fernando-south/san-fernando"
+  },
+  {
+   "name": "San Fernando Police Station",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "A yellow-stone building on Harris Promenade with curved arched windows. Half of it has been roofless since a 2009 fire, according to Rough Guides.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/san-fernando-south/san-fernando"
+  },
+  {
+   "name": "Surgi-Med Clinic",
+   "hood": "San Fernando (general)",
+   "category": "civic",
+   "blurb": "Wikipedia lists Surgi-Med Clinic among the private medical institutions in San Fernando.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Southern Medical Clinic",
+   "hood": "San Fernando (general)",
+   "category": "civic",
+   "blurb": "Wikipedia lists Southern Medical Clinic among the private medical institutions in San Fernando.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Lady Hailes Avenue",
+   "hood": "Downtown",
+   "category": "transport",
+   "blurb": "Lady Hailes Avenue runs from Cipero Street to King's Wharf along the city's waterfront.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Golconda Connector Road",
+   "hood": "San Fernando (general)",
+   "category": "transport",
+   "blurb": "The Golconda Connector Road connects the Sir Solomon Hochoy Highway to Cipero Street and the San Fernando Bypass.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Tarouba Link Road",
+   "hood": "San Fernando (general)",
+   "category": "transport",
+   "blurb": "The Tarouba Link Road also connects the Sir Solomon Hochoy Highway to the San Fernando Bypass.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Naparima Mayaro Road",
+   "hood": "San Fernando (general)",
+   "category": "transport",
+   "blurb": "Traffic can exit at Corinth and enter the city via the Naparima Mayaro Road and Royal Road.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "San Fernando Market, Mucurapo Street",
+   "hood": "San Fernando (general)",
+   "category": "shopping",
+   "blurb": "A Guardian article dated 3 June 2025 says that, in 2023, booths were installed on Mucurapo Street in front of the San Fernando Market.",
+   "when": "2023",
+   "source": "https://guardian.co.tt/news/high-street-vendors-resist-relocation-to-fruit-court-6.2.2323157.9722eaa57b"
+  }
+ ],
+ "hoods": {
+  "Downtown": {
+   "do": [
+    "Shop along High Street, the centre of most commercial activity in the city",
+    "Take the water taxi from San Fernando to Port of Spain, about one hour by sea"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  "San Fernando Hill": {
+   "do": [
+    "Visit the summit of San Fernando Hill for city views from several lookouts",
+    "Picnic at the hilltop grounds and use the children's playground"
+   ],
+   "daily_rhythm": "",
+   "source": "https://www.roughguides.com/trinidad-tobago/san-fernando-south"
+  },
+  "Marabella": {
+   "do": [
+    "See the site of the Marabella Junction railway crossing"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Marabella"
+  },
+  "Pointe-a-Pierre": {
+   "do": [
+    "The Pointe-a-Pierre Wild Fowl Trust, a wildlife reserve for waterfowl inside the secured refinery premises",
+    "Cricket at Guaracara Park",
+    "The 18-hole golf course, which remains from the mid-1960s"
+   ],
+   "daily_rhythm": "The refinery was closed in 2018.",
+   "source": "https://en.wikipedia.org/wiki/Pointe-%C3%A0-Pierre"
+  },
+  "Gulf View": {
+   "do": [
+    "Space La Nouba nightclub"
+   ],
+   "daily_rhythm": "",
+   "source": "https://www.discovertnt.com/?p=66"
+  },
+  "La Romaine": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://au.trip.com/travel-guide/destination/la-romain-2023166"
+  },
+  "Pleasantville": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://www.caribbeanmemoryproject.com/san-fernando---trinidad-and-tobago-archives.html"
+  },
+  "Mon Repos": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://www.traveldojo.com/mon-repos/"
+  },
+  "Vistabella": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://mapcarta.com/19492772"
+  },
+  "St Joseph Village": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://terracaribbean.com/T31246/Trinidad/Residential-Sale/House/Third-Street--St-Joseph-Village"
+  },
+  "Tarouba": {
+   "do": [
+    "Watch cricket at Brian Lara Cricket Academy"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Brian_Lara_Cricket_Academy"
+  },
+  "Victoria Village": {
+   "do": [
+    "Hassanali Meah Mosque"
+   ],
+   "daily_rhythm": "",
+   "source": "https://www.caribbeanmuslims.com/?p=6732"
+  },
+  "Corinth": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://c3centrett.com/?p=7"
+  },
+  "Cocoyea": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://extension.wikiwand.com/es/Cocoyea_Village"
+  },
+  "San Fernando (general)": {
+   "do": [
+    "Skinner Park",
+    "Southern Academy for the Performing Arts (SAPA)",
+    "Carlton Centre and other malls"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  }
+ }
+}

@@ -1,0 +1,345 @@
+{
+ "maxi": [
+  {
+   "band": "red",
+   "area": "Port of Spain eastward to Arima and Sangre Grande",
+   "from": "Port of Spain",
+   "to": "Sangre Grande",
+   "via": [
+    "Arima",
+    "City Gate (Port of Spain Transit Centre) terminal"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  },
+  {
+   "band": "yellow",
+   "area": "Port of Spain west to Diego Martin and Chaguaramas",
+   "from": "Port of Spain",
+   "to": "Diego Martin",
+   "via": [
+    "Chaguaramas (alternative endpoint)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  },
+  {
+   "band": "green",
+   "area": "Port of Spain to San Fernando through the centre and south",
+   "from": "Port of Spain",
+   "to": "San Fernando",
+   "via": [
+    "Curepe",
+    "Chaguanas",
+    "Couva"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  },
+  {
+   "band": "black",
+   "area": "San Fernando to Princes Town, onward to Mayaro",
+   "from": "San Fernando",
+   "to": "Princes Town",
+   "via": [
+    "Mayaro (onward)"
+   ],
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  },
+  {
+   "band": "brown",
+   "area": "South-west of San Fernando: Point Fortin and Cedros to Siparia",
+   "from": "Point Fortin / Cedros",
+   "to": "Siparia",
+   "via": [],
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  }
+ ],
+ "routes": [
+  {
+   "mode": "water taxi",
+   "from": "Port of Spain",
+   "to": "San Fernando",
+   "note": "Runs between the two cities across the Gulf of Paria. Check the timetable.",
+   "source": "https://en.wikipedia.org/wiki/Water_Taxi_Service"
+  },
+  {
+   "mode": "highway",
+   "from": "San Fernando",
+   "to": "Point Fortin",
+   "minutes": 30,
+   "note": "Commuters quoted about 30 minutes on the new highway, against 45 to 60 on the old main road.",
+   "source": "https://www.guardian.co.tt/news/smooth-sailing-for-commuters-on-new-point-fortin-highway-extension-6.2.1793366.e4b5c57681"
+  },
+  {
+   "mode": "bus",
+   "from": "Port of Spain",
+   "to": "San Fernando",
+   "note": "The public bus service works in both cities.",
+   "source": "https://en.wikipedia.org/wiki/Public_Transport_Service_Corporation"
+  },
+  {
+   "mode": "ferry",
+   "from": "Port of Spain",
+   "to": "Tobago",
+   "note": "The operator lists about three to three and a half hours on the fast ferry.",
+   "source": "https://www.ttitferry.com/"
+  },
+  {
+   "mode": "highway",
+   "from": "Chaguanas",
+   "to": "San Fernando",
+   "note": "The highway runs south from Chaguanas through Couva and Gasparillo to San Fernando interchanges (Tarouba Link Road, Corinth, Golconda). The page gives its length as 51.2 km and ends it at Debe.",
+   "source": "https://en.wikipedia.org/wiki/Solomon_Hochoy_Highway"
+  },
+  {
+   "mode": "highway",
+   "from": "Mon Desir",
+   "to": "Point Fortin",
+   "note": "The Archibald-De Leon Highway begins at the South Trunk Road interchange at Mon Desir and runs to La Brea. The page calls it the second continuous section; the planned extension to Point Fortin is not contiguous with the main route.",
+   "source": "https://en.wikipedia.org/wiki/Solomon_Hochoy_Highway"
+  },
+  {
+   "mode": "highway",
+   "from": "Caroni",
+   "to": "Piarco International Airport",
+   "note": "Caroni South Bank Road connects the airport from the south to the Uriah Butler Highway at Caroni. The Churchill-Roosevelt Highway runs north of the airport.",
+   "source": "https://en.wikipedia.org/wiki/Piarco_International_Airport"
+  },
+  {
+   "mode": "gas pipeline",
+   "from": "BP fields on Trinidad's east coast",
+   "to": "Atlantic LNG, Point Fortin",
+   "note": "Train 1 is fed by a 36-inch pipeline owned by the National Gas Company of Trinidad and Tobago. Train 2 takes 50% BP land gas from the east coast and 50% British Gas-operated land gas, through a 24-inch pipeline.",
+   "source": "https://en.wikipedia.org/wiki/Atlantic_LNG"
+  },
+  {
+   "mode": "water taxi",
+   "from": "San Fernando",
+   "to": "Port of Spain",
+   "note": "The San Fernando page says the water taxi service 'links San Fernando to Port of Spain via sea in approximately 1 hour'. The Water Taxi and Bus Terminals are located on the Waterfront. No year is given.",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "mode": "road",
+   "from": "San Fernando",
+   "to": "Mon Desir",
+   "note": "The Transport page says the South Trunk Road 'runs from San Fernando to Mon Desir'. The page gives no date.",
+   "source": "https://en.wikipedia.org/wiki/Transport_in_Trinidad_and_Tobago"
+  },
+  {
+   "mode": "highway",
+   "from": "Couva",
+   "to": "Port of Spain",
+   "note": "The Couva page says 'The Sir Solomon Hochoy Highway provides access to Port of Spain, San Fernando and Chaguanas.' The page gives no date for this sentence.",
+   "source": "https://en.wikipedia.org/wiki/Couva"
+  }
+ ],
+ "events": [
+  {
+   "name": "Carnival",
+   "month": "February or March",
+   "where": [],
+   "what": "The national festival. It moves with Easter.",
+   "source": "https://www.insandoutstt.com/articles/trinidad-and-tobago-in-celebration"
+  },
+  {
+   "name": "Phagwah (Phagwa)",
+   "month": "March or early April",
+   "where": [
+    "central Trinidad"
+   ],
+   "what": "The Hindu spring festival of colour, biggest in central Trinidad.",
+   "source": "https://www.insandoutstt.com/articles/trinidad-and-tobago-in-celebration"
+  },
+  {
+   "name": "Hosay",
+   "month": "June",
+   "where": [
+    "St. James",
+    "Cedros",
+    "Tunapuna"
+   ],
+   "what": "A Muharram procession of model tombs, seen in St. James, Cedros and Tunapuna.",
+   "source": "https://www.insandoutstt.com/articles/trinidad-and-tobago-in-celebration"
+  },
+  {
+   "name": "Divali",
+   "month": "October or November",
+   "where": [],
+   "what": "The Hindu festival of lights, a national holiday.",
+   "source": "https://www.officeholidays.com/holidays/trinidad-and-tobago/diwali"
+  },
+  {
+   "name": "Point Fortin Borough Day",
+   "month": "May",
+   "where": [
+    "Point Fortin"
+   ],
+   "what": "A month of celebrations, peaking with a dawn J’Ouvert.",
+   "source": "https://www.guardian.co.tt/news/rain-and-rhythm-in-point-fortins-jouvert-6.2.2298468.46ad05fb7a"
+  },
+  {
+   "name": "Arima Borough Day (Emancipation Day)",
+   "month": "August",
+   "where": [
+    "Arima"
+   ],
+   "what": "Borough celebrations on the day that marks the end of slavery.",
+   "source": "https://newsday.co.tt/2025/08/01/arima-borough-celebrations-begin/"
+  },
+  {
+   "name": "Chaguanas Borough Day",
+   "month": "October",
+   "where": [
+    "Chaguanas"
+   ],
+   "what": "Borough celebrations in October.",
+   "source": "https://www.triniview.com/articles/Chaguanas.html"
+  }
+ ],
+ "facts": [
+  {
+   "title": "Rush hour is long",
+   "text": "A 2023 survey found weekday delays averaging 52 minutes between 4 and 9 in the morning, and 58 in the late afternoon. Those are delays, not whole journeys.",
+   "source": "https://repositorio.cepal.org/bitstreams/eeec1174-66c1-4b02-8afe-353d581e8a6c/download"
+  },
+  {
+   "title": "Everyone heads to town",
+   "text": "A development bank study found Port of Spain the island’s most visited destination, with trips starting as far south as Siparia and as far east as Sangre Grande.",
+   "source": "https://blogs.iadb.org/caribbean-dev-trends/en/?p=13761"
+  },
+  {
+   "title": "Where water comes from",
+   "text": "The Caroni-Arena dam is the largest source. The Navet works have supplied the south since 1962, and a desalination plant at Point Lisas since 2002.",
+   "source": "https://en.wikipedia.org/wiki/List_of_dams_and_reservoirs_in_Trinidad_and_Tobago"
+  },
+  {
+   "title": "Maxi taxis run fixed routes, not timetables",
+   "text": "Maxi taxis operate along fixed routes, with fixed fares and meeting points, but do not operate under a timetable. They come in 12- and 25-seat versions, and the maxi taxi was introduced in 1978.",
+   "source": "https://en.wikipedia.org/wiki/Maxi_taxi"
+  },
+  {
+   "title": "Maxis and buses in town at rush hour",
+   "text": "The page says maxi-taxis and buses are preferable for speedily entering and exiting the cities, and are most useful in Port of Spain during rush hour, given as 7-9am and 4-6pm. Car taxis are not allowed to use the Priority Bus Route.",
+   "source": "https://en.wikipedia.org/wiki/Transport_in_Trinidad_and_Tobago"
+  },
+  {
+   "title": "San Fernando commutes by car",
+   "text": "San Fernando is dominated by private car commuting and has a very dense network of roadways. The city is often plagued by heavy traffic delays, and many people go to school and work in the city every day.",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "title": "Water taxi crossing time",
+   "text": "The page gives a water taxi trip of 50 minutes between Port of Spain and San Fernando, with a heavily subsidised cost. Each sailing carries approximately 400 passengers, and there is a peak rate of five sailings from San Fernando to Port of Spain per morning.",
+   "source": "https://en.wikipedia.org/wiki/Transport_in_Trinidad_and_Tobago"
+  },
+  {
+   "title": "Getting to Point Fortin Beach Park",
+   "text": "The page says Point Fortin Beach Park is best reached by car or taxi from Point Fortin, and that public buses run irregularly.",
+   "source": "https://plizio.com/en/trinidad-tobago/tt-ptf/point-fortin-beach-park/"
+  },
+  {
+   "title": "Port of Spain is the container port",
+   "text": "The article says Port of Spain is home to the largest container port on the island, and that the Port of Port of Spain is the country's major port for containerised shipping, followed by the Port of Point Lisas.",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "title": "Port of Spain central market",
+   "text": "The article describes an agricultural market known as the central market, where food produced in the surrounding hinterland is traded.",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "title": "Atlantic LNG capacity and Train 1",
+   "text": "The four trains have a combined capacity of about 14.8 million tonnes per year. In March 2025, BP confirmed that Train 1 will be permanently decommissioned and decoupled from the rest of the facility.",
+   "source": "https://en.wikipedia.org/wiki/Atlantic_LNG"
+  },
+  {
+   "title": "Navet Dam: where it is and who it serves",
+   "text": "The Navet Dam is located in Tabaquite and is managed by WASA. The dam was completed in 1962, expanded in 1966 and 1976, and has a capacity of 18,200,000 cubic metres. The page says it supplies Rio Claro, Tableland, Biche, Princes Town, Williams Ville and Borde Narve. The text has no original date; the page footer says it was last edited on 18 January 2026.",
+   "source": "https://en.wikipedia.org/wiki/Navet_Dam"
+  },
+  {
+   "title": "Navet levels in September 2019",
+   "text": "A Guardian article dated 2 September 2019 says WASA's main reservoirs had not shown significant recovery three months into the wet season. Navet stood at 32.59 per cent, against a long-term average of 70.25 per cent. The article says parts of Tableland, New Grant, Princes Town and Mayaro are served by the Navet water treatment plant.",
+   "source": "https://www.guardian.co.tt/news/wasa-three-months-into-wet-season-reservoirs-still-low-6.2.924970.e86d21309c"
+  },
+  {
+   "title": "Caroni-Arena Dam",
+   "text": "The Caroni-Arena Dam is in the Arena Forest Reserve, south of Arima, in the eastern Caroni Plains. It was opened in the late 1970s or early 1980s. The page calls it the largest dam in Trinidad and Tobago, gives no capacity figure, and says WASA purifies its water to supply areas of central Trinidad.",
+   "source": "https://en.wikipedia.org/wiki/Caroni-Arena_Dam"
+  },
+  {
+   "title": "Point Lisas Industrial Estate tenants",
+   "text": "The Point Lisas page says the estate 'is home to a majority of the heavy industry' in Trinidad. Tenants it names include ArcelorMittal, PotashCorp, Yara International, Methanex, Air Liquide, Methanol Holdings Trinidad and Tobago, Powergen, Trinity Power, Desalcott, Massy Energy and Proman Trinidad. It gives tenant capacities, for example Powergen at 852 MW and Trinity Power at 225 MW. The page gives no founding year for the estate.",
+   "source": "https://en.wikipedia.org/wiki/Point_Lisas"
+  },
+  {
+   "title": "Port of Point Lisas: berths and cargo",
+   "text": "The Ministry of Works and Transport page says the Port of Point Lisas 'consists of six general cargo and container berths'. It handles containerised, break bulk, lumber, paper, consumables, dry bulk and steel cargo. The port is on the Point Lisas Industrial Estate, on the west coast of central Trinidad. The berth and cargo sentences carry no date; the page says the corporation was incorporated on 16 September 1966 and has a 2020 copyright line.",
+   "source": "https://mowt.gov.tt/Divisions/State-Agencies/Point-Lisas-Industrial-Port-Development-Corporatio"
+  },
+  {
+   "title": "T&TEC and the largest power plant",
+   "text": "The T&TEC page says T&TEC is the sole retailer of electricity in Trinidad and Tobago, was formed in 1946 through a merger, and supplies both islands through a single interconnected grid. It says 'The largest generation plant is located at Point Lisas', one of PowerGen's three major plants, with the others in Port of Spain and Penal. The page gives no date for the plants.",
+   "source": "https://en.wikipedia.org/wiki/Trinidad_and_Tobago_Electricity_Commission"
+  },
+  {
+   "title": "San Fernando General Hospital as the southern trauma unit",
+   "text": "The Wikipedia page says San Fernando General Hospital is in the City of San Fernando, on Independence Avenue. It falls under the South West Regional Health Authority and 'is considered as the main trauma unit for the Southern region of the Island of Trinidad'. The page gives no bed count. The article carries a 'needs more citations' tag.",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando_General_Hospital"
+  },
+  {
+   "title": "University of Trinidad and Tobago: San Fernando campus",
+   "text": "The UTT Wikipedia page says the university was 'established in 2004' and that its campuses are 'an amalgamation of several former technological colleges throughout the country'. It lists a San Fernando Campus among its campuses. The page does not mention a Point Fortin or other south campus.",
+   "source": "https://en.wikipedia.org/wiki/University_of_Trinidad_and_Tobago"
+  },
+  {
+   "title": "San Fernando's population and role in the south",
+   "text": "The San Fernando page says the city had 48,838 residents in the 2011 census and the urban area had 82,997. It calls San Fernando 'the second most populous city and municipality in Trinidad and Tobago' and says the city plays 'the major role' as 'the centre of many activities for people in South Trinidad'.",
+   "source": "https://en.wikipedia.org/wiki/San_Fernando,_Trinidad_and_Tobago"
+  },
+  {
+   "title": "PTSC fleet and history",
+   "text": "The PTSC 'About us' page says the corporation was 'the sole operator of the country's commercial bus service' in 1965, and that 'There are 24 fleet types owned by the Corporation', with seating from 11 to 72 passengers. It records a Port of Spain terminus built in 1924. The page is mostly historical and does not list current routes or a total bus count. Its footer reads '© 2026'.",
+   "source": "https://ptsc.co.tt/discover-ptsc/about-us/"
+  },
+  {
+   "title": "Point Fortin's oil and gas history",
+   "text": "The Point Fortin page says oil was discovered in the area in 1906 and the town grew into a major oil-producing centre. The government acquired Shell Trinidad Limited in 1974. The page says the town 'was hit hard by economic recession in the 1980s and the closure of its oil refinery', without giving a closure date. 'Construction of a Liquefied Natural Gas plant by Atlantic LNG in late 1990s boosted the economy.' The 2011 population is 20,235 in the infobox and 20,161 in the historical table.",
+   "source": "https://en.wikipedia.org/wiki/Point_Fortin"
+  },
+  {
+   "title": "Siparia as administrative centre",
+   "text": "The Siparia page says the town 'grew to be the administrative centre for Saint Patrick County, and later the capital of the eponymous region'. The infobox gives a 2011 population of 14,535. The page does not mention roads, bus links, a hospital or a market.",
+   "source": "https://en.wikipedia.org/wiki/Siparia"
+  },
+  {
+   "title": "Princes Town as a southern shopping town",
+   "text": "The Princes Town page gives a population of 28,335, shown in the infobox as 2011. It says Princes Town 'has developed a reputation as a major shopping town for the southern region'. It is 'located in south Trinidad, east of San Fernando'. The page does not mention a hospital, market or bus service.",
+   "source": "https://en.wikipedia.org/wiki/Princes_Town"
+  },
+  {
+   "title": "Chaguanas: largest borough and market town",
+   "text": "The Chaguanas page says the 2011 census counted 83,489 residents, up from 6,177 in 1980, and calls it 'the largest borough in Trinidad and Tobago'. It says Chaguanas 'developed as a market town and still attracts bargain shoppers' and 'has also developed into a financial centre'. It is bisected by the Sir Solomon Hochoy Highway and the Uriah Butler Highway.",
+   "source": "https://en.wikipedia.org/wiki/Chaguanas"
+  },
+  {
+   "title": "Debe and the south campus of UWI",
+   "text": "The Debe page says 'In 2012 construction begun on the south campus of the University of the West Indies.' The infobox gives a 2016 population of 7,200. The page mentions no health facility.",
+   "source": "https://en.wikipedia.org/wiki/Debe"
+  },
+  {
+   "title": "No current rail service to the south",
+   "text": "The Transport page says the Trinidad Government Railway was discontinued in 1968 and the narrow-gauge agricultural line near San Fernando closed in the late 1990s. The page does not mention any current rail service to Point Fortin, Siparia or the south.",
+   "source": "https://en.wikipedia.org/wiki/Transport_in_Trinidad_and_Tobago"
+  },
+  {
+   "title": "Port of Spain Transit Centre",
+   "text": "The Transport page says 'The entire PTSC compound located on South Quay Port of Spain is officially referred to as The Port of Spain Transit Centre.' It also says 'The Maxi Taxi loading facility is utilized by both route two or red-banded Maxi Taxis.' The page gives no date.",
+   "source": "https://en.wikipedia.org/wiki/Transport_in_Trinidad_and_Tobago"
+  },
+  {
+   "title": "Water taxi vessels and capacity",
+   "text": "The Water Taxi Service page says the service 'operates in the Trinidadian cities as an alternate form of transportation to and from Port of Spain and San Fernando'. It lists four current vessels with 405 passengers each and three former vessels with 150 each. It gives no crossing time and no start year. Its former vessels are listed as entering service in 2008.",
+   "source": "https://en.wikipedia.org/wiki/Water_Taxi_Service"
+  }
+ ]
+}

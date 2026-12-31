@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trinidad, Zoom by Zoom</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='19' fill='%2310303a'/%3E%3Cpath d='M6 24c6-1 8-9 15-9 3 0 4 1 6 1l7-3-5 6c-2 6-7 9-12 8l-4 6-1-7c-3 0-5-1-6-2z' fill='%23d81f33'/%3E%3C/svg%3E">
+<meta name="claude:search" content="An interactive 3D relief map of Trinidad, drawn in code. Zoom from the whole island and its fourteen regions into Port of Spain, its neighbourhoods and landmarks, with time of day, traffic, boats, scarlet ibis and a guided tour. A travel atlas or diorama of the island.">
+<style>
+/*FONTS*/
+/*STYLE*/
+</style>
+</head>
+<body>
+<a class="skip" href="#panel">Skip to place details</a>
+<div id="stage">
+<canvas id="map" aria-label="3D map of Trinidad. Drag to move, pinch or scroll to zoom. Every place is also listed in the panel and search."></canvas>
+<div id="labels"></div>
+</div>
+
+<header id="top">
+  <div id="brand" class="card" data-chrome>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#10303a"/><path d="M6 24c6-1 8-9 15-9 3 0 4 1 6 1l7-3-5 6c-2 6-7 9-12 8l-4 6-1-7c-3 0-5-1-6-2z" fill="#d81f33"/><circle cx="24" cy="18" r="1.2" fill="#fbf4e4"/></svg>
+    <div><h1>Trinidad</h1><p>Zoom from the island to the street</p></div>
+  </div>
+  <nav id="crumbs" aria-label="Where you are" data-chrome></nav>
+  <div id="cats" aria-label="Show places by kind" data-chrome></div>
+</header>
+
+<aside id="panel" class="card" data-chrome tabindex="-1" aria-label="About this place">
+  <button id="handle" type="button" aria-expanded="true"><span class="t" id="panel-title">Trinidad</span><span class="o">Details</span></button>
+  <div id="panel-body"></div>
+</aside>
+
+<div id="tools">
+  <button id="zin" class="card" type="button" aria-label="Zoom in" data-chrome>+</button>
+  <button id="zout" class="card" type="button" aria-label="Zoom out" data-chrome>&minus;</button>
+  <button id="north" class="card" type="button" aria-label="Face north" data-chrome><svg id="needle" viewBox="0 0 22 22"><path d="M11 1l4 10H7z" fill="#d81f33"/><path d="M11 21l-4-10h8z" fill="#10303a"/></svg></button>
+  <button id="tilt" class="card" type="button" aria-label="Tilt the view" data-chrome>&#9715;</button>
+  <button id="still" class="card" type="button" aria-label="Pause motion" title="Pause motion" aria-pressed="false" data-chrome><svg viewBox="0 0 22 22" width="18" height="18" aria-hidden="true"><path class="pause" d="M6 4h3v14H6zM13 4h3v14h-3z" fill="#10303a"/><path class="play" d="M7 4l11 7-11 7z" fill="#10303a"/></svg></button>
+  <div id="scale" data-chrome><i></i><span></span></div>
+</div>
+
+<div id="dock">
+  <div class="bar card levels" data-chrome>
+    <button data-go="island" type="button" aria-pressed="true">Island</button>
+    <button data-go="pos" type="button" aria-pressed="false">Port of Spain</button>
+    <button data-go="sf" type="button" aria-pressed="false">San Fernando</button>
+    <button data-go="pf" type="button" aria-pressed="false">Point Fortin</button>
+  </div>
+  <div class="bar card" data-chrome>
+    <button id="tour" type="button" aria-pressed="false">Tour</button>
+    <button id="find" type="button">Search</button>
+    <button id="layers-open" type="button">Layers</button>
+    <button id="connect" type="button">Connections</button>
+    <button id="help-open" type="button">Help</button>
+  </div>
+  <label id="timebar" class="card" data-chrome><span id="clock">9:00 am</span><input id="time" type="range" min="5" max="22" step="0.1" value="9" aria-label="Time of day"></label>
+</div>
+
+<button id="mini" class="card" type="button" aria-label="Overview map: tap to jump" data-chrome></button>
+<div id="tip" role="tooltip"></div>
+<div id="legend" class="card" hidden role="status"><b></b><i></i><span></span><span></span></div>
+<p id="credit">&copy; OpenStreetMap &middot; Overture &middot; Sentinel-2 cloudless by EOX &middot; ESA WorldCover</p>
+<div id="toolbar" class="card" hidden data-chrome><div id="toolmsg" role="status"></div><button id="tool-off" type="button">Done</button></div>
+<div id="layers" class="card" hidden role="dialog" aria-label="Map layers and tools">
+  <div class="head"><h2>Ways to look</h2><button id="layers-close" type="button">Close</button></div>
+  <div id="layers-body"></div>
+</div>
+<div id="caption" role="status"></div>
+<div id="search" class="card" hidden role="dialog" aria-label="Search places">
+  <div class="row"><input id="q" type="search" placeholder="Find a region, town, landmark&hellip;" autocomplete="off" aria-label="Search places"><button id="search-close" type="button">Close</button></div>
+  <div id="results"></div>
+</div>
+<div id="help" class="card" hidden role="dialog" aria-label="How to use the map">
+  <h2>Getting around</h2>
+  <dl>
+    <dt>Move</dt><dd>Drag with one finger or the mouse. Arrow keys.</dd>
+    <dt>Zoom</dt><dd>Pinch, scroll, double-tap, or + and &minus;.</dd>
+    <dt>Turn</dt><dd>Twist two fingers, right-drag, or Q and E.</dd>
+    <dt>Tilt</dt><dd>Slide two fingers up or down, right-drag, or R and F.</dd>
+    <dt>Pick</dt><dd>Tap a region, neighbourhood, dot or label. Esc steps back out.</dd>
+    <dt>Recentre</dt><dd>Press 0 to frame what you picked again.</dd>
+    <dt>Peek</dt><dd>Point at anything with the mouse, or hold a finger on it.</dd>
+    <dt>Places</dt><dd>In a town, switch on kinds of place from the row at the top.</dd>
+    <dt>Tools</dt><dd>Layers has map styles, routes, walking reach and saved views.</dd>
+  </dl>
+  <p>Coastline, streets, buildings and places &copy; OpenStreetMap contributors (ODbL). Elevation from AWS Terrain Tiles (Mapzen, SRTM and others). Satellite ground: Sentinel-2 cloudless (https://cloudless.eox.at) by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016, CC BY 4.0, brightened and sharpened here; 10 m per pixel, so it is soft up close and shows the island as it was then. Land cover: &copy; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0, recoloured here. Some words adapted from Wikipedia (CC BY-SA). Drawn with three.js. Place names and kinds are from OpenStreetMap and the Overture Maps Foundation (from Meta, Microsoft, Foursquare and others; CDLA Permissive 2.0, Apache 2.0, CC0), and some listings may be closed or misplaced; place notes are gathered from public web pages and may be out of date; travel times are estimates. Heights are exaggerated; many building heights are estimated; where mapped buildings are sparse, small illustrative houses line the streets; landmark models are small caricatures, not surveys; neighbourhood edges are approximate; busy-by-hour glows are a typical pattern; traffic, boats and birds are decoration, not live.</p>
+  <button id="help-close" type="button">Close</button>
+</div>
+<div id="lost" class="card" hidden>The graphics paused. If the map does not come back, reload the page.</div>
+<div id="loading" role="status">
+  <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M2 24c8-1 11-12 20-12 4 0 5 2 8 2l9-4-6 8c-3 8-9 11-16 10l-5 8-1-9c-4 0-7-1-9-3z" fill="#d81f33"/></svg>
+  <b>Trinidad</b><span>Raising the hills and painting the streets&hellip;</span>
+</div>
+<noscript><p style="position:fixed;inset:auto 0 0 0;background:#fbf4e4;padding:16px;margin:0;z-index:30">This map needs JavaScript.</p></noscript>
+
+<script type="application/json" id="mapdata">/*DATA*/</script>
+<script type="application/json" id="satdata">/*SAT*/</script>
+<script type="application/json" id="landdata">/*LAND*/</script>
+<script>
+/*THREE*/
+</script>
+<script>
+'use strict';
+/*APP*/
+</script>
+</body>
+</html>

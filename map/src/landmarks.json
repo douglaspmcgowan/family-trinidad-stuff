@@ -1,0 +1,542 @@
+[
+ {
+  "id": "redhouse",
+  "osm": "The Red House",
+  "name": "The Red House",
+  "hood": "downtown",
+  "model": "redhouse",
+  "tier": 1,
+  "text": "Seat of the Parliament of Trinidad and Tobago, facing Woodford Square. Restored and reopened to Parliament around 2020."
+ },
+ {
+  "id": "woodford",
+  "osm": "Woodford Square",
+  "name": "Woodford Square",
+  "hood": "downtown",
+  "model": "square",
+  "tier": 1,
+  "text": "The downtown square known as the 'University of Woodford Square' for the public lectures Eric Williams gave here."
+ },
+ {
+  "id": "promenade",
+  "osm": "Brian Lara Promenade",
+  "name": "Brian Lara Promenade",
+  "hood": "downtown",
+  "model": "palms",
+  "tier": 2,
+  "text": "The tree-lined walk down the middle of Independence Square, named for the record-breaking batsman."
+ },
+ {
+  "id": "cathedral",
+  "osm": "Chirch of the Immaculate Conception",
+  "name": "Immaculate Conception Cathedral",
+  "hood": "downtown",
+  "model": "church",
+  "tier": 2,
+  "text": "The Roman Catholic cathedral closing the eastern end of Independence Square."
+ },
+ {
+  "id": "towers",
+  "osm": "Eric Williams Financial Complex",
+  "name": "Financial Complex towers",
+  "hood": "downtown",
+  "model": "towers",
+  "tier": 1,
+  "text": "The twin towers on the waterfront, home of the Central Bank and the Ministry of Finance."
+ },
+ {
+  "id": "citygate",
+  "osm": "City Gate Maxi-Taxi Terminal",
+  "name": "City Gate",
+  "hood": "downtown",
+  "model": "hall",
+  "tier": 2,
+  "text": "The old railway headquarters, now the hub for buses and maxi-taxis from across the island."
+ },
+ {
+  "id": "market",
+  "osm": "Central Market",
+  "name": "Central Market",
+  "hood": "sealots",
+  "model": "hall",
+  "tier": 2,
+  "text": "The city's big wholesale and retail produce market, by the eastern approach."
+ },
+ {
+  "id": "napa",
+  "osm": "National Academy for the Performing Arts",
+  "name": "NAPA",
+  "hood": "newtown",
+  "model": "napa",
+  "tier": 1,
+  "text": "The curved white roofs of the National Academy for the Performing Arts, on the south side of the Savannah."
+ },
+ {
+  "id": "museum",
+  "osm": "National Museum & Art Gallery",
+  "name": "National Museum",
+  "hood": "newtown",
+  "model": "hall",
+  "tier": 2,
+  "text": "The National Museum and Art Gallery, at the top of Frederick Street."
+ },
+ {
+  "id": "memorial",
+  "osm": "Memorial Park",
+  "name": "Memorial Park",
+  "hood": "newtown",
+  "model": "obelisk",
+  "tier": 2,
+  "text": "Remembers the dead of the two World Wars."
+ },
+ {
+  "id": "qrc",
+  "osm": "Queen's Royal College",
+  "name": "Queen's Royal College",
+  "hood": "stclair",
+  "model": "clock",
+  "tier": 1,
+  "text": "Secondary school with a clock tower, the southernmost of the Magnificent Seven."
+ },
+ {
+  "id": "hayes",
+  "osm": "Hayes Court",
+  "name": "Hayes Court",
+  "hood": "stclair",
+  "model": "mansion",
+  "tier": 3,
+  "text": "The Anglican bishop's residence, one of the Magnificent Seven."
+ },
+ {
+  "id": "millefleurs",
+  "osm": "Mille Fleurs",
+  "name": "Mille Fleurs",
+  "hood": "stclair",
+  "model": "mansion",
+  "tier": 3,
+  "text": "A lacework townhouse of the Magnificent Seven, cared for by the National Trust."
+ },
+ {
+  "id": "archbishop",
+  "osm": "Archbishop's House",
+  "name": "Archbishop's House",
+  "hood": "stclair",
+  "model": "mansion",
+  "tier": 3,
+  "text": "The Roman Catholic archbishop's residence, one of the Magnificent Seven."
+ },
+ {
+  "id": "whitehall",
+  "osm": "Whitehall",
+  "name": "Whitehall",
+  "hood": "stclair",
+  "model": "white",
+  "tier": 2,
+  "text": "A coral-limestone mansion of the Magnificent Seven; long the Prime Minister's office."
+ },
+ {
+  "id": "stollmeyer",
+  "osm": "Stollmeyer\u2019s Castle",
+  "name": "Stollmeyer's Castle",
+  "hood": "stclair",
+  "model": "castle",
+  "tier": 1,
+  "text": "A turreted house said to be modelled on a wing of Balmoral, the northernmost of the Magnificent Seven."
+ },
+ {
+  "id": "savannah",
+  "osm": "Queen's Park Savannah",
+  "name": "Queen's Park Savannah",
+  "hood": "savannah",
+  "model": "savannah",
+  "tier": 0,
+  "text": "'The Savannah': about 110 hectares of open green ringed by trees. Carnival's Big Yard stands on its south side."
+ },
+ {
+  "id": "botanic",
+  "osm": "Royal Botanic Gardens",
+  "name": "Royal Botanic Gardens",
+  "hood": "gardens",
+  "model": "trees",
+  "tier": 1,
+  "text": "Laid out in the early 1800s, among the oldest botanic gardens in the Caribbean."
+ },
+ {
+  "id": "zoo",
+  "osm": "Emperor Valley Zoo",
+  "name": "Emperor Valley Zoo",
+  "hood": "gardens",
+  "model": "trees",
+  "tier": 2,
+  "text": "The national zoo, beside the Botanic Gardens."
+ },
+ {
+  "id": "president",
+  "osm": "President's House",
+  "name": "President's House",
+  "hood": "gardens",
+  "model": "white",
+  "tier": 2,
+  "text": "The official residence of the President, north of the Savannah."
+ },
+ {
+  "id": "queenshall",
+  "osm": "Queen's Hall",
+  "name": "Queen's Hall",
+  "hood": "stanns",
+  "model": "hall",
+  "tier": 2,
+  "text": "A concert and theatre hall at the north-east corner of the Savannah."
+ },
+ {
+  "id": "oval",
+  "osm": "Queen's Park Oval",
+  "name": "Queen's Park Oval",
+  "hood": "woodbrook",
+  "model": "stadium",
+  "tier": 1,
+  "text": "The home of Test cricket in Trinidad, run by the Queen's Park Cricket Club."
+ },
+ {
+  "id": "adamsmith",
+  "osm": "Adam Smith Square",
+  "name": "Adam Smith Square",
+  "hood": "woodbrook",
+  "model": "square",
+  "tier": 2,
+  "text": "A neighbourhood green on Ariapita Avenue and a Carnival judging point."
+ },
+ {
+  "id": "movietowne",
+  "osm": "MovieTowne",
+  "name": "MovieTowne",
+  "hood": "mucurapo",
+  "model": "hall",
+  "tier": 3,
+  "text": "Cinema and dining complex on reclaimed land at Invaders Bay."
+ },
+ {
+  "id": "stadium",
+  "osm": "Hasely Crawford Stadium",
+  "name": "Hasely Crawford Stadium",
+  "hood": "mucurapo",
+  "model": "stadium",
+  "tier": 1,
+  "text": "The national stadium, named for Trinidad and Tobago's first Olympic champion."
+ },
+ {
+  "id": "mandir",
+  "osm": "Paschim Kaashi - Port of Spain Hindi Mandir",
+  "name": "Paschim Kaashi Mandir",
+  "hood": "stjames",
+  "model": "mandir",
+  "tier": 2,
+  "text": "A Hindu temple in St. James, the city's historic centre of Indo-Trinidadian life."
+ },
+ {
+  "id": "fortgeorge",
+  "osm": "Fort George",
+  "name": "Fort George",
+  "hood": "cocorite",
+  "model": "fort",
+  "tier": 1,
+  "text": "A hilltop battery begun in 1804, with a long view over the city and the Gulf."
+ },
+ {
+  "id": "falls",
+  "osm": "The Falls At Westmall",
+  "name": "The Falls at West Mall",
+  "hood": "westmoorings",
+  "model": "hall",
+  "tier": 3,
+  "text": "The shopping centre among the seafront towers of Westmoorings."
+ },
+ {
+  "id": "despers",
+  "osm": "Desperadoes",
+  "name": "Desperadoes pan yard",
+  "hood": "laventille",
+  "model": "pan",
+  "tier": 1,
+  "text": "Desperadoes, one of the most decorated steel orchestras, rose from the Laventille hills."
+ },
+ {
+  "id": "phase2",
+  "osm": "Phase II Pan Groove",
+  "name": "Phase II Pan Groove",
+  "hood": "woodbrook",
+  "model": "pan",
+  "tier": 3,
+  "text": "A leading steel orchestra with its pan yard in Woodbrook."
+ },
+ {
+  "town": "sf",
+  "id": "sfhillview",
+  "osm": "San Fernando Hill",
+  "name": "San Fernando Hill",
+  "hood": "sfhill",
+  "model": "trees",
+  "tier": 1,
+  "text": "The hill the city climbs, with picnic grounds and wide views over the plains and the Gulf."
+ },
+ {
+  "town": "sf",
+  "id": "sfhall",
+  "osm": "San Fernando City Hall",
+  "name": "City Hall",
+  "hood": "sfdowntown",
+  "model": "hall",
+  "tier": 1,
+  "text": "The city corporation\u2019s home on Harris Promenade."
+ },
+ {
+  "town": "sf",
+  "id": "lasttrain",
+  "osm": "The Last Train To San Fernando",
+  "name": "The Last Train to San Fernando",
+  "hood": "sfdowntown",
+  "model": "obelisk",
+  "tier": 2,
+  "text": "A steam locomotive built in 1895, on display on Harris Promenade since 1966."
+ },
+ {
+  "town": "sf",
+  "id": "sfcarnegie",
+  "osm": "Carnegie Free Library",
+  "name": "Carnegie Free Library",
+  "hood": "sfdowntown",
+  "model": "mansion",
+  "tier": 2,
+  "text": "A library funded by Andrew Carnegie in 1911."
+ },
+ {
+  "town": "sf",
+  "id": "sfjama",
+  "osm": "San Fernando Jama Masjid",
+  "name": "San Fernando Jama Masjid",
+  "hood": "sfdowntown",
+  "model": "white",
+  "tier": 3,
+  "text": "A long-standing mosque of the city."
+ },
+ {
+  "town": "sf",
+  "id": "watersouth",
+  "osm": "Water Taxi South Terminal",
+  "name": "Water taxi terminal",
+  "hood": "sfdowntown",
+  "model": "palms",
+  "tier": 2,
+  "text": "The southern end of the run across the Gulf of Paria to Port of Spain."
+ },
+ {
+  "town": "sf",
+  "id": "naparimabowl",
+  "osm": "Naparima Bowl",
+  "name": "Naparima Bowl",
+  "hood": "sfhill",
+  "model": "hall",
+  "tier": 1,
+  "text": "A theatre and amphitheatre for concerts, dance and festivals since 1962."
+ },
+ {
+  "town": "sf",
+  "id": "skinner",
+  "osm": "Skinner Park",
+  "name": "Skinner Park",
+  "hood": "sfdowntown",
+  "model": "stadium",
+  "tier": 2,
+  "text": "The city\u2019s big sports and event ground."
+ },
+ {
+  "town": "sf",
+  "id": "teaching",
+  "osm": "San Fernando Teaching Hospital",
+  "name": "Teaching Hospital",
+  "hood": "sfdowntown",
+  "model": "towers",
+  "tier": 2,
+  "text": "The tall hospital block linked to the General Hospital."
+ },
+ {
+  "town": "sf",
+  "id": "ramjohn",
+  "osm": "Mannie Ramjohn Stadium",
+  "name": "Mannie Ramjohn Stadium",
+  "hood": "marabella",
+  "model": "stadium",
+  "tier": 1,
+  "text": "A stadium of about 10,000 used for football, athletics and rugby."
+ },
+ {
+  "town": "sf",
+  "id": "lara",
+  "osm": "Brian Lara Cricket Academy",
+  "name": "Brian Lara Cricket Academy",
+  "hood": "tarodale",
+  "model": "stadium",
+  "tier": 1,
+  "text": "The south\u2019s main cricket stadium, opened in 2017."
+ },
+ {
+  "town": "sf",
+  "id": "wildfowl",
+  "osm": "Pointe-a-Pierre Wildfowl Trust",
+  "name": "Wild Fowl Trust",
+  "hood": "pointeapierre",
+  "model": "trees",
+  "tier": 1,
+  "text": "A wetland reserve inside the old refinery compound."
+ },
+ {
+  "town": "sf",
+  "id": "gulfcity",
+  "osm": "Gulf City Mall",
+  "name": "Gulf City Mall",
+  "hood": "gulfview",
+  "model": "white",
+  "tier": 2,
+  "text": "The south\u2019s best-known mall."
+ },
+ {
+  "town": "sf",
+  "id": "c3",
+  "osm": "C3 Centre",
+  "name": "C3 Centre",
+  "hood": "corinth",
+  "model": "white",
+  "tier": 2,
+  "text": "Shopping and cinema complex beside the highway."
+ },
+ {
+  "town": "pf",
+  "id": "pfhospital",
+  "osm": "Point Fortin Area Hospital",
+  "name": "Point Fortin Area Hospital",
+  "hood": "cliftonhill",
+  "model": "white",
+  "tier": 0,
+  "text": "The area hospital that serves the borough."
+ },
+ {
+  "town": "pf",
+  "id": "pfmarket",
+  "osm": "Point Fortin Market Square",
+  "name": "Market Square",
+  "hood": "pfcentre",
+  "model": "square",
+  "tier": 0,
+  "text": "The town-centre market square."
+ },
+ {
+  "town": "pf",
+  "id": "pfcorp",
+  "osm": "Point Fortin Borough Corportation",
+  "name": "Borough Corporation",
+  "hood": "pfcentre",
+  "model": "hall",
+  "tier": 1,
+  "text": "Offices of the borough council."
+ },
+ {
+  "town": "pf",
+  "id": "pfmahaica",
+  "osm": "Mahaica Oval",
+  "name": "Mahaica Oval",
+  "hood": "pfcentre",
+  "model": "stadium",
+  "tier": 0,
+  "text": "Recreation ground listed by the Borough Corporation."
+ },
+ {
+  "town": "pf",
+  "id": "pfsporting",
+  "osm": "Point Fortin Sporting Complex",
+  "name": "Sporting Complex",
+  "hood": "egypt",
+  "model": "stadium",
+  "tier": 2,
+  "text": "The sports centre in town."
+ },
+ {
+  "town": "pf",
+  "id": "pflibrary",
+  "osm": "Point Fortin Library",
+  "name": "Point Fortin Library",
+  "hood": "pfcentre",
+  "model": "hall",
+  "tier": 2,
+  "text": "The public library."
+ },
+ {
+  "town": "pf",
+  "id": "pfholyfamily",
+  "osm": "Holy Family RC Church",
+  "name": "Holy Family RC Church",
+  "hood": "capdeville",
+  "model": "church",
+  "tier": 2,
+  "text": "A Roman Catholic church."
+ },
+ {
+  "town": "pf",
+  "id": "pfmandir",
+  "osm": "Cap De Ville Hindu Temple",
+  "name": "Cap-de-Ville Hindu Temple",
+  "hood": "capdeville",
+  "model": "mandir",
+  "tier": 2,
+  "text": "A Hindu temple at Cap-de-Ville."
+ },
+ {
+  "town": "pf",
+  "id": "pfclifton",
+  "osm": "Clifton Hill Savannah",
+  "name": "Clifton Hill Savannah",
+  "hood": "cliftonhill",
+  "model": "savannah",
+  "tier": 2,
+  "text": "Open green space at Clifton Hill."
+ },
+ {
+  "town": "pf",
+  "id": "pfguapo",
+  "osm": "Guapo Beach Facilities",
+  "name": "Guapo Beach",
+  "hood": "cliftonhill",
+  "model": "palms",
+  "tier": 1,
+  "text": "Beach facilities on Guapo Bay."
+ },
+ {
+  "town": "pf",
+  "id": "pfaustin",
+  "osm": "Austin Lyons Park",
+  "name": "Austin Lyons Park",
+  "hood": "pfcentre",
+  "model": "trees",
+  "tier": 3,
+  "text": "A neighbourhood park."
+ },
+ {
+  "town": "pf",
+  "id": "pfcoronation",
+  "osm": "Coronation Park",
+  "name": "Coronation Park",
+  "hood": "egypt",
+  "model": "trees",
+  "tier": 3,
+  "text": "A neighbourhood park."
+ },
+ {
+  "town": "pf",
+  "id": "pfsecondary",
+  "osm": "Point Fortin Senior Comprehensive School",
+  "name": "Senior Comprehensive School",
+  "hood": "egypt",
+  "model": "white",
+  "tier": 3,
+  "text": "A secondary school in the borough."
+ }
+]

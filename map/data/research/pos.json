@@ -1,0 +1,1471 @@
+{
+ "places": [
+  {
+   "name": "Woodford Square",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "A green square with a late-Victorian fountain and bandstand, trees, benches and lawns. It has been the site of many political rallies and public lectures, and is Port of Spain's Speakers' Corner.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Red House",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "Seat of Parliament, on the western side of Woodford Square.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Hall of Justice",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "Seat of the Supreme Court, on the northern side of Woodford Square.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "City Hall",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "On the northern side of Woodford Square.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Holy Trinity Cathedral",
+   "hood": "Downtown",
+   "category": "worship",
+   "blurb": "The Anglican Holy Trinity Cathedral is on the south side of Woodford Square.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Cathedral Basilica of the Immaculate Conception",
+   "hood": "Downtown",
+   "category": "worship",
+   "blurb": "Roman Catholic cathedral at the eastern end of Independence Square.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Rosary Church",
+   "hood": "Downtown",
+   "category": "worship",
+   "blurb": "Historic Gothic church at the corner of Henry and Park Streets.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Independence Square",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "Waterfront square, formerly Marine Square. The city's shoreline once ran through it, before land reclamation.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Brian Lara Promenade",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "The Brian Lara Promenade was completed in three phases and opened in August 1995.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Port of Spain Lighthouse",
+   "hood": "Downtown",
+   "category": "view",
+   "blurb": "The Port of Spain lighthouse is no longer used as a navigational aid but is considered a major landmark.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Captain A.A. Cipriani statue",
+   "hood": "Downtown",
+   "category": "history",
+   "blurb": "A statue of Captain A.A. Cipriani stands on the roundabout where Frederick Street crosses Independence Square.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Eric Williams Financial Complex",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "Twin towers on the southern side of Independence Square housing the Central Bank and Ministry of Finance.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Nicholas Tower",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "The Nicholas Tower is a skyscraper that is well known throughout the region.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Richmond Street Government Campus Plaza",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "Recently completed government complex.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Port of Spain General Hospital",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "Main hospital for the North West Region, on Upper Charlotte Street; officially opened in 1858 and offers emergency, outpatient and obstetric care.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain_General_Hospital"
+  },
+  {
+   "name": "St. Mary's College",
+   "hood": "Downtown",
+   "category": "civic",
+   "blurb": "Listed among the institutions in downtown Port of Spain.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Museum of the City of Port of Spain",
+   "hood": "Downtown",
+   "category": "history",
+   "blurb": "Museum located in downtown Port of Spain.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Central Market",
+   "hood": "Downtown",
+   "category": "shopping",
+   "blurb": "A market known as the Central Market, where food produced in the surrounding hinterland is traded.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Henry Street",
+   "hood": "Downtown",
+   "category": "shopping",
+   "blurb": "Lower Henry Street has a number of shops selling cloth, mostly owned by members of Trinidad's Syrian-Lebanese community.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Charlotte Street (lower end)",
+   "hood": "Downtown",
+   "category": "shopping",
+   "blurb": "Lower end has many bargain general emporia; the page calls it Port of Spain's Chinatown in all but name.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  {
+   "name": "Eric Williams Plaza",
+   "hood": "Downtown",
+   "category": "shopping",
+   "blurb": "The Central Bank Auditorium at the Eric Williams Plaza, built in 1986, seats 400.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Fiesta Plaza (MovieTowne)",
+   "hood": "Downtown",
+   "category": "shopping",
+   "blurb": "Fiesta Plaza, part of MovieTowne, is a tribute to Bourbon Street, New Orleans, on the city's foreshore.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Lord Harris Square",
+   "hood": "Downtown",
+   "category": "history",
+   "blurb": "Square between Pembroke, New and Abercromby Streets, named after a former governor.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "City Gate (Public Transport Service Corporation hub)",
+   "hood": "Downtown",
+   "category": "transport",
+   "blurb": "Headquarters of the Public Transport Service Corporation, and a bus hub. Blue-and-white buses are the regular service and red-and-white buses are express commuter buses.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Public_Transport_Service_Corporation"
+  },
+  {
+   "name": "Jenny's on the Boulevard",
+   "hood": "Newtown",
+   "category": "food",
+   "blurb": "Restaurant in Newtown.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "Mario's Pizza",
+   "hood": "Newtown",
+   "category": "food",
+   "blurb": "Restaurant in Newtown.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "St. Patrick's R.C. Church",
+   "hood": "Newtown",
+   "category": "worship",
+   "blurb": "Older church that has kept much of its historic look, with stained-glass windows and antique baptismal fonts; roof renovated in 2014.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "St. Crispin's Anglican Church",
+   "hood": "Newtown",
+   "category": "worship",
+   "blurb": "Anglican church a few streets away, near Siegert Square. Like St. Patrick's, it has antique baptismal fonts.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "City with Foundations Church",
+   "hood": "Newtown",
+   "category": "worship",
+   "blurb": "Church in the Newtown business centre, founded by Dr. Glendon Rudder.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "Newtown Boys and Newtown Girls primary schools",
+   "hood": "Newtown",
+   "category": "civic",
+   "blurb": "Primary schools on either side of St. Patrick's R.C. Church, known for academics and Music Festival success.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "American Embassy",
+   "hood": "Newtown",
+   "category": "civic",
+   "blurb": "The American Embassy is located in Newtown.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "Trinidad and Tobago Television (TTT)",
+   "hood": "Newtown",
+   "category": "civic",
+   "blurb": "Trinidad and Tobago Television (TTT) is among the businesses in Newtown.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "Ariapita Avenue",
+   "hood": "Woodbrook",
+   "category": "nightlife",
+   "blurb": "Known locally as 'the Avenue', it becomes Port of Spain's nightlife zone once dusk falls, with dozens of bars and restaurants.",
+   "when": "After dusk",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Veni Mangé",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Creole fusion restaurant on Ariapita Avenue, with a little soup stand outside.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Angelo's Restaurant",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Italian restaurant on Ariapita Avenue, described as known for its quality and friendly atmosphere.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Cow Heel Soup Centre",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Creole and regional spot on Ariapita Avenue, popular especially for lunch.",
+   "when": "Lunch",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Japs Fried Chicken",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Japs is among the local and regional creole restaurants on Ariapita Avenue.",
+   "when": "Lunch",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Yaad Food",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Jamaican food spot on Ariapita Avenue.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Ariapita Avenue roadside vendors",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Roadside sellers of doubles, gyros, and Willy Dogs and Willy Waffles.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Frankie's",
+   "hood": "Woodbrook",
+   "category": "nightlife",
+   "blurb": "Bar and restaurant on Ariapita Avenue, listed among its happening bar spots.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Coco Lounge",
+   "hood": "Woodbrook",
+   "category": "nightlife",
+   "blurb": "One of the many bars and nightclubs on Ariapita Avenue.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Crobar",
+   "hood": "Woodbrook",
+   "category": "nightlife",
+   "blurb": "Bar listed among the happening bar spots on Ariapita Avenue.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Sandbar",
+   "hood": "Woodbrook",
+   "category": "nightlife",
+   "blurb": "Bar listed among the happening bar spots on Ariapita Avenue.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "LeVels Ultrabar",
+   "hood": "Woodbrook",
+   "category": "nightlife",
+   "blurb": "Bar listed among the happening bar spots on Ariapita Avenue.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Sky Bar",
+   "hood": "Woodbrook",
+   "category": "nightlife",
+   "blurb": "Bar listed among the happening bar spots on Ariapita Avenue.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Stumblin'",
+   "hood": "Woodbrook",
+   "category": "nightlife",
+   "blurb": "Bar listed among the happening bar spots on Ariapita Avenue.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Xanadu Members Club",
+   "hood": "Woodbrook",
+   "category": "nightlife",
+   "blurb": "Gaming members club on Ariapita Avenue for slots and gaming tables.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/Trinidad/Ariapita-Avenue"
+  },
+  {
+   "name": "Brooklyn Bar",
+   "hood": "Woodbrook",
+   "category": "nightlife",
+   "blurb": "On Carlos Street, an old-fashioned rumshop for many decades. A recent refurbishment replaced the décor but kept the vibe.",
+   "when": "",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Adam Smith Square",
+   "hood": "Woodbrook",
+   "category": "nature",
+   "blurb": "A park on Ariapita Avenue, surrounded by restored houses. On Carnival Monday and Tuesday it is one of the judging points for mas bands, and stadium-style benches are built before Carnival.",
+   "when": "Carnival Monday and Tuesday",
+   "source": "https://en.wikipedia.org/wiki/Woodbrook,_Port_of_Spain"
+  },
+  {
+   "name": "Woodbrook Playground",
+   "hood": "Woodbrook",
+   "category": "nature",
+   "blurb": "Playground with century-old swings and a small merry-go-round.",
+   "when": "",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Siegert Square",
+   "hood": "Woodbrook",
+   "category": "nature",
+   "blurb": "Quiet retreat tucked away behind St Crispin's Anglican Church.",
+   "when": "",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Little Carib Theatre",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Theatre founded by Beryl McBurnie in what was then her backyard; described as Trinidad's most hallowed theatrical space.",
+   "when": "",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Big Black Box",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Relaxed, slightly divey venue, home to rapso group 3Canal, hosting everything from techno to poetry readings.",
+   "when": "",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Alice Yard",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Contemporary art space.",
+   "when": "",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Medulla Art Gallery",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Upscale art gallery.",
+   "when": "",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Queen's Park Oval",
+   "hood": "Woodbrook",
+   "category": "sport",
+   "blurb": "Major Test cricket ground just north of Woodbrook, owned by the private Queen's Park Cricket Club.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Woodbrook,_Port_of_Spain"
+  },
+  {
+   "name": "Hasely Crawford Stadium",
+   "hood": "Woodbrook",
+   "category": "sport",
+   "blurb": "National venue for football and track and field at Woodbrook's western end, beside Invaders Bay.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Woodbrook,_Port_of_Spain"
+  },
+  {
+   "name": "Caribbean Airlines Invaders steelband",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Woodbrook steelband and a stop on panyard tours in the weeks before Panorama.",
+   "when": "Weeks before Panorama",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Phase 2 steelband",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Woodbrook steelband and a popular panyard-tour stop before Panorama.",
+   "when": "Weeks before Panorama",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Silver Stars steelband",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Woodbrook steelband and a popular panyard-tour stop before Panorama.",
+   "when": "Weeks before Panorama",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Woodbrook Playboyz steelband",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Woodbrook steelband and a popular panyard-tour stop before Panorama.",
+   "when": "Weeks before Panorama",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Woodbrook mas camps",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Woodbrook is home to numerous mas camps where costumes are assembled.",
+   "when": "November to December",
+   "source": "https://www.caribbean-beat.com/issue-148/woodbrook-trinidad"
+  },
+  {
+   "name": "Queen's Royal College",
+   "hood": "St Clair",
+   "category": "civic",
+   "blurb": "One of the Magnificent Seven houses in St Clair.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St_Clair,_Port_of_Spain"
+  },
+  {
+   "name": "Stollmeyer's Castle (Killarney)",
+   "hood": "St Clair",
+   "category": "history",
+   "blurb": "Scottish Baronial-style mansion built 1902 to 1904 near the Savannah, now a protected heritage site managed by the Ministry and rented for functions; the page gives no public visiting hours.",
+   "when": "",
+   "source": "https://www.gpsmycity.com/attractions/stollmeyers-castle-44563.html"
+  },
+  {
+   "name": "Magnificent Seven houses",
+   "hood": "St Clair",
+   "category": "history",
+   "blurb": "The Magnificent Seven are along Maraval Road, on the western edge of the Savannah.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Whitehall",
+   "hood": "St Clair",
+   "category": "history",
+   "blurb": "Served as the Prime Minister's office from 1963 to 2010.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Mille Fleurs",
+   "hood": "St Clair",
+   "category": "history",
+   "blurb": "Being restored as a public museum and headquarters of the National Heritage Trust.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Ellerslie Park",
+   "hood": "St Clair",
+   "category": "nature",
+   "blurb": "Ellerslie Park is named, alongside Federation Park, among St Clair's notable features.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St_Clair,_Port_of_Spain"
+  },
+  {
+   "name": "Western Main Road",
+   "hood": "St James",
+   "category": "nightlife",
+   "blurb": "Nightlife district, sometimes nicknamed 'the city that never sleeps'.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "St. James Amphitheatre",
+   "hood": "St James",
+   "category": "culture",
+   "blurb": "Venue located along Western Main Road.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Long Circular Mall",
+   "hood": "St James",
+   "category": "shopping",
+   "blurb": "Mall in existence since the late 1970s, with services such as shoe repair.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "St. James market",
+   "hood": "St James",
+   "category": "shopping",
+   "blurb": "Market located near Vidale Street; the page says it was rebuilt during the last twenty years (flagged as needing citation).",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Ellie Mannette Park",
+   "hood": "St James",
+   "category": "sport",
+   "blurb": "Located on Alfred Richards Street; hosts at least one drumming concert shortly after Carnival.",
+   "when": "After Carnival",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "St. James Playground",
+   "hood": "St James",
+   "category": "nature",
+   "blurb": "Green space in St. James, listed on the page.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "St. James Public Library",
+   "hood": "St James",
+   "category": "culture",
+   "blurb": "Public library at 31 Church Street, one of twenty-five (25) public libraries offering services free of charge.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Naipaul House",
+   "hood": "St James",
+   "category": "history",
+   "blurb": "Home of V. S. Naipaul, preserved as a historical landmark.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Horizon's Art Gallery",
+   "hood": "St James",
+   "category": "culture",
+   "blurb": "Art gallery on Mucurapo Road, holding at least six open nights per year.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Fort George",
+   "hood": "St James",
+   "category": "view",
+   "blurb": "Hilltop fort on Fort George Road with panoramic views of Port of Spain and the Gulf of Paria, plus cannons and dungeons; open daily 9:00 to 17:30 and free.",
+   "when": "Daily 9:00 to 17:30",
+   "source": "https://visittrinidad.tt/attractions/fort-george/"
+  },
+  {
+   "name": "Fatima College",
+   "hood": "St James",
+   "category": "civic",
+   "blurb": "School on Mucurapo Road.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Hindu temple on Ethel Street",
+   "hood": "St James",
+   "category": "worship",
+   "blurb": "Hindu temple on Ethel Street, near Panka Street.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Mosque on Western Main Road",
+   "hood": "St James",
+   "category": "worship",
+   "blurb": "Muslim mosque on Western Main Road.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "St. Agnes Anglican Church",
+   "hood": "St James",
+   "category": "worship",
+   "blurb": "Anglican church on Clarence Street.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "St. Mary's Roman Catholic parish",
+   "hood": "St James",
+   "category": "worship",
+   "blurb": "Parish at 3 George Cabral Street that has hosted fundraisers for church restoration.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Western Cemetery",
+   "hood": "St James",
+   "category": "history",
+   "blurb": "Cemetery on George Cabral Circular where former president Noor Hassanali is buried.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Mucurapo Cemetery",
+   "hood": "Mucurapo",
+   "category": "history",
+   "blurb": "Cemetery on Panka Street, with records from as early as 1936.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Mosque on Mucurapo Road",
+   "hood": "Mucurapo",
+   "category": "worship",
+   "blurb": "Mosque on Mucurapo Road that sits opposite Mucurapo Cemetery.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Mucurapo East and West schools",
+   "hood": "Mucurapo",
+   "category": "civic",
+   "blurb": "Mucurapo East and West schools, listed on the page.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Federation Park houses",
+   "hood": "Federation Park",
+   "category": "history",
+   "blurb": "Upscale residential neighbourhood built to house delegates to the West Indies Federation's Federal Parliament; its streets are named for the Federation's territories.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Federation_Park"
+  },
+  {
+   "name": "The Falls at West Mall",
+   "hood": "Westmoorings",
+   "category": "shopping",
+   "blurb": "Mall in the Westmoorings area.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Westmoorings"
+  },
+  {
+   "name": "St. Anthony's College",
+   "hood": "Westmoorings",
+   "category": "civic",
+   "blurb": "Government college in the area.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Westmoorings"
+  },
+  {
+   "name": "Dunross Preparatory School",
+   "hood": "Westmoorings",
+   "category": "civic",
+   "blurb": "Private primary school in the area.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Westmoorings"
+  },
+  {
+   "name": "International School of Port of Spain",
+   "hood": "Westmoorings",
+   "category": "civic",
+   "blurb": "School in the Westmoorings area.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Westmoorings"
+  },
+  {
+   "name": "St. Francis of Assisi church, Belmont",
+   "hood": "Belmont",
+   "category": "worship",
+   "blurb": "Church on Belmont Circular Road, about 114 years old, and one of the few on the island dedicated to St Francis.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Belmont,_Port_of_Spain"
+  },
+  {
+   "name": "Myler House",
+   "hood": "Belmont",
+   "category": "history",
+   "blurb": "Renovated historic house on Myler Street and Belmont Circular Road.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Belmont,_Port_of_Spain"
+  },
+  {
+   "name": "St. Dominic's Home",
+   "hood": "Belmont",
+   "category": "civic",
+   "blurb": "Located in the St. Dominic's Compound; in existence for approximately 145 years.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Belmont,_Port_of_Spain"
+  },
+  {
+   "name": "L'Hospice",
+   "hood": "Belmont",
+   "category": "civic",
+   "blurb": "Home for the aged, located near Charlotte and Park Streets.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Belmont,_Port_of_Spain"
+  },
+  {
+   "name": "CREDI",
+   "hood": "Belmont",
+   "category": "civic",
+   "blurb": "Tertiary educational institute under the Roman Catholic Archdiocese of Port of Spain.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Belmont,_Port_of_Spain"
+  },
+  {
+   "name": "Belmont community centre, Jerningham Avenue",
+   "hood": "Belmont",
+   "category": "culture",
+   "blurb": "Community centre that hosts Five Nights, a reggae jam staged by the Twelve Tribes Rasta sect at Carnival time.",
+   "when": "Carnival",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/port-spain-western-tip/port-spain/"
+  },
+  {
+   "name": "Stokely Carmichael's former home, 54 Oxford Street",
+   "hood": "Belmont",
+   "category": "history",
+   "blurb": "Now a community education centre with a plaque commemorating his civil rights work.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/port-spain-western-tip/port-spain/"
+  },
+  {
+   "name": "St. Martin's Roman Catholic Church, Gonzales",
+   "hood": "Gonzales",
+   "category": "worship",
+   "blurb": "Church near a 1940s government housing project in Gonzales.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Gonzales,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Kailash Mandir Temple in the Sky",
+   "hood": "Gonzales",
+   "category": "worship",
+   "blurb": "Listed among Gonzales places of interest; the article cites a Guardian story titled 'Group seeks to restore Temple in the Sky'.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Gonzales,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Gloster Lodge Moravian School",
+   "hood": "Gonzales",
+   "category": "civic",
+   "blurb": "School listed among Gonzales places of interest.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Gonzales,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Robert Greenidge Sporting Facilities",
+   "hood": "Gonzales",
+   "category": "sport",
+   "blurb": "Sporting facilities listed among Gonzales places of interest.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Gonzales,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Hermitage Road",
+   "hood": "Gonzales",
+   "category": "history",
+   "blurb": "First formal street in Gonzales, originally lined with homes of the elite.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Gonzales,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Desperadoes Steel Orchestra",
+   "hood": "Laventille",
+   "category": "culture",
+   "blurb": "One of the world's oldest steelbands still in existence, originally from Laventille; the source does not give its current panyard address.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  {
+   "name": "Laventille Hilanders steelband",
+   "hood": "Laventille",
+   "category": "culture",
+   "blurb": "Steelband associated with Laventille.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  {
+   "name": "Angostura Museum and Barcant Butterfly Collection",
+   "hood": "Laventille",
+   "category": "history",
+   "blurb": "Museum and butterfly collection located in the Angostura compound on Eastern Main Road.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  {
+   "name": "Success Laventille Secondary School",
+   "hood": "Laventille",
+   "category": "civic",
+   "blurb": "Secondary school; the page lists cricketers Akeal Hosein, Kieron Pollard and Khary Pierre among its notable alumni.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  {
+   "name": "Laventille Boys Government Primary School",
+   "hood": "Laventille",
+   "category": "civic",
+   "blurb": "Public primary school in the area.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  {
+   "name": "St Barbs Government Primary School",
+   "hood": "Laventille",
+   "category": "civic",
+   "blurb": "Public primary school in the area.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  {
+   "name": "Lady Young Lookout",
+   "hood": "Morvant",
+   "category": "view",
+   "blurb": "Scenic viewpoint on Lady Young Road overlooking the eastern side of Port of Spain; no entry fee, parking, no washrooms.",
+   "when": "24 hours",
+   "source": "https://visittrinidad.tt/attractions/lady-young-lookout"
+  },
+  {
+   "name": "Lady Young Road",
+   "hood": "Morvant",
+   "category": "transport",
+   "blurb": "Major road that runs through Morvant and is used as an alternative route to Port of Spain.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Morvant"
+  },
+  {
+   "name": "Port of Spain port (main container port)",
+   "hood": "Sea Lots",
+   "category": "transport",
+   "blurb": "The country's main container port, which also handles cruise ships and the inter-island ferry service.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Old vessels near the Port of Spain harbour",
+   "hood": "Sea Lots",
+   "category": "view",
+   "blurb": "Many old and defunct vessels can be seen in the area.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Sea_Lots"
+  },
+  {
+   "name": "Lady Chancellor Lookout (Breezy Hill)",
+   "hood": "St Ann's",
+   "category": "view",
+   "blurb": "Scenic lookout on Lady Chancellor Road with views of St Ann's, the Savannah and Port of Spain; open 24 hours and free, popular with walkers, joggers, hikers and cyclists.",
+   "when": "24 hours",
+   "source": "https://visittrinidad.tt/attractions/lady-chancellor-hill-breezy-hill/"
+  },
+  {
+   "name": "Queen's Hall",
+   "hood": "St Ann's",
+   "category": "culture",
+   "blurb": "Multipurpose venue on St Ann's Road, a favourite for pre-Carnival calypso revues, drama, dance and fashion shows.",
+   "when": "Pre-Carnival",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/port-spain-western-tip/port-spain/"
+  },
+  {
+   "name": "Fondes Amandes Community Reforestation Project",
+   "hood": "St Ann's",
+   "category": "nature",
+   "blurb": "Community reforestation project with hiking trails and city views, guided walks, and natural juice made from fruit of its trees.",
+   "when": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/port-spain-western-tip/port-spain/"
+  },
+  {
+   "name": "Our Lady of Lourdes Roman Catholic Church",
+   "hood": "Maraval",
+   "category": "worship",
+   "blurb": "Parish church with stained-glass windows and a large compound; its parish groups meet on the grounds.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Maraval"
+  },
+  {
+   "name": "St. Andrew's Golf Course and Club",
+   "hood": "Maraval",
+   "category": "sport",
+   "blurb": "Golf course and club in Moka that the page says is one of the oldest in the world.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Maraval"
+  },
+  {
+   "name": "Trinity College (Moka)",
+   "hood": "Maraval",
+   "category": "civic",
+   "blurb": "Secondary school in Maraval.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Maraval"
+  },
+  {
+   "name": "Trinidad Country Club",
+   "hood": "Maraval",
+   "category": "sport",
+   "blurb": "Club located in Maraval.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "East Dry River (old stream channel)",
+   "hood": "East Dry River",
+   "category": "history",
+   "blurb": "Historic stream on the eastern side of the city, diverted and paved under Mayor Cipriani between 1930 and 1934.",
+   "when": "",
+   "source": "http://www.guardian.co.tt/article-6.2.396474.8609c85271"
+  },
+  {
+   "name": "Chacon Street",
+   "hood": "East Dry River",
+   "category": "history",
+   "blurb": "Marks the site of the river's old channel, which was later filled in.",
+   "when": "",
+   "source": "http://www.guardian.co.tt/article-6.2.396474.8609c85271"
+  },
+  {
+   "name": "Rose Hill Estate",
+   "hood": "East Dry River",
+   "category": "history",
+   "blurb": "Ornate great house at the end of Queen Street, a natural landmark for many years.",
+   "when": "",
+   "source": "http://www.guardian.co.tt/article-6.2.396474.8609c85271"
+  },
+  {
+   "name": "La Basse",
+   "hood": "East Dry River",
+   "category": "history",
+   "blurb": "Near the Laventille hills, where the river was diverted to the sea; it had been used as a dump.",
+   "when": "",
+   "source": "http://www.guardian.co.tt/article-6.2.396474.8609c85271"
+  },
+  {
+   "name": "Queen's Park Savannah",
+   "hood": "Queen's Park Savannah",
+   "category": "nature",
+   "blurb": "Port of Spain's largest open space, about 260 acres, used for sport, Carnival and events.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Queen%27s_Park_Savannah"
+  },
+  {
+   "name": "Open Air Food Court",
+   "hood": "Queen's Park Savannah",
+   "category": "food",
+   "blurb": "Night market along the Savannah where food stalls sell doubles, corn soup, shawarma, jerk chicken, bake and shark, and shaved ice.",
+   "when": "Stalls set up in the early evening.",
+   "source": "https://en.wikipedia.org/wiki/Queen%27s_Park_Savannah"
+  },
+  {
+   "name": "Michelle's Natural Delights",
+   "hood": "Queen's Park Savannah",
+   "category": "food",
+   "blurb": "Soup vendor on the strip at the Savannah, featured in Trinidad's tourism board street food guide.",
+   "when": "",
+   "source": "https://www.caribjournal.com/2026/12/26/queens-park-savannah-trinidad/"
+  },
+  {
+   "name": "Grand Stand and Big Yard",
+   "hood": "Queen's Park Savannah",
+   "category": "culture",
+   "blurb": "Former horse-racing stand now used for cultural events; the Big Yard in front of it is Carnival's central location, where the Parade of Bands is broadcast live.",
+   "when": "Carnival Monday and Tuesday",
+   "source": "https://en.wikipedia.org/wiki/Queen%27s_Park_Savannah"
+  },
+  {
+   "name": "Royal Botanic Gardens",
+   "hood": "Queen's Park Savannah",
+   "category": "nature",
+   "blurb": "Gardens immediately north of the Savannah, beside Emperor Valley Zoo.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Emperor Valley Zoo",
+   "hood": "Queen's Park Savannah",
+   "category": "nature",
+   "blurb": "Zoo immediately north of the Savannah, beside the Royal Botanic Gardens.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Queen%27s_Park_Savannah"
+  },
+  {
+   "name": "The Hollows",
+   "hood": "Queen's Park Savannah",
+   "category": "nature",
+   "blurb": "Former reservoir in the Savannah's northwest corner, now drained and planted with ornamental shrubs.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Queen%27s_Park_Savannah"
+  },
+  {
+   "name": "Memorial Park",
+   "hood": "Queen's Park Savannah",
+   "category": "history",
+   "blurb": "Green space on the Savannah's south boundary commemorating soldiers lost in the World Wars.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "National Academy for the Performing Arts",
+   "hood": "Queen's Park Savannah",
+   "category": "culture",
+   "blurb": "1,500-seat performance facility completed in 2009, on the south side of the Savannah.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Savannah sports pitches",
+   "hood": "Queen's Park Savannah",
+   "category": "sport",
+   "blurb": "Cricket, football and rugby pitches; horse racing was held there frequently until the early 1990s.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Queen%27s_Park_Savannah"
+  },
+  {
+   "name": "Kanhai's Roti",
+   "hood": "St James",
+   "category": "food",
+   "blurb": "Roti shop in St. James, known for its dosti roti, according to the visittrinidad.tt street food guide.",
+   "when": "",
+   "source": "https://visittrinidad.tt/things-to-do/cuisine/street-food-in-trinidad-with-mark-wiens/"
+  },
+  {
+   "name": "Yousef Gyros",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Gyros spot on Ariapita Avenue, Port of Spain, listed in the visittrinidad.tt street food guide; the page lists lamb, chicken, beef, shrimp, veggies and fish gyros.",
+   "when": "Sunday-Thursday 9AM-4AM; Friday-Saturday 9AM-7AM",
+   "source": "https://visittrinidad.tt/things-to-do/cuisine/street-food-in-trinidad-with-mark-wiens/"
+  },
+  {
+   "name": "Pizza Hut, Tragarete Road",
+   "hood": "St James",
+   "category": "food",
+   "blurb": "The St. James article says the largest Pizza Hut in the world is on Tragarete Road.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Zazou",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "French restaurant in Woodbrook, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Buzo",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Italian restaurant in Woodbrook, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Hakka",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Asian fusion restaurant in Woodbrook, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Svaada",
+   "hood": "Woodbrook",
+   "category": "food",
+   "blurb": "Indian restaurant in Woodbrook, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "The Meena House",
+   "hood": "St Clair",
+   "category": "food",
+   "blurb": "Indian restaurant in St Clair, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Kava",
+   "hood": "St Clair",
+   "category": "food",
+   "blurb": "International restaurant in St Clair, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Trotter's",
+   "hood": "St Clair",
+   "category": "food",
+   "blurb": "International restaurant in St Clair, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Tiki Village",
+   "hood": "St Clair",
+   "category": "food",
+   "blurb": "Asian restaurant in St Clair, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Waterfront Restaurant at the Hyatt",
+   "hood": "Downtown",
+   "category": "food",
+   "blurb": "Caribbean and international restaurant at the Hyatt in Port of Spain, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "Apsara",
+   "hood": "Queen's Park Savannah",
+   "category": "food",
+   "blurb": "Indian restaurant at Queen's Park Savannah, listed in the discovertnt.com food and dining guide; the guide gives no hours or prices.",
+   "when": "",
+   "source": "https://www.discovertnt.com/articles/trinidad/food-dining-guide-2016"
+  },
+  {
+   "name": "HADCO Phase II Pan Groove",
+   "hood": "Woodbrook",
+   "category": "culture",
+   "blurb": "Woodbrook steelpan venue that the visittrinidad.tt street food guide describes as a place to hear the steelpan.",
+   "when": "Generally from 7:00PM daily",
+   "source": "https://visittrinidad.tt/things-to-do/cuisine/street-food-in-trinidad-with-mark-wiens/"
+  },
+  {
+   "name": "Hosay Festival",
+   "hood": "St James",
+   "category": "culture",
+   "blurb": "The St. James article calls St. James the mecca for the annual Hosay Festival.",
+   "when": "Annual",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Peter Sheppard Studio",
+   "hood": "Laventille",
+   "category": "culture",
+   "blurb": "Studio within the Fernandes Industrial Centre that produces artwork recreating historical scenes of Trinidad and Tobago.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  {
+   "name": "Fernandes Industrial Centre",
+   "hood": "Laventille",
+   "category": "civic",
+   "blurb": "Industrial centre on Eastern Main Road close to Morvant Junction; the Laventille article says the Peter Sheppard Studio is within it.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  {
+   "name": "Victoria Square",
+   "hood": "Woodbrook",
+   "category": "nature",
+   "blurb": "Park on Duke Street West and Park Street that the Port of Spain article categorises as a park in Woodbrook.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Maraval River (edge of St Clair)",
+   "hood": "St Clair",
+   "category": "nature",
+   "blurb": "The St Clair article says the district is a business and residential district between the Queen's Park Savannah and the Maraval River.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St_Clair,_Port_of_Spain"
+  },
+  {
+   "name": "Flagstaff Hill",
+   "hood": "St James",
+   "category": "view",
+   "blurb": "A small rise enclosed by a road circle in St. James, with the US ambassador's residence at its summit.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "Police Barracks grounds",
+   "hood": "St James",
+   "category": "civic",
+   "blurb": "Grounds of the Police Barracks on the corner of Long Circular Road and Western Main Road, per the St. James article.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  {
+   "name": "First Citizens Bank, Newtown",
+   "hood": "Newtown",
+   "category": "civic",
+   "blurb": "The Newtown article lists First Citizens Bank among the businesses in Newtown.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "SBCS",
+   "hood": "Newtown",
+   "category": "civic",
+   "blurb": "A branch of the tertiary educational institute SBCS has offered its services from two locations on Picton Street, per the Newtown article. (Name: the page does not expand SBCS; use SBCS only.)",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  {
+   "name": "St. Jude's Home for Girls",
+   "hood": "Belmont",
+   "category": "civic",
+   "blurb": "Home for girls on Belmont Circular Road; the Belmont article gives 1923 as its founding year, taken from an image on its website.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Belmont,_Port_of_Spain"
+  },
+  {
+   "name": "St. Margaret of Antioch Anglican Church Cemetery",
+   "hood": "Belmont",
+   "category": "history",
+   "blurb": "Anglican church cemetery on St. Margaret's Lane in Belmont, listed in the Belmont article.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Belmont,_Port_of_Spain"
+  },
+  {
+   "name": "Roomor",
+   "hood": "Queen's Park Savannah",
+   "category": "history",
+   "blurb": "Ornate black-and-white chateau-like building that remains a private residence, per the Port of Spain article.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Peschier cemetery site",
+   "hood": "Queen's Park Savannah",
+   "category": "history",
+   "blurb": "Site that served as the Peschier cemetery; the Savannah article says it remains in private hands.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Queen%27s_Park_Savannah"
+  },
+  {
+   "name": "Fort San Andres",
+   "hood": "Downtown",
+   "category": "history",
+   "blurb": "Fort San Andres, located on South Quay opposite City Gate, per the Port of Spain article. (Name: drop '(National Museum branch)'; the page does not call it a museum branch.)",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/Port_of_Spain"
+  },
+  {
+   "name": "Crematorium, St James",
+   "hood": "St James",
+   "category": "history",
+   "blurb": "Crematorium close to the Military Cemetery and Flagstaff Villas, per the St. James article.",
+   "when": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  }
+ ],
+ "hoods": {
+  "Downtown": {
+   "do": [
+    "Work in government, finance and commerce offices around Woodford Square and Independence Square",
+    "Shop on Henry Street (cloth shops) and the lower end of Charlotte Street",
+    "Hear political rallies, public lectures and soapbox talk at Woodford Square",
+    "See the Port of Spain lighthouse, a landmark where Broadway ends at the waterfront"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Downtown_Port_of_Spain"
+  },
+  "Newtown": {
+   "do": [
+    "Restaurants such as Jenny's on the Boulevard and Mario's Pizza",
+    "Do business at banks, media offices and embassies",
+    "Newtown Boys and Newtown Girls primary schools"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Newtown,_Port_of_Spain"
+  },
+  "Woodbrook": {
+   "do": [
+    "Dine on Ariapita Avenue, a relatively upscale dining and entertainment strip",
+    "Gather at Adam Smith Square, one of the judging points for mas bands"
+   ],
+   "daily_rhythm": "Outside Carnival, persons sit on benches in Adam Smith Square while visiting businesses in the neighbourhood.",
+   "source": "https://en.wikipedia.org/wiki/Woodbrook,_Port_of_Spain"
+  },
+  "St Clair": {
+   "do": [
+    "See the Magnificent Seven houses in St Clair",
+    "Ellerslie Park, a local park; St Clair lies between the Queen's Park Savannah and the Maraval River"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/St_Clair,_Port_of_Spain"
+  },
+  "St James": {
+   "do": [
+    "Night out on Western Main Road",
+    "Long Circular Mall (a large mall) and the St. James market (rebuilt in the last twenty years)",
+    "Read at the St. James Public Library or visit Horizon's Art Gallery",
+    "Watch the Great Race boat parade or Hosay processions with tassa drumming"
+   ],
+   "daily_rhythm": "Western Main Road has long been the city's main nightlife district; St. James is served by route taxis, maxi taxis and PTSC buses.",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  "Mucurapo": {
+   "do": [
+    "Mosque on Mucurapo Road, opposite Mucurapo Cemetery"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/St._James,_Trinidad_and_Tobago"
+  },
+  "Federation Park": {
+   "do": [
+    "Residential neighbourhood built to house delegates to the Federal Parliament of the West Indies Federation"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Federation_Park"
+  },
+  "Cocorite": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": ""
+  },
+  "Westmoorings": {
+   "do": [
+    "Shop at The Falls at Westmall",
+    "St. Anthony’s College, the International School and Dunross Preparatory"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Westmoorings"
+  },
+  "Belmont": {
+   "do": [
+    "St. Francis of Assisi church on Belmont Circular Road",
+    "Myler House, on Myler Street and Belmont Circular Road"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Belmont,_Port_of_Spain"
+  },
+  "Gonzales": {
+   "do": [
+    "St. Martin’s Roman Catholic Church and Kailash Mandir Temple",
+    "Robert Greenidge Sporting Facilities",
+    "Hermitage Road, initially the only formal street"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Gonzales,_Trinidad_and_Tobago"
+  },
+  "Laventille": {
+   "do": [
+    "Laventille is the original home of the Desperadoes Steel Orchestra and the Laventille Hilanders",
+    "Angostura Museum and Barcant Butterfly Collection, in the Angostura compound",
+    "Success Laventille Secondary School; Laventille Girls Government Primary and St Barbs Government Primary"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Laventille"
+  },
+  "Morvant": {
+   "do": [
+    "Lady Young Road, an alternative route to Port-of-Spain"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Morvant"
+  },
+  "Sea Lots": {
+   "do": [],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Sea_Lots"
+  },
+  "St Ann's": {
+   "do": [
+    "Pre-Carnival shows at Queen's Hall (a favourite venue for calypso revues, drama, dance and fashion shows)",
+    "Hike the Fondes Amandes reforestation trails, which have lovely views of the city"
+   ],
+   "daily_rhythm": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/port-spain-western-tip/port-spain/"
+  },
+  "Cascade": {
+   "do": [
+    "Live in a residential district with little in the way of sightseeing"
+   ],
+   "daily_rhythm": "",
+   "source": "https://www.roughguides.com/destinations/central-america-and-the-caribbean/trinidad-tobago/port-spain-western-tip/port-spain/"
+  },
+  "Maraval": {
+   "do": [
+    "Dine, shop and go out in Maraval",
+    "Our Lady of Lourdes church and its parish groups (Kids Klub, Gentle Doves, RCIA)",
+    "St. Andrew's Golf Course and Club in Moka"
+   ],
+   "daily_rhythm": "",
+   "source": "https://en.wikipedia.org/wiki/Maraval"
+  },
+  "East Dry River": {
+   "do": [
+    "Rose Hill Estate, a landmark for many years",
+    "Learn the history of the river channel at Chacon Street"
+   ],
+   "daily_rhythm": "",
+   "source": "http://www.guardian.co.tt/article-6.2.396474.8609c85271"
+  },
+  "Queen's Park Savannah": {
+   "do": [
+    "Eat at the Open Air Food Court in the evening",
+    "Parade of the Bands is broadcast live from the Big Yard in front of the Grand Stand",
+    "The Savannah contains cricket, football and rugby pitches",
+    "Royal Botanic Gardens and Emperor Valley Zoo, immediately north of the Savannah; The Hollows in its northwest corner",
+    "Magnificent Seven houses on the western edge, along Maraval Road"
+   ],
+   "daily_rhythm": "Food stands start setting up in the early evening, serve from 18:00 at the earliest, and many close about 22:00. Carnival Monday and Tuesday: the Parade of the Bands is broadcast live to the nation.",
+   "source": "https://en.wikipedia.org/wiki/Queen%27s_Park_Savannah"
+  }
+ }
+}
