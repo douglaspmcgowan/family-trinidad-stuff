@@ -1,0 +1,30 @@
+// The map on an iPhone: open, enter a town, open the sheet and a neighbourhood, colour it by a figure.
+export default async phone => {
+  const has = (f, ms = 90000) => phone.until(f, ms);
+  await phone.go();
+  phone.ok(await has(() => document.getElementById('loading')?.classList.contains('done'), 180000), 'the map loads');
+  phone.ok(await phone.js(() => !document.body.classList.contains('flat')), 'the 3D map starts (not the flat fallback)');
+  await phone.sleep(5000);
+  await phone.shot('1-island');
+  await phone.tap('#dock button', 'Port of Spain');
+  phone.ok(await has(() => trinidad.town === 'pos'), 'a tap opens Port of Spain');
+  await phone.sleep(8000);
+  await phone.shot('2-town');
+  await phone.tap('#handle');
+  phone.ok(await has(() => !document.getElementById('panel').classList.contains('closed')), 'a tap opens the sheet');
+  await phone.sleep(1500);
+  await phone.tap('#panel .chip', 'Woodbrook');
+  phone.ok(await has(() => location.hash === '#hood-woodbrook'), 'a tap opens Woodbrook');
+  await phone.sleep(6000);
+  await phone.shot('3-neighbourhood');
+  await phone.tap('#handle');
+  await phone.sleep(1500);
+  await phone.tap('#dock button', 'Layers');
+  await phone.tap('#layers [data-metric="density"]');
+  phone.ok(await has(() => !document.getElementById('legend').hidden), 'neighbourhoods are coloured by a figure');
+  await phone.tap('#layers-close');
+  await phone.sleep(4000);
+  await phone.shot('4-figures');
+  phone.ok(await phone.js(() => document.documentElement.scrollWidth <= innerWidth), 'nothing runs off the side');
+  if (phone.errors) phone.ok(phone.errors.length === 0, `no errors in the page ${phone.errors.slice(0, 3).join('; ')}`.trim());
+};

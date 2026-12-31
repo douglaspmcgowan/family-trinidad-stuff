@@ -73,18 +73,106 @@ function setCat(cat, on) {
   cats[on ? 'add' : 'delete'](cat);
   refreshAllDots(); renderCats();
 }
-/* How many places of the chosen kinds (or of any kind) each neighbourhood has, written on its name. */
-let hoodCounts = false;
-const hoodTotal = h => POIS.filter(p => p.hood === h && (!cats.size || cats.has(p.cat))).length;
-function countHoods() {
-  labels.forEach(l => {
-    if (l.kind !== 'hood') return;
-    if (hoodCounts) l.b.dataset.n = hoodTotal(HOOD_LIST[l.next.i]); else delete l.b.dataset.n;
-    l.w = 0;
-  });
+/* ---------- neighbourhoods by the numbers ---------- */
+/* Worked out from the map's own data; the outlines are this map's, so the figures are guides. */
+const statCache = new Map();
+function statsOf(h) {
+  if (statCache.has(h)) return statCache.get(h);
+  const t = unpackTown(h.town);
+  const km2 = h.rings.reduce((s, r) => s + Math.abs(r.reduce((a, p, i) => { const q = r[(i + 1) % r.length]; return a + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2, 0);
+  const inside = (x, z) => h.rings.some(r => inRing(x, z, r));
+  const xs = h.rings.flat().map(p => p[0]), zs = h.rings.flat().map(p => p[1]), heights = [];
+  for (let x = Math.min(...xs); x <= Math.max(...xs); x += .06) for (let z = Math.min(...zs); z <= Math.max(...zs); z += .06) if (inside(x, z)) heights.push(t.field.metres(x, z));
+  let street = 0;
+  for (const s of t.streets) for (let i = 1; i < s.p.length; i++) {
+    const [ax, az] = s.p[i - 1], [bx, bz] = s.p[i];
+    if (inside((ax + bx) / 2, (az + bz) / 2)) street += Math.hypot(bx - ax, bz - az);
+  }
+  const mine = POIS.filter(p => p.hood === h);
+  const sea = Math.min(...t.coast.flat().map(p => Math.hypot(p[0] - h.c[0], p[1] - h.c[1])));
+  const out = {
+    km2, places: mine.length, density: mine.length / Math.max(.05, km2), street, sea,
+    food: mine.filter(p => p.cat === 'food' || p.cat === 'night').length,
+    low: heights.length ? Math.min(...heights) : 0, high: heights.length ? Math.max(...heights) : 0,
+    height: heights.length ? heights.reduce((a, b) => a + b, 0) / heights.length : 0,
+  };
+  statCache.set(h, out);
+  return out;
 }
+const chosen = h => POIS.filter(p => p.hood === h && (!cats.size || cats.has(p.cat))).length;
+const METRICS = {
+  count: ['Places', chosen, v => String(v)],
+  density: ['Places per km\u00b2', h => statsOf(h).density, v => String(Math.round(v))],
+  food: ['Food and nightlife spots', h => statsOf(h).food, v => String(v)],
+  height: ['Height above sea', h => statsOf(h).height, v => Math.round(v) + ' m'],
+  street: ['Street length', h => statsOf(h).street, v => v.toFixed(v < 10 ? 1 : 0) + ' km'],
+  km2: ['Size', h => statsOf(h).km2, v => v.toFixed(v < 10 ? 1 : 0) + ' km\u00b2'],
+};
+const RAMP = ['#fff3c4', '#fdbf6f', '#f4733f', '#c2244a', '#5c1a6b'];
+function rampAt(k) {
+  const at = Math.min(.999, Math.max(0, k)) * (RAMP.length - 1), i = at | 0;
+  return new THREE.Color(RAMP[i]).lerp(new THREE.Color(RAMP[i + 1]), at - i);
+}
+let metric = null;
+/* Writes the chosen figure on every neighbourhood name and colours the ground by it, town by town. */
+function paintMetric() {
+  const legend = $('#legend');
+  labels.forEach(l => { if (l.kind === 'hood') { delete l.b.dataset.n; l.b.style.setProperty('--c', HOOD_LIST[l.next.i].info.color); l.w = 0; } });
+  legend.hidden = !metric;
+  for (const t of TOWNS) {
+    const values = metric ? t.hoods.map(METRICS[metric][1]) : [], lo = Math.min(...values), hi = Math.max(...values);
+    const colours = t.hoods.map((h, i) => (metric ? rampAt((values[i] - lo) / (hi - lo || 1)) : new THREE.Color(h.info.color)));
+    if (t.mat) colours.forEach((c, i) => t.mat.uniforms.tints.value[i].copy(c));
+    if (!metric) continue;
+    labels.forEach(l => {
+      if (l.kind !== 'hood' || HOOD_LIST[l.next.i].town !== t) return;
+      const i = HOOD_LIST[l.next.i].local;
+      l.b.dataset.n = METRICS[metric][2](values[i]); l.b.style.setProperty('--c', '#' + colours[i].getHexString());
+    });
+    if (t === activeTown) {
+      legend.querySelector('b').textContent = METRICS[metric][0];
+      const [a, b] = legend.querySelectorAll('span'); a.textContent = METRICS[metric][2](lo); b.textContent = METRICS[metric][2](hi);
+    }
+  }
+}
+function setMetric(next) {
+  metric = next; paintMetric(); layout();
+  document.querySelectorAll('[data-metric]').forEach(b => b.setAttribute('aria-pressed', b.dataset.metric === metric));
+}
+function metricButtons() {
+  const wrap = el('div', 'opts');
+  Object.entries(METRICS).forEach(([id, [name]]) => {
+    const b = el('button', 'opt', name); b.type = 'button'; b.dataset.metric = id; b.setAttribute('aria-pressed', metric === id);
+    b.onclick = () => setMetric(metric === id ? null : id);
+    wrap.appendChild(b);
+  });
+  return wrap;
+}
+function rankTable(t) {
+  const table = el('table', 'compare rank', '<thead><tr><th>Neighbourhood</th><th>km\u00b2</th><th>Places</th><th>Per km\u00b2</th><th>Height</th></tr></thead>');
+  const body = el('tbody');
+  [...t.hoods].sort((a, b) => statsOf(b).places - statsOf(a).places).forEach(h => {
+    const s = statsOf(h), tr = el('tr', null, `<th><button type="button">${h.info.name}</button></th><td>${s.km2.toFixed(1)}</td><td>${s.places}</td><td>${Math.round(s.density)}</td><td>${Math.round(s.height)} m</td>`);
+    tr.querySelector('button').onclick = () => { stopTour(); select({ type: 'hood', i: HOOD_LIST.indexOf(h) }); };
+    body.appendChild(tr);
+  });
+  table.appendChild(body);
+  return table;
+}
+/* The figures for one neighbourhood, each with its place among the others in the town. */
+function glance(h) {
+  const s = statsOf(h), all = h.town.hoods.map(statsOf), body = $('#panel-body');
+  const rank = k => `${1 + all.filter(o => o[k] > s[k]).length} of ${all.length}`;
+  const tile = (value, name, k) => `<div style="--k:${Math.max(.03, s[k] / Math.max(...all.map(o => o[k]), 1e-9))}"><dt>${name}</dt><dd>${value}</dd><small>${rank(k)}</small></div>`;
+  body.appendChild(el('h3', null, 'At a glance'));
+  body.appendChild(el('dl', 'glance', tile(METRICS.km2[2](s.km2), 'Size', 'km2') + tile(s.places, 'Places', 'places') +
+    tile(Math.round(s.density), 'Per km\u00b2', 'density') + tile(s.food, 'Food and nightlife', 'food') +
+    tile(METRICS.street[2](s.street), 'Streets', 'street') + tile(Math.round(s.height) + ' m', 'Average height', 'height')));
+  body.appendChild(el('p', 'note', `Ground from ${Math.round(s.low)} to ${Math.round(s.high)} m. The centre is ${s.sea < 1 ? Math.round(s.sea * 1000) + ' m' : s.sea.toFixed(1) + ' km'} from the shore. Ranked against the other neighbourhoods here.`));
+}
+
 function renderCats() {
-  countHoods();
+  if (metric === 'count') paintMetric();
   const bar = $('#cats'); if (!bar) return;
   if (!bar.childElementCount) {
     const all = el('button', 'cat all', 'All'); all.type = 'button';
@@ -390,7 +478,8 @@ function renderLayers() {
     b.onclick = () => { fn(); renderLayers(); }; wrap.appendChild(b); return b;
   };
   const styles = group('Map style');
-  [['Painted', 0], ['Relief', 1], ['Quiet paper', 2]].forEach(([n, i]) => opt(styles, n, !busyMode && lens === i, () => { setBusy(false); setLens(i); }));
+  [['Satellite', 0, true], ['Painted', 0, false], ['Relief', 1], ['Quiet paper', 2]].forEach(([n, i, ground]) =>
+    opt(styles, n, !busyMode && lens === i && (ground === undefined || real === ground), () => { setBusy(false); setLens(i); if (ground !== undefined) setGround(ground); }));
   opt(styles, 'Busy by the hour', busyMode, () => { setBusy(!busyMode); });
   if (busyMode) {
     opt(styles, dayPlaying ? 'Pause the day' : '\u25b6 Play a day', dayPlaying, () => { dayPlaying = !dayPlaying; targetHour = null; });
@@ -400,12 +489,8 @@ function renderLayers() {
   opt(show, 'Area colours and edges', showAreas, () => { showAreas = !showAreas; });
   opt(show, 'Place dots (all kinds)', cats.size === DATA.cats.length, () => $('#cats .all').click());
   Object.entries(LAYERS).forEach(([id, l]) => opt(show, l.name, !!layerOn[id], () => { setLayer(id, !layerOn[id]); if (!activeTown) return; select({ type: 'island' }); }, l.color));
-  opt(show, 'Count places by neighbourhood', hoodCounts, () => { hoodCounts = !hoodCounts; countHoods(); });
-  if (hoodCounts && activeTown) {
-    const most = group('Most mapped places here');
-    HOOD_LIST.map((h, i) => [h, i, hoodTotal(h)]).filter(x => x[0].town === activeTown && x[2]).sort((a, b) => b[2] - a[2]).slice(0, 6)
-      .forEach(([h, i, n]) => opt(most, `${h.info.name}: ${n}`, false, () => { $('#layers').hidden = true; select({ type: 'hood', i }); }, h.info.color));
-  }
+  box.appendChild(el('h3', null, 'Colour and number each neighbourhood by'));
+  const figures = metricButtons(); figures.addEventListener('click', () => renderLayers()); box.appendChild(figures);
   const tools = group('Tools');
   opt(tools, 'Route between two points', tool === 'route', () => { setTool(tool === 'route' ? null : 'route'); $('#layers').hidden = true; });
   opt(tools, 'How far can I walk?', tool === 'reach', () => { setTool(tool === 'reach' ? null : 'reach'); $('#layers').hidden = true; });

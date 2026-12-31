@@ -35,9 +35,12 @@ const crumbs = p => p.$$eval('#crumbs button', b => b.map(x => x.textContent).jo
   await p.keyboard.press('ArrowRight'); await p.keyboard.press('+'); await tick(p);
   ok('keys move and zoom', (await V(p)).d < c.d);
 
-  await p.click('#layers-open'); await p.click('#layers-body button:has-text("Count places by neighbourhood")');
+  await p.click('#layers-open'); await p.click('#layers-body [data-metric=count]');
   ok('neighbourhoods show place counts', await p.$$eval('.lb.hood[data-n]', e => e.length > 30 && e.some(x => +x.dataset.n > 0)));
-  await p.click('#layers-body button:has-text("Count places by neighbourhood")'); await p.click('#layers-close');
+  await p.click('#layers-body [data-metric=count]');
+  for (const n of ['Painted', 'Satellite']) await p.click(`#layers-body button:has-text("${n}")`);
+  ok('ground switches', await p.$eval('#layers-body [aria-pressed=true]', e => e.textContent === 'Satellite'));
+  await p.click('#layers-close');
   const clock = () => p.evaluate(() => trinidad.time());
   await p.click('#still'); await tick(p); const t0 = await clock(); await tick(p);
   ok('pause motion stops the clock', (await clock()) === t0);
@@ -55,6 +58,7 @@ const crumbs = p => p.$$eval('#crumbs button', b => b.map(x => x.textContent).jo
   ok('Port of Spain button', (await crumbs(p)) === 'Trinidad > Port of Spain' && (await V(p)).d < 10);
   await p.locator('#panel .chip', { hasText: 'Belmont' }).first().click(); await settle(p);
   ok('neighbourhood chip', (await crumbs(p)).endsWith('Belmont'));
+  ok('neighbourhood figures and aerial picture', (await p.$$('#panel .glance div')).length === 6 && !!(await p.$('#panel .art canvas')));
   ok('hash tracks view', (await p.evaluate(() => location.hash)) === '#hood-belmont');
   await p.keyboard.press('Escape'); await settle(p);
   ok('escape steps out', (await crumbs(p)) === 'Trinidad > Port of Spain', await crumbs(p));

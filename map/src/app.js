@@ -27,7 +27,7 @@ function fly(to, ms) {
   const lift = Math.max(0, Math.log(Math.max(.1, span * .9)) - Math.max(Math.log(from.d), Math.log(end.d)));
   const dur = CALM ? 1 : ms || clamp(1100 + Math.abs(Math.log(end.d / from.d)) * 420 + span * 7, 900, 3600);
   flight = { from, end, lift, dur, t: 0 };
-  velocity.x = velocity.z = 0;
+  velocity.x = velocity.z = 0; glide = null;
 }
 function stepFlight(dt) {
   if (!flight) return;
@@ -163,6 +163,23 @@ function vignette(kind, accent) {
   return s + `<rect y="127" width="320" height="3" fill="${accent}"/></svg>`;
 }
 
+/* The ground itself as the panel's picture: cut out around the outlines or point given. */
+function aerial(key, field, rings, point, color, span) {
+  const img = SAT[key];
+  if (!img) return null;
+  const pts = rings ? rings.flat() : [point], xs = pts.map(p => p[0]), zs = pts.map(p => p[1]);
+  const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2;
+  const W_ = 720, H_ = Math.round(clamp(W_ * (Math.max(...zs) - Math.min(...zs)) / Math.max(.01, Math.max(...xs) - Math.min(...xs)), 300, 500));
+  const wide = Math.max(span || 0, (Math.max(...xs) - Math.min(...xs)) * 1.15, (Math.max(...zs) - Math.min(...zs)) * 1.15 * W_ / H_);
+  const tall = wide * H_ / W_, k = W_ / wide, sx = img.width / field.w, sz = img.height / field.d;
+  const c = document.createElement('canvas'); c.width = W_; c.height = H_; c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Satellite picture');
+  const g = c.getContext('2d'); g.fillStyle = '#123f55'; g.fillRect(0, 0, W_, H_); g.imageSmoothingQuality = 'high';
+  g.drawImage(img, (cx - wide / 2 - field.x0) * sx, (cz - tall / 2 - field.y0) * sz, wide * sx, tall * sz, 0, 0, W_, H_);
+  g.setTransform(k, 0, 0, k, (wide / 2 - cx) * k, (tall / 2 - cz) * k);
+  if (rings) { strokeLines(g, rings.map(r => [...r, r[0]]), 'rgba(6,20,30,.6)', 6 / k); strokeLines(g, rings.map(r => [...r, r[0]]), color, 3 / k); }
+  else { g.lineWidth = 4 / k; g.strokeStyle = '#fff'; g.beginPath(); g.arc(cx, cz, 14 / k, 0, 7); g.stroke(); }
+  return c;
+}
 function chips(items) {
   const wrap = el('div', 'chips');
   items.forEach(([label, next, color]) => {
@@ -175,7 +192,12 @@ function chips(items) {
 }
 function renderPanel() {
   const body = $('#panel-body'); body.innerHTML = ''; body.scrollTop = 0;
-  const art = (kind, color) => { const f = el('figure', 'art', vignette(kind, color)); body.appendChild(f); };
+  const art = (kind, color, shot) => {
+    const f = el('figure', 'art', shot ? '' : vignette(kind, color));
+    if (shot) { f.style.setProperty('--c', color); f.appendChild(shot); }
+    body.appendChild(f);
+  };
+  const isle = (rings, point, color, span) => aerial('island', ISLE, rings, point, color, span);
   const head = (kicker, title, mood) => { body.appendChild(el('p', 'kicker', kicker)); body.appendChild(el('h2', null, title)); if (mood) body.appendChild(el('p', 'mood', mood)); };
   const para = t => body.appendChild(el('p', null, t));
   const sub = t => body.appendChild(el('h3', null, t));
@@ -205,7 +227,7 @@ function renderPanel() {
   const townCrumb = t => [TOWN_INFO[t.key].name, { type: 'city', town: t.key }];
 
   if (sel.type === 'island') {
-    art('beach', '#da1f30');
+    art('beach', '#da1f30', isle(COAST, null, '#f6e7bd'));
     head('The island', 'Trinidad', 'Mountains in the north, a wide working plain, energy and farms in the south.');
     para('The southern of the two islands of Trinidad and Tobago, a few kilometres off Venezuela. Pick a region, or zoom all the way into one of three towns.');
     Object.entries(TOWN_INFO).forEach(([key, info]) => {
@@ -224,9 +246,12 @@ function renderPanel() {
   } else if (sel.type === 'city') {
     const t = townByKey(sel.town), info = TOWN_INFO[sel.town];
     crumbs.push([info.name, sel]);
-    art(info.art, info.color);
+    art(info.art, info.color, aerial(t.key, t.field, t.hoods.flatMap(h => h.rings), null, '#f6e7bd'));
     head(info.kicker, info.name, info.mood);
     para(info.text);
+    sub('Neighbourhoods by the numbers');
+    body.appendChild(metricButtons());
+    body.appendChild(rankTable(t));
     sub('Neighbourhoods');
     body.appendChild(chips(t.hoods.map(h => [h.info.name, { type: 'hood', i: HOOD_LIST.indexOf(h) }, h.info.color])));
     sub('How it fits together');
@@ -245,7 +270,7 @@ function renderPanel() {
     body.appendChild(el('p', 'note', 'Neighbourhood edges are drawn by this map as a guide; they are not official boundaries.'));
   } else if (sel.type === 'region') {
     const r = REGION_LIST[sel.i], i = r.info; crumbs.push([r.name, sel]);
-    art(i.art, i.color);
+    art(i.art, i.color, isle(r.rings, null, i.color));
     head(i.tag, r.name, i.mood); para(i.text);
     body.appendChild(el('dl', 'facts', `<div><dt>Main centre</dt><dd>${i.seat}</dd></div><div><dt>Mapped area</dt><dd>about ${r.area.toLocaleString('en')} km\u00b2</dd></div>`));
     sub('How it connects'); list(i.links);
@@ -255,8 +280,9 @@ function renderPanel() {
     if (town) { const go = el('button', 'primary', 'Open the ' + TOWN_INFO[town].name + ' map'); go.onclick = () => select({ type: 'city', town }); body.appendChild(go); }
   } else if (sel.type === 'hood') {
     const h = HOOD_LIST[sel.i], i = h.info; crumbs.push(townCrumb(h.town), [i.name, sel]);
-    art(i.art, i.color);
+    art(i.art, i.color, aerial(h.town.key, h.town.field, h.rings, null, i.color));
     head(i.tag, i.name, i.mood); para(i.text);
+    glance(h);
     const life = h.town.data.life[i.name] || h.town.data.life[h.id];
     if (life) {
       if (life.daily_rhythm) { sub('A day here'); para(escapeHTML(life.daily_rhythm)); }
@@ -274,7 +300,7 @@ function renderPanel() {
     body.appendChild(chips(near.map(([o]) => [o.info.name, { type: 'hood', i: HOOD_LIST.indexOf(o) }, o.info.color])));
   } else if (sel.type === 'landmark') {
     const l = sel.item, k = hoodIndex(l.hood), i = HOOD_LIST[k].info; crumbs.push(townCrumb(l.town), [i.name, { type: 'hood', i: k }], [l.name, sel]);
-    art({ redhouse: 'mansion', towers: 'towers', napa: 'towers', clock: 'church', mansion: 'mansion', white: 'mansion', castle: 'mansion', church: 'church', stadium: 'stadium', fort: 'fort', mandir: 'temple', obelisk: 'savannah', hall: 'market', square: 'savannah', palms: 'savannah', trees: 'savannah', pan: 'pan', savannah: 'savannah' }[l.model], i.color);
+    art({ redhouse: 'mansion', towers: 'towers', napa: 'towers', clock: 'church', mansion: 'mansion', white: 'mansion', castle: 'mansion', church: 'church', stadium: 'stadium', fort: 'fort', mandir: 'temple', obelisk: 'savannah', hall: 'market', square: 'savannah', palms: 'savannah', trees: 'savannah', pan: 'pan', savannah: 'savannah' }[l.model], i.color, aerial(l.town.key, l.town.field, null, [l.x, l.z], i.color, .9));
     head('Landmark \u00b7 ' + i.name, l.name); para(l.text);
     body.appendChild(chips([['More of ' + i.name, { type: 'hood', i: k }, i.color]]));
   } else if (sel.type === 'poi') {
@@ -289,7 +315,7 @@ function renderPanel() {
     const s = sel.item, r = findArea(REGION_LIST, s.x, s.z);
     if (r >= 0) crumbs.push([REGION_LIST[r].name, { type: 'region', i: r }]);
     crumbs.push([s.name, sel]);
-    art(s.art, '#da1f30'); head('Sight', s.name); para(s.text);
+    art(s.art, '#da1f30', isle(null, [s.x, s.z], '#da1f30', 7)); head('Sight', s.name); para(s.text);
     if (r >= 0) body.appendChild(chips([['More of ' + REGION_LIST[r].name, { type: 'region', i: r }, REGION_LIST[r].info.color]]));
   } else {
     crumbs.push(['Connections', sel]);
@@ -412,7 +438,7 @@ function buildTown(t) {
   unpackTown(t);
   const mask = maskMap(t.field, t.coast, 2048), ids = idMap(t.field, t.hoods, 2048);
   t.mat = terrainMaterial({
-    paint: texture(paintTown(t, maxTex), false, renderer), ids: texture(ids, true, renderer), mask: texture(mask, false, renderer),
+    paint: texture(groundOfTown(t, maxTex), false, renderer), ids: texture(ids, true, renderer), mask: texture(mask, false, renderer),
     lights: texture(townLights(t, maxTex), false, renderer), texel: new THREE.Vector2(1.3 / ids.width, 1.3 / ids.height),
   }, t.hoods);
   t.shore = texture(shoreMap(mask, 7), false, renderer);
@@ -424,8 +450,20 @@ function buildTown(t) {
   t.traffic = townTraffic(t);
   t.props.add(buildLandmarks(t), townTrees(t), t.traffic, tanks(t));
   t.dots = makeDots(t); t.group.add(t.dots); refreshDots(t);
+  paintMetric();
   t.dots.material.uniforms.dpr.value = ratio;
   streetLabels(t);
+}
+/* ---------- ground: satellite picture or painted ---------- */
+let forest = null;
+const groundOfTown = (t, maxTex) => (real && SAT[t.key] ? paintTownReal(t, maxTex) : paintTown(t, maxTex));
+function setGround(next) {
+  if (next === real) return;
+  real = next; SHARED.real.value = next ? 1 : 0; forest.visible = !next;
+  const maxTex = renderer.capabilities.maxTextureSize;
+  const swap = (mat, canvas) => { mat.uniforms.paint.value.dispose(); mat.uniforms.paint.value = texture(canvas, false, renderer); };
+  swap(isleMat, next && SAT.island ? paintIslandReal(maxTex) : paintIsland(maxTex));
+  TOWNS.filter(t => t.built).forEach(t => swap(t.mat, groundOfTown(t, maxTex)));
 }
 function setActive(t) {
   if (t === activeTown) return;
@@ -434,7 +472,7 @@ function setActive(t) {
   isleMat.uniforms.holeOn.value = t ? 1 : 0;
   waterMat.uniforms.cityOn.value = t ? 1 : 0;
   if (!t) return;
-  buildTown(t);
+  buildTown(t); paintMetric();
   t.group.visible = true; SHARED.grow.value = 0;
   isleMat.uniforms.hole.value.set(t.field.x0, t.field.y0, t.field.x1, t.field.y1);
   waterMat.uniforms.city.value = t.shore;
@@ -442,6 +480,14 @@ function setActive(t) {
 }
 
 /* ---------- input ---------- */
+let glide = null;   // wheel zoom still to be applied, eased over a few frames
+function stepGlide(share) {
+  if (!glide) return;
+  const part = glide.left * share;
+  zoomBy(Math.exp(part), glide.px, glide.py);
+  glide.left -= part;
+  if (Math.abs(glide.left) < .002) glide = null;
+}
 function zoomBy(factor, px, py) {
   flight = null;
   const before = px === undefined ? null : planeHit(px, py, heightAt(view.x, view.z) * .7);
@@ -468,7 +514,7 @@ function bindInput(canvas) {
   stage.addEventListener('pointerdown', e => {
     if (points.size === 0) { onLabel = !!e.target.closest('.lb'); dragged = false; }
     if (e.target === canvas) hold(e.pointerId);
-    stopTour(); flight = null; velocity.x = velocity.z = 0;
+    stopTour(); flight = null; glide = null; velocity.x = velocity.z = 0;
     points.set(e.pointerId, { p: pos(e), rot: e.button === 2 || e.ctrlKey || e.shiftKey });
     if (points.size === 1) { moved = 0; downAt = performance.now(); }
     else moved = 99;
@@ -548,7 +594,9 @@ function bindInput(canvas) {
   stage.addEventListener('wheel', e => {
     e.preventDefault(); stopTour();
     const unit = e.deltaMode === 1 ? 30 : 1;
-    zoomBy(Math.exp(clamp(e.deltaY * unit, -220, 220) * (e.ctrlKey ? .01 : .0016)), e.clientX, e.clientY);
+    const step = clamp(e.deltaY * unit, -220, 220) * (e.ctrlKey ? .01 : .0016);
+    if (e.ctrlKey || CALM) zoomBy(Math.exp(step), e.clientX, e.clientY);
+    else glide = { left: (glide ? glide.left : 0) + step, px: e.clientX, py: e.clientY };
   }, { passive: false });
   addEventListener('keydown', e => {
     if (/input|textarea|select/i.test(e.target.tagName) || e.metaKey || e.ctrlKey || e.altKey) return;
@@ -680,7 +728,7 @@ function frame(now) {
   const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
   const live = still ? 0 : dt;   // the Pause motion button stops everything that moves on its own
   const t = SHARED.time.value += CALM ? live * .25 : live;
-  stepFlight(dt); stepTour(dt);
+  stepFlight(dt); stepTour(dt); stepGlide(1 - Math.exp(-dt * 18));
   if (!flight && (Math.abs(velocity.x) + Math.abs(velocity.z) > view.d * .01) && !document.querySelector('canvas.drag')) {
     view.x = clamp(view.x + velocity.x * dt, -100, 100); view.z = clamp(view.z + velocity.z * dt, -80, 80);
     const k = Math.exp(-dt * 5); velocity.x *= k; velocity.z *= k;
@@ -697,12 +745,12 @@ function frame(now) {
   if (t_) t_.props.visible = SHARED.grow.value > .35;
   if (dayPlaying) { hour += dt * 1.1; if (hour > 22) hour = 5; applyTime(); }
 
-  isleMat.uniforms.tintAmt.value = showAreas ? clamp((view.d - 30) / 60, 0, 1) * .42 : 0;
+  isleMat.uniforms.tintAmt.value = showAreas ? clamp((view.d - 30) / 60, 0, 1) * (real ? .24 : .42) : 0;
   isleMat.uniforms.picked.value = sel.type === 'region' ? sel.i + 1 : 0;
   isleMat.uniforms.hover.value = level() === 0 ? hoverId : 0;
   if (t_) {
     const mine = sel.type === 'hood' && HOOD_LIST[sel.i].town === t_;
-    t_.mat.uniforms.tintAmt.value = showAreas && !busyMode ? clamp((view.d - 1.2) / 3, 0, 1) * .22 : 0;
+    t_.mat.uniforms.tintAmt.value = metric ? .66 : showAreas && !busyMode ? clamp((view.d - 1.2) / 3, 0, 1) * (real ? .12 : .22) : 0;
     t_.mat.uniforms.picked.value = mine ? HOOD_LIST[sel.i].local + 1 : 0;
     t_.mat.uniforms.hover.value = level() > 0 ? hoverId : 0;
     t_.traffic.userData.tick(live, t, view.d, SHARED.night.value);
@@ -796,13 +844,13 @@ function start() {
     paint: texture(paint, false, renderer), ids: texture(ids, true, renderer), mask: texture(mask, false, renderer),
     lights: texture(lights, false, renderer), texel: new THREE.Vector2(1.3 / ids.width, 1.3 / ids.height),
   });
-  isleMat = terrainMaterial(maps(paintIsland(maxTex), isleIds, isleMask, islandLights(maxTex)), REGION_LIST, new THREE.Vector4());
+  isleMat = terrainMaterial(maps(real && SAT.island ? paintIslandReal(maxTex) : paintIsland(maxTex), isleIds, isleMask, islandLights(maxTex)), REGION_LIST, new THREE.Vector4());
   scene.add(new THREE.Mesh(terrainGeometry(ISLE, 1), isleMat));
 
   waterMat = waterMaterial(texture(shoreMap(isleMask, 5), false, renderer));
   scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2), waterMat));
 
-  scene.add(islandForest(isleMask.getContext('2d')));
+  forest = islandForest(isleMask.getContext('2d')); forest.visible = !real; scene.add(forest);
   const traffic = islandTraffic(), boats = fleet(), sky = clouds(), st = stars();
   const ibis = flock(10.585, -61.455, 70, '#ff2b3d', .2, 3.2, .7), ibis2 = flock(10.643, -61.53, 9, '#ff2b3d', .022, .35, .25);
   const corbeaux = flock(10.69, -61.505, 8, '#1a1a1a', .03, .5, 1.1), far = flock(10.73, -61.28, 16, '#ffffff', .25, 5, 2.6);
@@ -827,7 +875,7 @@ function start() {
   if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.claude.hot.snapshot(() => ({ view: { ...view }, hour }));
   requestAnimationFrame(now => { last = now; frame(now); $('#loading').classList.add('done'); setTimeout(layout, 700); });
   window.trinidad = { time: () => SHARED.time.value, view, fly, select, toXZ, labels, ready: true, POIS, setCat, setTool, townByKey, screenOf, heightAt, get town() { return activeTown && activeTown.key; }, setHour: h => { hour = h; applyTime(); },
-    settle: () => { stepFlight(1e6); setActive(view.d < 34 ? townAt(view.x, view.z) || null : null); SHARED.grow.value = 1; velocity.x = velocity.z = 0; } };
+    settle: () => { stepFlight(1e6); stepGlide(1); setActive(view.d < 34 ? townAt(view.x, view.z) || null : null); SHARED.grow.value = 1; velocity.x = velocity.z = 0; } };
 }
 
 /* Without WebGL: a flat, clickable drawing of the same regions. */
@@ -848,4 +896,4 @@ function flatMap(error) {
   document.body.append(svg, info);
 }
 
-requestAnimationFrame(() => setTimeout(() => { try { start(); } catch (e) { flatMap(e); } }, 30));
+satReady.then(() => requestAnimationFrame(() => setTimeout(() => { try { start(); } catch (e) { flatMap(e); } }, 30)));

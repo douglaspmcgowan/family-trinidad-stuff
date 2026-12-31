@@ -32,6 +32,9 @@ parts = {
     "/*THREE*/": read("vendor/three.min.js"),
     "/*APP*/": "\n".join(read(f"src/{n}.js") for n in ("content", "towns", "world", "scene", "explore", "app")),
 }
+parts["/*SAT*/"] = "{" + ",".join(
+    f'"{p.stem}":"data:image/jpeg;base64,{base64.b64encode(p.read_bytes()).decode()}"'
+    for p in sorted((root / "data/sat").glob("*.jpg"))) + "}"
 page = read("src/page.html")
 for marker in parts:
     assert page.count(marker) == 1, marker

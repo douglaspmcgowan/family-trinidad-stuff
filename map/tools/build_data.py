@@ -6,6 +6,8 @@ World units are kilometres east (x) and south (y) of ORIGIN.
 import base64, json, math, os, sys
 import numpy as np
 from shapely.prepared import prep
+
+from build_boxes import BOXES
 from PIL import Image
 from shapely.geometry import LineString, MultiPoint, Point, Polygon, box
 from shapely.ops import linemerge, polygonize, unary_union, voronoi_diagram
@@ -14,13 +16,13 @@ RAW = sys.argv[1]
 HERE = os.path.dirname(os.path.abspath(__file__))
 LAT0, LON0 = 10.45, -61.30
 KX, KY = 111.32 * math.cos(math.radians(LAT0)), 110.57
-ISLAND_BBOX = (-61.95, 10.02, -60.89, 10.87)   # w, s, e, n
+ISLAND_BBOX = BOXES["island"]   # w, s, e, n
 
 # Each town: bbox (w, s, e, n), elevation grid, neighbourhood seeds (id, lat, lon).
 # OpenStreetMap has place points, not borders, so borders drawn from the seeds
 # are approximations and the page says so.
 TOWNS = {
-    "pos": {"bbox": (-61.575, 10.628, -61.470, 10.718), "grid": (232, 202), "reach": 1.05, "seeds": [
+    "pos": {"bbox": BOXES["pos"], "grid": (232, 202), "reach": 1.05, "seeds": [
         ("downtown", 10.6515, -61.5110), ("newtown", 10.6655, -61.5205), ("woodbrook", 10.6633, -61.5265),
         ("stclair", 10.6720, -61.5225), ("stjames", 10.6730, -61.5335), ("mucurapo", 10.6655, -61.5385),
         ("federation", 10.6760, -61.5263), ("cocorite", 10.6795, -61.5452), ("westmoorings", 10.6780, -61.5555),
@@ -28,12 +30,12 @@ TOWNS = {
         ("morvant", 10.6590, -61.4780), ("sealots", 10.6440, -61.5015), ("stanns", 10.6785, -61.5060),
         ("cascade", 10.6805, -61.4950), ("maraval", 10.6930, -61.5215), ("eastdry", 10.6560, -61.5030),
         ("savannah", 10.6692, -61.5142), ("gardens", 10.6752, -61.5143)]},
-    "sf": {"bbox": (-61.496, 10.232, -61.418, 10.332), "grid": (180, 230), "reach": 1.3, "seeds": [
+    "sf": {"bbox": BOXES["sf"], "grid": (180, 230), "reach": 1.3, "seeds": [
         ("sfdowntown", 10.2781, -61.4652), ("sfhill", 10.2806, -61.4585), ("marabella", 10.3073, -61.4519), ("pointeapierre", 10.3200, -61.4545),
         ("monrepos", 10.2833, -61.4501), ("stjosephvillage", 10.2900, -61.4470), ("pleasantville", 10.2711, -61.4480),
         ("gulfview", 10.2607, -61.4747), ("laromain", 10.2432, -61.4870), ("corinth", 10.2663, -61.4397),
         ("tarodale", 10.2800, -61.4359), ("golconda", 10.2525, -61.4401), ("duncan", 10.2556, -61.4617)]},
-    "pf": {"bbox": (-61.718, 10.138, -61.622, 10.208), "grid": (220, 162), "reach": 1.2, "seeds": [
+    "pf": {"bbox": BOXES["pf"], "grid": (220, 162), "reach": 1.2, "seeds": [
         ("pfcentre", 10.1759, -61.6827), ("techier", 10.1711, -61.6711), ("egypt", 10.1657, -61.6760),
         ("newvillage", 10.1585, -61.6774), ("hollywood", 10.1606, -61.6840), ("fanny", 10.1510, -61.6932),
         ("capdeville", 10.1466, -61.7008), ("ligoure", 10.1700, -61.6910), ("cliftonhill", 10.1863, -61.6740),

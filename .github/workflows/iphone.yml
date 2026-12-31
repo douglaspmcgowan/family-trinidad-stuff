@@ -1,0 +1,32 @@
+# The map in the iPhone simulator's own Safari, served from this checkout (public repository: free).
+name: iPhone
+on:
+  workflow_dispatch:
+  push:
+    paths: [map/index.html, map/tools/iphone.steps.mjs, .github/workflows/iphone.yml]
+permissions:
+  contents: read
+concurrency:
+  group: iphone-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  iphone:
+    runs-on: macos-15
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: iPhone
+        run: |
+          x=$(ls -d /Applications/Xcode_26*.app | sort -V | tail -1); if [ -n "$x" ]; then sudo xcode-select -s "$x"; fi; xcodebuild -version
+          npm install -g appium@3 && appium driver install xcuitest
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory map >/dev/null 2>&1 &
+          node map/tools/iphone.mjs http://127.0.0.1:8000/ --simulator --out iphone --steps map/tools/iphone.steps.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone
+          path: iphone
+          retention-days: 14

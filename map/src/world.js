@@ -199,6 +199,65 @@ function islandLights(maxTex) {
   return c;
 }
 
+/* ---------- satellite ground ---------- */
+const SAT = {};
+let real = true;       // satellite ground; the painted ground is one of the Layers styles
+const satReady = Promise.all(Object.entries(JSON.parse(document.getElementById('satdata').textContent)).map(([k, src]) =>
+  new Promise(done => { const i = new Image(); i.onload = () => { SAT[k] = i; done(); }; i.onerror = done; i.src = src; })));
+
+function paintIslandReal(maxTex) {
+  const { c, g } = canvasFor(ISLE, Math.min(PHONE ? 2048 : 4096, maxTex));
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(SAT.island, ISLE.x0, ISLE.y0, ISLE.w, ISLE.d);
+  const by = k => ISLAND_ROADS.filter(r => r.c === k).map(r => r.p);
+  g.globalAlpha = .55; strokeLines(g, RIVERS, '#4d93a3', .07);
+  g.globalAlpha = .7; strokeLines(g, by(1), '#ffe2a8', .07); strokeLines(g, by(0), '#ffb066', .13);
+  g.globalAlpha = 1;
+  strokeLines(g, COAST.map(r => [...r, r[0]]), '#e9ddb8', .08);
+  return c;
+}
+function paintTownReal(t, maxTex) {
+  const { field, coast, areas, streets, waterways, piers } = unpackTown(t);
+  const { c, g } = canvasFor(field, Math.min(PHONE ? 2048 : 4096, maxTex));
+  g.imageSmoothingQuality = 'high';
+  g.drawImage(SAT[t.key], field.x0, field.y0, field.w, field.d);
+  g.globalAlpha = .3; fillRings(g, areas.filter(a => a.k === 'green').map(a => a.p), '#5fae3d');
+  g.globalAlpha = .6; fillRings(g, areas.filter(a => a.k === 'water').map(a => a.p), '#3f97ab');
+  g.globalAlpha = .75; strokeLines(g, waterways, '#4d93a3', .008);
+  const cls = n => streets.filter(s => s.c === n).map(s => s.p);
+  const widths = [.02, .015, .011, .0075, .0045], fills = ['#ffb066', '#ffdc97', '#fdf0cc', '#f7f1e3', '#eae4d4'];
+  g.globalAlpha = .4; for (let i = 4; i >= 0; i--) strokeLines(g, cls(i), '#2c2418', widths[i] + .004);
+  for (let i = 4; i >= 0; i--) { g.globalAlpha = [.95, .9, .82, .68, .5][i]; strokeLines(g, cls(i), fills[i], widths[i]); }
+  g.globalAlpha = .7; strokeLines(g, cls(5), '#f7efdd', .0018);
+  g.globalAlpha = 1;
+  bakeShadows(g, t);
+  strokeLines(g, piers, '#cbbfa8', .014);
+  return c;
+}
+/* Morning shadows painted on the ground beside every building, so blocks read as solid. */
+function bakeShadows(g, t) {
+  g.fillStyle = 'rgba(8,16,28,.34)'; g.beginPath();
+  for (const [, hm, packed] of t.data.buildings) {
+    const ring = unpack(packed, 1000), dx = -Math.min(hm, 40) * .00075, dz = Math.min(hm, 40) * .00028;
+    trace(g, ring.map(p => [p[0] + dx, p[1] + dz]), true); trace(g, ring, true);
+    ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length]; trace(g, [p, q, [q[0] + dx, q[1] + dz], [p[0] + dx, p[1] + dz]], true); });
+  }
+  g.fill('nonzero');
+}
+/* Colour of the satellite picture at a point of a town, for roofs. */
+function satSampler(t) {
+  if (!SAT[t.key]) return null;
+  const c = document.createElement('canvas'); c.width = SAT[t.key].width; c.height = SAT[t.key].height;
+  const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(SAT[t.key], 0, 0);
+  const px = g.getImageData(0, 0, c.width, c.height).data, f = t.field;
+  return (x, z, out) => {
+    const i = Math.min(c.width - 1, Math.max(0, (x - f.x0) / f.w * c.width | 0));
+    const j = Math.min(c.height - 1, Math.max(0, (z - f.y0) / f.d * c.height | 0));
+    const k = (j * c.width + i) * 4;
+    return out.setRGB(px[k] / 255, px[k + 1] / 255, px[k + 2] / 255);
+  };
+}
+
 /* ---------- town painting ---------- */
 /* Unpack a town's drawing data the first time it is needed. */
 function unpackTown(t) {
@@ -238,6 +297,7 @@ function paintTown(t, maxTex) {
   for (let i = 4; i >= 0; i--) strokeLines(g, cls(i), '#7b6a55', widths[i] + .005);
   const fills = ['#ffb066', '#ffd68a', '#fff0c2', '#fffaf0', '#f4ecdc'];
   for (let i = 4; i >= 0; i--) strokeLines(g, cls(i), fills[i], widths[i]);
+  bakeShadows(g, t);
   g.restore();
   strokeLines(g, coast.map(r => [...r, r[0]]), '#efe3c0', .022);
   strokeLines(g, piers, '#cbbfa8', .014);
@@ -264,8 +324,14 @@ const SHARED = {
   sunColor: { value: new THREE.Color() }, skyColor: { value: new THREE.Color() },
   groundColor: { value: new THREE.Color() }, fogColor: { value: new THREE.Color() },
   deep: { value: new THREE.Color() }, shallow: { value: new THREE.Color() },
-  camDist: { value: 100 }, lens: { value: 0 },
+  camDist: { value: 100 }, lens: { value: 0 }, real: { value: 1 },
 };
+const NOISE = `
+  float hashN(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }
+  float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
+    return mix(mix(hashN(i),hashN(i+vec2(1,0)),f.x), mix(hashN(i+vec2(0,1)),hashN(i+vec2(1,1)),f.x), f.y); }
+  float cloudShade(vec2 p, float t){ vec2 q = p*0.16 + t*vec2(0.022,0.009);
+    return 1.0 - 0.26*smoothstep(0.52, 0.82, vnoise(q) + 0.45*vnoise(q*2.7) - 0.18); }`;
 const FOG = `
   uniform vec3 fogColor; uniform float camDist;
   vec3 haze(vec3 c, vec3 wp){ float d = distance(wp, cameraPosition);
@@ -296,7 +362,7 @@ function terrainMaterial(maps, list, cityBox) {
     fragmentShader: `
       uniform sampler2D paint, ids, mask, lights; uniform vec2 idTexel; uniform vec3 tints[24];
       uniform vec3 sunDir, sunColor, skyColor, groundColor; uniform float night, time, tintAmt, pickAmt, holeOn; uniform int lens; uniform int picked, hover; uniform vec4 hole;
-      varying vec2 vUv; varying vec3 vN; varying vec3 vW; ${FOG}
+      uniform float real; varying vec2 vUv; varying vec3 vN; varying vec3 vW; ${FOG} ${NOISE}
       int idAt(vec2 p){ return int(floor(texture2D(ids,p).r*255.0+0.5)); }
       void main(){
         if (texture2D(mask,vUv).r < 0.5) discard;
@@ -331,7 +397,10 @@ function terrainMaterial(maps, list, cityBox) {
         float diff = max(dot(n, sunDir), 0.0);
         vec3 light = mix(groundColor, skyColor, n.y*0.5+0.5) + sunColor * diff;
         col *= light;
-        col = mix(col, col*col*(3.0-2.0*col), 0.28);
+        col = mix(col, col*col*(3.0-2.0*col), 0.28 - 0.14*real);
+        // grain up close, where the satellite pixels run out, and clouds passing over
+        col *= 1.0 + (vnoise(vW.xz*240.0) + vnoise(vW.xz*610.0) - 1.0) * 0.13 * real * (1.0 - smoothstep(2.0, 8.0, camDist));
+        col *= mix(cloudShade(vW.xz, time), 1.0, night) * (1.0 + 0.24 * real * (1.0 - night));
         vec3 glow = texture2D(lights,vUv).rgb;
         float twinkle = 0.88 + 0.12*sin(time*3.0 + vW.x*97.0 + vW.z*131.0);
         col += glow * night * 1.5 * twinkle;
@@ -402,7 +471,8 @@ function waterMaterial(isleShore) {
 /* Buildings: one mesh, rising from the ground as you arrive. */
 function buildingsMesh(t, skip) {
   const pos = [], nor = [], col = [], base = [], uvw = [];
-  const tmp = new THREE.Color(), wall = new THREE.Color();
+  const tmp = new THREE.Color(), wall = new THREE.Color(), seen = new THREE.Color();
+  const sample = satSampler(t);
   const push = (x, y, z, nx, ny, nz, c, by, u) => { pos.push(x, y, z); nor.push(nx, ny, nz); col.push(c.r, c.g, c.b); base.push(by); uvw.push(u); };
   for (const [hi, hm, packed] of t.data.buildings) {
     const ring = unpack(packed, 1000);
@@ -413,6 +483,7 @@ function buildingsMesh(t, skip) {
     const roofs = t.hoods[hi].info.roof;
     tmp.set(roofs[(rand() * roofs.length) | 0]);
     if (hm > 30) wall.set(rand() > .5 ? '#9fc3d4' : '#d8e1e6'); else wall.set('#f6ecdc').lerp(tmp, .3);
+    if (sample) tmp.lerp(sample(cx, cz, seen).multiplyScalar(1.18), .5);
     const pts = ring.map(p => new THREE.Vector2(p[0], p[1]));
     const cw = THREE.ShapeUtils.isClockWise(pts);
     let run = 0;
@@ -425,7 +496,17 @@ function buildingsMesh(t, skip) {
       for (const [p, y, u] of quad) push(p[0], y, p[1], nx, 0, nz, wall, low, u);
       run += len;
     }
-    for (const tri of THREE.ShapeUtils.triangulateShape(pts, [])) {
+    if (hm < 12 && ring.length <= 6) {   // a hip roof: every wall slopes up to one point
+      const reach = ring.reduce((s, p) => s + Math.hypot(p[0] - cx, p[1] - cz), 0) / ring.length;
+      const apex = top + Math.min(.0035, reach * .45) * BEX;
+      for (let i = 0; i < ring.length; i++) {
+        const a = ring[i], b = ring[(i + 1) % ring.length];
+        const u = [a[0] - cx, top - apex, a[1] - cz], v = [b[0] - cx, top - apex, b[1] - cz];
+        let n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+        const l = Math.hypot(...n) * (n[1] < 0 ? -1 : 1) || 1; n = n.map(q => q / l);
+        for (const [x, y, z] of [[cx, apex, cz], [b[0], top, b[1]], [a[0], top, a[1]]]) push(x, y, z, n[0], n[1], n[2], tmp, low, -1);
+      }
+    } else for (const tri of THREE.ShapeUtils.triangulateShape(pts, [])) {
       for (const k of tri) push(ring[k][0], top, ring[k][1], 0, 1, 0, tmp, low, -1);
     }
   }
@@ -448,13 +529,14 @@ function buildingsMesh(t, skip) {
         vH = (p.y - base)*g; p.y = base + vH; vW = p;
         gl_Position = projectionMatrix*viewMatrix*vec4(p,1.0); }`,
     fragmentShader: `
-      uniform vec3 sunDir, sunColor, skyColor, groundColor; uniform float night;
-      varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vRun; varying float vH; ${FOG}
+      uniform vec3 sunDir, sunColor, skyColor, groundColor; uniform float night, time;
+      varying vec3 vC; varying vec3 vN; varying vec3 vW; varying float vRun; varying float vH; ${FOG} ${NOISE}
       float hash(vec2 p){ return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5453); }
       void main(){
         vec3 n = normalize(vN);
         float diff = max(dot(n, sunDir), 0.0);
         vec3 col = vC * (mix(groundColor, skyColor, n.y*0.5+0.5) + sunColor*diff);
+        col *= mix(cloudShade(vW.xz, time), 1.0, night);
         if (vRun >= 0.0) {
           col *= 0.8 + 0.2*smoothstep(0.0, 0.02, vH);
           vec2 cell = vec2(floor(vRun/0.0065), floor(vH/0.0062));
