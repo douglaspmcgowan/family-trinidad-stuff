@@ -2039,6 +2039,8 @@ function renderLayers() {
     if (color) b.style.setProperty('--c', color);
     b.onclick = () => { fn(); renderLayers(); }; wrap.appendChild(b); return b;
   };
+  box.appendChild(el('h3', null, 'Colour and number each neighbourhood by'));
+  const figures = metricButtons(); figures.addEventListener('click', () => renderLayers()); box.appendChild(figures);
   const styles = group('Map style');
   [['Satellite', 0, true], ['Painted', 0, false], ['Relief', 1], ['Quiet paper', 2]].forEach(([n, i, ground]) =>
     opt(styles, n, !busyMode && lens === i && (ground === undefined || real === ground), () => { setBusy(false); setLens(i); if (ground !== undefined) setGround(ground); }));
@@ -2051,8 +2053,6 @@ function renderLayers() {
   opt(show, 'Area colours and edges', showAreas, () => { showAreas = !showAreas; });
   opt(show, 'Place dots (all kinds)', cats.size === DATA.cats.length, () => $('#cats .all').click());
   Object.entries(LAYERS).forEach(([id, l]) => opt(show, l.name, !!layerOn[id], () => { setLayer(id, !layerOn[id]); if (!activeTown) return; select({ type: 'island' }); }, l.color));
-  box.appendChild(el('h3', null, 'Colour and number each neighbourhood by'));
-  const figures = metricButtons(); figures.addEventListener('click', () => renderLayers()); box.appendChild(figures);
   const tools = group('Tools');
   opt(tools, 'Route between two points', tool === 'route', () => { setTool(tool === 'route' ? null : 'route'); $('#layers').hidden = true; });
   opt(tools, 'How far can I walk?', tool === 'reach', () => { setTool(tool === 'reach' ? null : 'reach'); $('#layers').hidden = true; });
