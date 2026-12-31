@@ -5,6 +5,7 @@ A 3D relief map of Trinidad that runs from one file: open `index.html` in a brow
 - **Island:** 14 regional areas, sights, towns, peaks, highways, rivers, and five "how it works together" views.
 - **Three towns:** Port of Spain, San Fernando and Point Fortin, with neighbourhoods, streets, buildings, landmarks and named places.
 - **Ways of looking:** satellite ground (the default), painted, relief or quiet-paper styles, category dots, "busy by the hour", island layers (ferries, pipelines, power, industry, hospitals and terminals).
+- **Point Fortin:** less certain Overture listings (confidence 0.3 to 0.6) are included and marked unconfirmed.
 - **Figures:** each town compares its neighbourhoods in a table, and the map can be coloured and numbered by places, density, food, building height, streets or area.
 - **Tools:** route between two points, 5/10/15-minute walking reach, saved views, hover cards (hold a finger on a phone).
 - **Also:** time of day, guided tour, search, and links to a place (`index.html#hood-woodbrook`).

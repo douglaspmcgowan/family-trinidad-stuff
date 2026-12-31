@@ -292,13 +292,13 @@ def overture(key):
         return []
     with open(path) as fh:
         features = json.load(fh)["features"]
-    least = 0.6 if key == "pf" else 0.77   # the thin town takes more; the busy ones only surer listings
+    least = 0.3 if key == "pf" else 0.77   # the thin town takes less sure listings too, marked unconfirmed
     out = []
     for f in sorted(features, key=lambda f: -(f["properties"].get("confidence") or 0)):
         p = f["properties"]
         cat, name = OVERTURE.get(p.get("basic_category")), (p.get("names") or {}).get("primary")
         if cat and name and '\ufffd' not in name and 2 < len(name) <= 60 and (p.get("confidence") or 0) >= least:
-            out.append((cat, name.strip(), *xy(*f["geometry"]["coordinates"])))
+            out.append((cat, name.strip(), *xy(*f["geometry"]["coordinates"]), p["confidence"] < 0.6))
     return out
 
 def norm(s):
@@ -491,7 +491,7 @@ def build_town(key, cfg):
         pois.append(entry)
 
     on_land = prep(town_land)
-    for cat, name, x, y in overture(key):
+    for cat, name, x, y, unsure in overture(key):
         if not on_land.contains(Point(x, y)):
             continue
         n = norm(name)
@@ -503,6 +503,8 @@ def build_town(key, cfg):
         if note and n not in used:
             used.add(n)
             entry += [note["blurb"], note.get("when") or "", note.get("source") or ""]
+        if unsure:
+            entry += [""] * (8 - len(entry)) + [1]
         pois.append(entry)
 
     landmarks = []

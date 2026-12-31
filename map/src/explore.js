@@ -19,8 +19,8 @@ const BUSY = {
 };
 const busyAt = (cat, h) => BUSY[cat].reduce((m, [a, b, w]) => (h >= a && h < b ? Math.max(m, w) : m), .08);
 
-const POIS = TOWNS.flatMap(t => t.data.pois.map(([c, x, z, name, hood, blurb, when, source]) =>
-  ({ cat: DATA.cats[c], x, z, name, hood: t.hoods[hood], town: t, blurb, when, source })));
+const POIS = TOWNS.flatMap(t => t.data.pois.map(([c, x, z, name, hood, blurb, when, source, unsure]) =>
+  ({ cat: DATA.cats[c], x, z, name, hood: t.hoods[hood], town: t, blurb, when, source, unsure })));
 const cats = new Set();          // categories the reader has switched on
 let lens = 0, busyMode = false, tool = null, toolPts = [], toolGroup = null, dotsFocus = null, dayPlaying = false;
 

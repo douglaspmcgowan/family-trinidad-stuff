@@ -227,7 +227,7 @@ function renderPanel() {
   const placeList = (list, limit) => {
     const u = el('div', 'places');
     list.slice(0, limit).forEach(p => {
-      const b = el('button', 'place', `<b>${escapeHTML(p.name)}</b><small>${CAT_INFO[p.cat][0]}${p.blurb ? ' \u00b7 ' + escapeHTML(p.blurb) : ''}</small>`);
+      const b = el('button', 'place', `<b>${escapeHTML(p.name)}</b><small>${CAT_INFO[p.cat][0]}${p.unsure ? ' \u00b7 unconfirmed' : ''}${p.blurb ? ' \u00b7 ' + escapeHTML(p.blurb) : ''}</small>`);
       b.type = 'button'; b.style.setProperty('--c', CAT_INFO[p.cat][1]);
       b.onclick = () => { stopTour(); setCat(p.cat, true); select({ type: 'poi', item: p }); };
       u.appendChild(b);
@@ -344,6 +344,7 @@ function renderPanel() {
     const keep = el('button', 'opt'); keep.type = 'button'; keep.id = 'save-place';
     const mark = () => { const on = savedPlaces.includes(placeId(p)); keep.textContent = on ? '\u2605 Saved' : '\u2606 Save this place'; keep.setAttribute('aria-pressed', on); };
     keep.onclick = () => { toggleSaved(p); mark(); }; mark(); body.appendChild(keep);
+    if (p.unsure) para('<b>Unconfirmed.</b> Overture Maps is not sure of this listing. It may have closed, moved or never been here.');
     if (p.blurb) para(escapeHTML(p.blurb)); else para('A place listed in open map data. No description yet.');
     if (p.when) { sub('Usually busiest'); para(escapeHTML(p.when)); }
     if (p.source) { const a = el('a', 'source', 'Where this note comes from'); a.href = p.source; a.target = '_blank'; a.rel = 'noopener'; body.appendChild(a); }
