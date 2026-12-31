@@ -90,6 +90,26 @@ function areaAt(px, py) {
   return i >= 0 && level() === 0 ? { type: 'region', i } : null;
 }
 
+/* ---------- saved places (kept in this browser only) ---------- */
+const PLACES_KEY = 'trinidad-places';
+const placeId = p => `${p.town.key}:${p.x}:${p.z}:${p.name}`;
+let savedPlaces = (() => { try { return JSON.parse(localStorage.getItem(PLACES_KEY)) || []; } catch (e) { return []; } })();
+function toggleSaved(p) {
+  const id = placeId(p);
+  savedPlaces = savedPlaces.includes(id) ? savedPlaces.filter(o => o !== id) : [...savedPlaces, id];
+  try { localStorage.setItem(PLACES_KEY, JSON.stringify(savedPlaces)); } catch (e) { /* storage blocked: kept for this visit */ }
+}
+const savedList = () => savedPlaces.map(id => POIS.find(p => placeId(p) === id)).filter(Boolean);
+// The list as plain text, to paste into a message: a shared page cannot read a link back.
+const listText = list => 'My Trinidad places\n' + list.map(p => `- ${p.name} (${CAT_INFO[p.cat][0]}, ${p.hood.info.name}, ${TOWN_INFO[p.town.key].name})`).join('\n');
+// What a neighbourhood has more of than its town does, from the listings.
+function knownFor(h) {
+  const mine = POIS.filter(p => p.hood === h), town = POIS.filter(p => p.town === h.town);
+  return countBy(mine).filter(([, n]) => n >= 4)
+    .map(([c, n]) => [c, n, n / mine.length / (town.filter(p => p.cat === c).length / town.length)])
+    .filter(o => o[2] >= 1.3).sort((a, b) => b[2] - a[2]).slice(0, 3);
+}
+
 /* ---------- selection and panel ---------- */
 const hoodIndex = id => HOOD_LIST.findIndex(h => h.id === id);
 function select(next, noFly) {
@@ -226,6 +246,17 @@ function renderPanel() {
   };
   const townCrumb = t => [TOWN_INFO[t.key].name, { type: 'city', town: t.key }];
 
+  const savedSection = () => {
+    const mine = savedList(); if (!mine.length) return;
+    sub('Your saved places'); placeList(mine, mine.length);
+    const copy = el('button', 'opt', 'Copy this list'); copy.type = 'button'; copy.id = 'copy-list';
+    copy.onclick = () => {
+      const text = listText(mine), show = () => { const t = el('textarea', 'listbox'); t.value = text; t.rows = 6; t.readOnly = true; copy.after(t); t.select(); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => { copy.textContent = 'Copied'; }, show); else show();
+    };
+    body.appendChild(copy);
+  };
+
   if (sel.type === 'island') {
     art('beach', '#da1f30', isle(COAST, null, '#f6e7bd'));
     head('The island', 'Trinidad', 'Mountains in the north, a wide working plain, energy and farms in the south.');
@@ -234,6 +265,7 @@ function renderPanel() {
       const go = el('button', 'primary', 'Explore ' + info.name); go.style.background = `color-mix(in srgb, ${info.color} 72%, #000)`;
       go.onclick = () => { stopTour(); select({ type: 'city', town: key }); }; body.appendChild(go);
     });
+    savedSection();
     sub('Three towns side by side');
     const keys = Object.keys(TOWN_INFO), n = (k, c) => POIS.filter(p => p.town.key === k && p.cat === c).length;
     body.appendChild(el('table', 'compare', `<thead><tr><th>Mapped places</th>${keys.map(k => `<th>${TOWN_INFO[k].short}</th>`).join('')}</tr></thead><tbody>` +
@@ -249,6 +281,7 @@ function renderPanel() {
     art(info.art, info.color, aerial(t.key, t.field, t.hoods.flatMap(h => h.rings), null, '#f6e7bd'));
     head(info.kicker, info.name, info.mood);
     para(info.text);
+    savedSection();
     sub('Neighbourhoods by the numbers');
     body.appendChild(metricButtons());
     body.appendChild(rankTable(t));
@@ -265,7 +298,7 @@ function renderPanel() {
     if (noted.length) { sub('Places people go'); placeList(noted, 40); }
     if (t.data.extra.length) {
       sub('Also mentioned (not pinned)');
-      list(t.data.extra.slice(0, 30).map(([name, hood, blurb]) => `<b>${escapeHTML(name)}</b>${hood ? ' (' + escapeHTML(hood) + ')' : ''}. ${escapeHTML(blurb)}`));
+      list(t.data.extra.slice(0, 80).map(([name, hood, blurb]) => `<b>${escapeHTML(name)}</b>${hood ? ' (' + escapeHTML(hood) + ')' : ''}. ${escapeHTML(blurb)}`));
     }
     body.appendChild(el('p', 'note', 'Neighbourhood edges are drawn by this map as a guide; they are not official boundaries.'));
   } else if (sel.type === 'region') {
@@ -283,6 +316,8 @@ function renderPanel() {
     art(i.art, i.color, aerial(h.town.key, h.town.field, h.rings, null, i.color));
     head(i.tag, i.name, i.mood); para(i.text);
     glance(h);
+    const known = knownFor(h);
+    if (known.length) { sub('Known for, going by listings'); list(known.map(([c, n, x]) => `<b>${CAT_INFO[c][0]}</b>: ${n} listed, ${x.toFixed(1)} times the town\u2019s usual share`)); }
     const life = h.town.data.life[i.name] || h.town.data.life[h.id];
     if (life) {
       if (life.daily_rhythm) { sub('A day here'); para(escapeHTML(life.daily_rhythm)); }
@@ -306,6 +341,9 @@ function renderPanel() {
   } else if (sel.type === 'poi') {
     const p = sel.item, k = HOOD_LIST.indexOf(p.hood); crumbs.push(townCrumb(p.town), [p.hood.info.name, { type: 'hood', i: k }], [p.name, sel]);
     head(CAT_INFO[p.cat][0] + ' \u00b7 ' + p.hood.info.name, escapeHTML(p.name));
+    const keep = el('button', 'opt'); keep.type = 'button'; keep.id = 'save-place';
+    const mark = () => { const on = savedPlaces.includes(placeId(p)); keep.textContent = on ? '\u2605 Saved' : '\u2606 Save this place'; keep.setAttribute('aria-pressed', on); };
+    keep.onclick = () => { toggleSaved(p); mark(); }; mark(); body.appendChild(keep);
     if (p.blurb) para(escapeHTML(p.blurb)); else para('A place listed in open map data. No description yet.');
     if (p.when) { sub('Usually busiest'); para(escapeHTML(p.when)); }
     if (p.source) { const a = el('a', 'source', 'Where this note comes from'); a.href = p.source; a.target = '_blank'; a.rel = 'noopener'; body.appendChild(a); }

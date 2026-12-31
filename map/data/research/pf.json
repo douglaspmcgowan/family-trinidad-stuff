@@ -231,6 +231,150 @@
    "blurb": "Free public beach park in southwestern Trinidad, frequently called Clifton Hill Beach. The page says it is open from sunrise to sunset, with landscaped green spaces, shaded spots, tables, basic public restrooms and food kiosks; food stalls may be limited.",
    "when": "Daylight hours, from sunrise to sunset; hours may vary seasonally",
    "source": "https://plizio.com/en/trinidad-tobago/tt-ptf/point-fortin-beach-park/"
+  },
+  {
+   "name": "Point Fortin Health Centre",
+   "hood": "Techier Village",
+   "category": "health",
+   "blurb": "Public health centre listed by the Ministry of Health at Techier Main Road.",
+   "when": "",
+   "source": "https://health.gov.tt/taxonomy/term/8?page=1"
+  },
+  {
+   "name": "Point Fortin Hospital",
+   "hood": "Techier Village",
+   "category": "health",
+   "blurb": "Public hospital at the corner of Techier Road and Point Fortin Main Road.",
+   "when": "",
+   "source": "https://health.gov.tt/taxonomy/term/8?page=1"
+  },
+  {
+   "name": "Point Fortin Town Hall",
+   "hood": "Point Fortin",
+   "category": "civic",
+   "blurb": "Borough Corporation offices on George Road, Mahaica, with the municipal police desk.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/contact-us/"
+  },
+  {
+   "name": "Borough Corporation Engineering compound",
+   "hood": "Guapo",
+   "category": "civic",
+   "blurb": "Borough engineering and municipal police base on Guapo Cap de Ville Road.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/contact-us/"
+  },
+  {
+   "name": "Techier Community Centre",
+   "hood": "Techier Village",
+   "category": "community",
+   "blurb": "Community centre on Techier Main Road, listed as a disaster relief centre.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/disaster-relief-(emergency)-centres"
+  },
+  {
+   "name": "Guapo Community Centre",
+   "hood": "Guapo",
+   "category": "community",
+   "blurb": "Community centre on Savannah Road, Gonzales Village, listed as a disaster relief centre.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/disaster-relief-(emergency)-centres"
+  },
+  {
+   "name": "Southwest Indoor Sporting Arena",
+   "hood": "Egypt Village",
+   "category": "sport",
+   "blurb": "Indoor arena on Techier Link Road, also used as a shelter.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/disaster-relief-(emergency)-centres"
+  },
+  {
+   "name": "New Village Community Centre",
+   "hood": "New Village",
+   "category": "community",
+   "blurb": "Community centre on Pilgrim Street, listed as a disaster relief centre.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/disaster-relief-(emergency)-centres"
+  },
+  {
+   "name": "SERVOL Life Centre",
+   "hood": "New Village",
+   "category": "community",
+   "blurb": "SERVOL centre on Julianne Street, Striker's Village, listed as a disaster relief centre.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/disaster-relief-(emergency)-centres"
+  },
+  {
+   "name": "Guapo Government Primary School",
+   "hood": "Guapo",
+   "category": "school",
+   "blurb": "Primary school on the Southern Main Road, Gonzales Village.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/disaster-relief-(emergency)-centres"
+  },
+  {
+   "name": "St. Anthony's Roman Catholic Church",
+   "hood": "Egypt Village",
+   "category": "worship",
+   "blurb": "Church on the Guapo Cap de Ville Main Road, listed as a disaster relief centre.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/disaster-relief-(emergency)-centres"
+  },
+  {
+   "name": "Point Fortin Open Bible Cathedral",
+   "hood": "Egypt Village",
+   "category": "worship",
+   "blurb": "Church on the Guapo Cap de Ville Main Road, listed as a disaster relief centre.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/disaster-relief-(emergency)-centres"
+  },
+  {
+   "name": "Mt. Beulah Evangelical Baptist Church",
+   "hood": "Egypt Village",
+   "category": "worship",
+   "blurb": "Church on Warden Road, listed as a disaster relief centre.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/disaster-relief-(emergency)-centres"
+  },
+  {
+   "name": "Point Fortin Church of Christ",
+   "hood": "Egypt Village",
+   "category": "worship",
+   "blurb": "Church on Bryce Road, listed as a disaster relief centre.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/disaster-relief-(emergency)-centres"
+  },
+  {
+   "name": "Coronation Park",
+   "hood": "Point Fortin",
+   "category": "sport",
+   "blurb": "Playing field on Techier Link Road.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "Festival Square Corner",
+   "hood": "Point Fortin",
+   "category": "park",
+   "blurb": "Small square at Neverson and Canaan Roads.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "Techier Children's Playpark",
+   "hood": "Techier Village",
+   "category": "park",
+   "blurb": "Children's playpark on Eastern Avenue.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
+  },
+  {
+   "name": "Warden Road Children's Playpark",
+   "hood": "Egypt Village",
+   "category": "park",
+   "blurb": "Children's playpark on Warden Road.",
+   "when": "",
+   "source": "https://pointfortinborough.com/home/parks-and-recreational-facilities"
   }
  ],
  "hoods": {
