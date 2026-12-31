@@ -35,6 +35,9 @@ parts = {
 parts["/*SAT*/"] = "{" + ",".join(
     f'"{p.stem}":"data:image/jpeg;base64,{base64.b64encode(p.read_bytes()).decode()}"'
     for p in sorted((root / "data/sat").glob("*.jpg"))) + "}"
+parts["/*LAND*/"] = "{" + ",".join(
+    f'"{p.stem}":"data:image/png;base64,{base64.b64encode(p.read_bytes()).decode()}"'
+    for p in sorted((root / "data/land").glob("*.png"))) + "}"
 page = read("src/page.html")
 for marker in parts:
     assert page.count(marker) == 1, marker

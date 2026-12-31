@@ -224,6 +224,15 @@ function renderPanel() {
   const list = items => { const u = el('ul', 'links'); items.forEach(t => u.appendChild(el('li', null, t))); body.appendChild(u); };
   const crumbs = [['Trinidad', { type: 'island' }]];
 
+  const ground = (key, box, rings) => {
+    const rows = landShare(key, box, rings); if (!rows.length) return;
+    sub('What the ground is');
+    body.appendChild(el('div', 'ground', rows.map(([, c, s]) => `<i style="width:${s * 100}%;background:${c}"></i>`).join('')));
+    body.appendChild(el('ul', 'groundkey', rows.map(([n, c, s]) => `<li style="--c:${c}">${n} <b>${s < .01 ? '<1' : Math.round(s * 100)}%</b></li>`).join('')));
+    const look = el('button', 'opt', cover ? 'Back to the satellite view' : 'See it on the map'); look.type = 'button'; look.id = 'see-land';
+    look.onclick = () => { setBusy(false); setLens(0); setGround(true, !cover); renderPanel(); }; body.appendChild(look);
+    body.appendChild(el('p', 'note', 'From satellite classification at 10 m (ESA WorldCover, 2021), so small yards and single trees can be missed.'));
+  };
   const placeList = (list, limit) => {
     const u = el('div', 'places');
     list.slice(0, limit).forEach(p => {
@@ -282,6 +291,7 @@ function renderPanel() {
     head(info.kicker, info.name, info.mood);
     para(info.text);
     savedSection();
+    ground(t.key, t.field, t.hoods.flatMap(h => h.rings));
     sub('Neighbourhoods by the numbers');
     body.appendChild(metricButtons());
     body.appendChild(rankTable(t));
@@ -306,6 +316,7 @@ function renderPanel() {
     art(i.art, i.color, isle(r.rings, null, i.color));
     head(i.tag, r.name, i.mood); para(i.text);
     body.appendChild(el('dl', 'facts', `<div><dt>Main centre</dt><dd>${i.seat}</dd></div><div><dt>Mapped area</dt><dd>about ${r.area.toLocaleString('en')} km\u00b2</dd></div>`));
+    ground('island', ISLE, r.rings);
     sub('How it connects'); list(i.links);
     const here = SIGHT_ITEMS.filter(s => findArea(REGION_LIST, s.x, s.z) === sel.i);
     if (here.length) { sub('Places here'); body.appendChild(chips(here.map(s => [s.name, { type: 'sight', item: s }]))); }
@@ -316,6 +327,7 @@ function renderPanel() {
     art(i.art, i.color, aerial(h.town.key, h.town.field, h.rings, null, i.color));
     head(i.tag, i.name, i.mood); para(i.text);
     glance(h);
+    ground(h.town.key, h.town.field, h.rings);
     const known = knownFor(h);
     if (known.length) { sub('Known for, going by listings'); list(known.map(([c, n, x]) => `<b>${CAT_INFO[c][0]}</b>: ${n} listed, ${x.toFixed(1)} times the town\u2019s usual share`)); }
     const life = h.town.data.life[i.name] || h.town.data.life[h.id];
@@ -496,9 +508,9 @@ function buildTown(t) {
 /* ---------- ground: satellite picture or painted ---------- */
 let forest = null;
 const groundOfTown = (t, maxTex) => (real && SAT[t.key] ? paintTownReal(t, maxTex) : paintTown(t, maxTex));
-function setGround(next) {
-  if (next === real) return;
-  real = next; SHARED.real.value = next ? 1 : 0; forest.visible = !next;
+function setGround(next, nextCover = false) {
+  if (next === real && nextCover === cover) return;
+  real = next; cover = nextCover; SHARED.real.value = next ? 1 : 0; forest.visible = !next;
   const maxTex = renderer.capabilities.maxTextureSize;
   const swap = (mat, canvas) => { mat.uniforms.paint.value.dispose(); mat.uniforms.paint.value = texture(canvas, false, renderer); };
   swap(isleMat, next && SAT.island ? paintIslandReal(maxTex) : paintIsland(maxTex));

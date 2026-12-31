@@ -202,13 +202,41 @@ function islandLights(maxTex) {
 /* ---------- satellite ground ---------- */
 const SAT = {};
 let real = true;       // satellite ground; the painted ground is one of the Layers styles
-const satReady = Promise.all(Object.entries(JSON.parse(document.getElementById('satdata').textContent)).map(([k, src]) =>
-  new Promise(done => { const i = new Image(); i.onload = () => { SAT[k] = i; done(); }; i.onerror = done; i.src = src; })));
+const LAND = {};       // ESA WorldCover classes, painted in the colours below
+let cover = false;     // land-cover ground instead of the satellite picture
+const LAND_KEY = [['Trees', '#2f6b3a'], ['Built-up', '#c9796a'], ['Grass', '#b4c268'], ['Farm crops', '#e3c15a'], ['Shrubs', '#86964a'],
+  ['Bare ground', '#cbb89a'], ['Water', '#2b7a9e'], ['Mangrove', '#17705c'], ['Marsh', '#62b0a0']];
+const satReady = Promise.all([['satdata', SAT], ['landdata', LAND]].flatMap(([id, into]) => Object.entries(JSON.parse(document.getElementById(id).textContent)).map(([k, src]) =>
+  new Promise(done => { const i = new Image(); i.onload = () => { into[k] = i; done(); }; i.onerror = done; i.src = src; }))));
+const groundPicture = key => (cover && LAND[key]) || SAT[key];
+/* How much of each kind of ground lies inside some outlines, as [name, colour, share]. */
+const landCache = new Map();
+function landShare(key, box, rings) {
+  const img = LAND[key], id = key + JSON.stringify(rings[0].slice(0, 4)) + rings.length;
+  if (!img) return [];
+  if (landCache.has(id)) return landCache.get(id);
+  const c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
+  const g = c.getContext('2d', { willReadFrequently: true });
+  g.beginPath();
+  for (const r of rings) r.forEach(([x, z], i) => g[i ? 'lineTo' : 'moveTo']((x - box.x0) / box.w * c.width, (z - box.y0) / box.d * c.height));
+  g.clip(); g.drawImage(img, 0, 0);
+  const px = g.getImageData(0, 0, c.width, c.height).data, want = LAND_KEY.map(([, h]) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+  const n = want.map(() => 0); let all = 0;
+  for (let k = 0; k < px.length; k += 4) {
+    if (px[k + 3] < 250) continue;
+    let best = 0, gap = 1e9;
+    want.forEach(([r, gr, b], i) => { const d = Math.abs(px[k] - r) + Math.abs(px[k + 1] - gr) + Math.abs(px[k + 2] - b); if (d < gap) { gap = d; best = i; } });
+    n[best]++; all++;
+  }
+  const out = LAND_KEY.map(([name, color], i) => [name, color, n[i] / (all || 1)]).filter(o => o[2] >= .005).sort((a, b) => b[2] - a[2]);
+  landCache.set(id, out);
+  return out;
+}
 
 function paintIslandReal(maxTex) {
   const { c, g } = canvasFor(ISLE, Math.min(PHONE ? 2048 : 4096, maxTex));
   g.imageSmoothingQuality = 'high';
-  g.drawImage(SAT.island, ISLE.x0, ISLE.y0, ISLE.w, ISLE.d);
+  g.drawImage(groundPicture('island'), ISLE.x0, ISLE.y0, ISLE.w, ISLE.d);
   const by = k => ISLAND_ROADS.filter(r => r.c === k).map(r => r.p);
   g.globalAlpha = .55; strokeLines(g, RIVERS, '#4d93a3', .07);
   g.globalAlpha = .7; strokeLines(g, by(1), '#ffe2a8', .07); strokeLines(g, by(0), '#ffb066', .13);
@@ -220,7 +248,7 @@ function paintTownReal(t, maxTex) {
   const { field, coast, areas, streets, waterways, piers } = unpackTown(t);
   const { c, g } = canvasFor(field, Math.min(PHONE ? 2048 : 4096, maxTex));
   g.imageSmoothingQuality = 'high';
-  g.drawImage(SAT[t.key], field.x0, field.y0, field.w, field.d);
+  g.drawImage(groundPicture(t.key), field.x0, field.y0, field.w, field.d);
   g.globalAlpha = .3; fillRings(g, areas.filter(a => a.k === 'green').map(a => a.p), '#5fae3d');
   g.globalAlpha = .6; fillRings(g, areas.filter(a => a.k === 'water').map(a => a.p), '#3f97ab');
   g.globalAlpha = .75; strokeLines(g, waterways, '#4d93a3', .008);

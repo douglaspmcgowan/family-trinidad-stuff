@@ -482,8 +482,9 @@ function renderLayers() {
   box.appendChild(el('h3', null, 'Colour and number each neighbourhood by'));
   const figures = metricButtons(); figures.addEventListener('click', () => renderLayers()); box.appendChild(figures);
   const styles = group('Map style');
-  [['Satellite', 0, true], ['Painted', 0, false], ['Relief', 1], ['Quiet paper', 2]].forEach(([n, i, ground]) =>
-    opt(styles, n, !busyMode && lens === i && (ground === undefined || real === ground), () => { setBusy(false); setLens(i); if (ground !== undefined) setGround(ground); }));
+  [['Satellite', 0, true], ['Land cover', 0, true, true], ['Painted', 0, false], ['Relief', 1], ['Quiet paper', 2]].forEach(([n, i, ground, land = false]) =>
+    opt(styles, n, !busyMode && lens === i && (ground === undefined || (real === ground && cover === land)), () => { setBusy(false); setLens(i); if (ground !== undefined) setGround(ground, land); renderPanel(); }));
+  if (cover) box.appendChild(el('ul', 'groundkey', LAND_KEY.map(([n, c]) => `<li style="--c:${c}">${n}</li>`).join('')));
   opt(styles, 'Busy by the hour', busyMode, () => { setBusy(!busyMode); });
   if (busyMode) {
     opt(styles, dayPlaying ? 'Pause the day' : '\u25b6 Play a day', dayPlaying, () => { dayPlaying = !dayPlaying; targetHour = null; });

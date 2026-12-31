@@ -61,7 +61,7 @@
 <button id="mini" class="card" type="button" aria-label="Overview map: tap to jump" data-chrome></button>
 <div id="tip" role="tooltip"></div>
 <div id="legend" class="card" hidden role="status"><b></b><i></i><span></span><span></span></div>
-<p id="credit">&copy; OpenStreetMap &middot; Overture &middot; Sentinel-2 cloudless by EOX</p>
+<p id="credit">&copy; OpenStreetMap &middot; Overture &middot; Sentinel-2 cloudless by EOX &middot; ESA WorldCover</p>
 <div id="toolbar" class="card" hidden data-chrome><div id="toolmsg" role="status"></div><button id="tool-off" type="button">Done</button></div>
 <div id="layers" class="card" hidden role="dialog" aria-label="Map layers and tools">
   <div class="head"><h2>Ways to look</h2><button id="layers-close" type="button">Close</button></div>
@@ -85,7 +85,7 @@
     <dt>Places</dt><dd>In a town, switch on kinds of place from the row at the top.</dd>
     <dt>Tools</dt><dd>Layers has map styles, routes, walking reach and saved views.</dd>
   </dl>
-  <p>Coastline, streets, buildings and places &copy; OpenStreetMap contributors (ODbL). Elevation from AWS Terrain Tiles (Mapzen, SRTM and others). Satellite ground: Sentinel-2 cloudless (https://cloudless.eox.at) by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016, CC BY 4.0, brightened and sharpened here; 10 m per pixel, so it is soft up close and shows the island as it was then. Some words adapted from Wikipedia (CC BY-SA). Drawn with three.js. Place names and kinds are from OpenStreetMap and the Overture Maps Foundation (from Meta, Microsoft, Foursquare and others; CDLA Permissive 2.0, Apache 2.0, CC0), and some listings may be closed or misplaced; place notes are gathered from public web pages and may be out of date; travel times are estimates. Heights are exaggerated; many building heights are estimated; where mapped buildings are sparse, small illustrative houses line the streets; landmark models are small caricatures, not surveys; neighbourhood edges are approximate; busy-by-hour glows are a typical pattern; traffic, boats and birds are decoration, not live.</p>
+  <p>Coastline, streets, buildings and places &copy; OpenStreetMap contributors (ODbL). Elevation from AWS Terrain Tiles (Mapzen, SRTM and others). Satellite ground: Sentinel-2 cloudless (https://cloudless.eox.at) by EOX IT Services GmbH, contains modified Copernicus Sentinel data 2016, CC BY 4.0, brightened and sharpened here; 10 m per pixel, so it is soft up close and shows the island as it was then. Land cover: &copy; ESA WorldCover project 2021, contains modified Copernicus Sentinel data (2021) processed by the ESA WorldCover consortium, CC BY 4.0, recoloured here. Some words adapted from Wikipedia (CC BY-SA). Drawn with three.js. Place names and kinds are from OpenStreetMap and the Overture Maps Foundation (from Meta, Microsoft, Foursquare and others; CDLA Permissive 2.0, Apache 2.0, CC0), and some listings may be closed or misplaced; place notes are gathered from public web pages and may be out of date; travel times are estimates. Heights are exaggerated; many building heights are estimated; where mapped buildings are sparse, small illustrative houses line the streets; landmark models are small caricatures, not surveys; neighbourhood edges are approximate; busy-by-hour glows are a typical pattern; traffic, boats and birds are decoration, not live.</p>
   <button id="help-close" type="button">Close</button>
 </div>
 <div id="lost" class="card" hidden>The graphics paused. If the map does not come back, reload the page.</div>
@@ -97,6 +97,7 @@
 
 <script type="application/json" id="mapdata">/*DATA*/</script>
 <script type="application/json" id="satdata">/*SAT*/</script>
+<script type="application/json" id="landdata">/*LAND*/</script>
 <script>
 /*THREE*/
 </script>

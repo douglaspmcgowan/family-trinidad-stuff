@@ -63,6 +63,11 @@ const crumbs = p => p.$$eval('#crumbs button', b => b.map(x => x.textContent).jo
   await p.evaluate(() => trinidad.select({ type: 'city', town: 'pos' })); await settle(p);
   ok('a saved place is listed for copying', !!(await p.$('#copy-list')) && (await p.evaluate(() => JSON.parse(localStorage.getItem('trinidad-places')).length)) === 1);
   await p.locator('#panel .chip', { hasText: 'Belmont' }).first().click(); await settle(p);
+  ok('ground breakdown', (await p.$$('#panel .groundkey li')).length >= 2);
+  await p.click('#see-land'); await tick(p);
+  ok('land cover view toggles', /satellite/i.test(await p.textContent('#see-land')));
+  await p.screenshot({ path: out + 'e_land.png' });
+  await p.click('#see-land'); await tick(p);
   ok('hash tracks view', (await p.evaluate(() => location.hash)) === '#hood-belmont');
   await p.keyboard.press('Escape'); await settle(p);
   ok('escape steps out', (await crumbs(p)) === 'Trinidad > Port of Spain', await crumbs(p));
