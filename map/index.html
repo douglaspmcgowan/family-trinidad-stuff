@@ -2798,10 +2798,10 @@ function layout() {
   labels.forEach(l => { l.w = 0; });
 }
 
-let last = 0, frames = 0, slow = 0, spent = 0, ratio = 1, lastLevel = -1, lastHere = '', lastBusy = 0;
+let last = 0, frames = 0, slow = 0, ratio = 1, lastLevel = -1, lastHere = '', lastBusy = 0;
 function frame(now) {
   requestAnimationFrame(frame);
-  const gap = now - last, dt = Math.min(.05, gap / 1000 || .016); last = now;
+  const dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
   const live = still ? 0 : dt;   // the Pause motion button stops everything that moves on its own
   const t = SHARED.time.value += CALM ? live * .25 : live;
   stepFlight(dt); stepTour(dt); stepGlide(1 - Math.exp(-dt * 18));
@@ -2861,13 +2861,8 @@ function frame(now) {
   $('#scale span').textContent = nice < 1 ? nice * 1000 + ' m' : nice + ' km';
 
   // drop resolution if the device cannot keep up
-  if (document.visibilityState === 'visible' && gap > 0) { frames++; spent += gap; if (dt > .034) slow++; }
-  // judged every 120 frames or 3 seconds, so a machine that crawls is helped at once
-  if (frames >= 120 || (spent > 3000 && frames > 2)) {
-    const crawl = spent / frames > 100, floor = crawl ? .75 : 1;
-    if (slow > frames * .6 && ratio > floor) { ratio = crawl ? floor : Math.max(floor, ratio - .25); renderer.setPixelRatio(ratio); layout(); }
-    frames = slow = spent = 0;
-  }
+  if (document.visibilityState === 'visible') { frames++; if (dt > .034) slow++; }
+  if (frames >= 120) { if (slow > 70 && ratio > 1) { ratio = Math.max(1, ratio - .25); renderer.setPixelRatio(ratio); layout(); } frames = slow = 0; }
 }
 
 function wireUI() {
