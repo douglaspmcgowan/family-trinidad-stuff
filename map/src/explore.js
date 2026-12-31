@@ -5,6 +5,7 @@ const CAT_INFO = {
   health: ['Health', '#d62828'], sport: ['Sport', '#2f7de1'], nature: ['Parks', '#2e933c'],
   transport: ['Transport', '#10303a'], money: ['Banks', '#5c7c89'], civic: ['Public services', '#6d6875'],
   history: ['History', '#bc6c25'], stay: ['Hotels', '#c9184a'], industry: ['Industry', '#6c757d'],
+  service: ['Services', '#3d5a80'],
 };
 /* How busy each kind of place usually is, by hour: [from, to, weight]. A typical pattern, not live data. */
 const BUSY = {
@@ -14,6 +15,7 @@ const BUSY = {
   health: [[0, 24, .35], [8, 15, .9]], sport: [[5, 8, .8], [16, 21, 1]], nature: [[5, 8, .9], [8, 16, .3], [16, 19, 1]],
   transport: [[5, 9, 1], [9, 15, .5], [15, 19, 1], [19, 22, .4]], money: [[8, 14, 1]], civic: [[8, 16, .9]],
   history: [[9, 17, .5]], stay: [[0, 9, .7], [9, 18, .35], [18, 24, .8]], industry: [[0, 24, .5], [7, 16, .9]],
+  service: [[8, 17, .8]],
 };
 const busyAt = (cat, h) => BUSY[cat].reduce((m, [a, b, w]) => (h >= a && h < b ? Math.max(m, w) : m), .08);
 

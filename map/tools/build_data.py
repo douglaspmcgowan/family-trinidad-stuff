@@ -46,7 +46,7 @@ TALL = {"downtown": (7, 24), "newtown": (6, 12), "woodbrook": (4, 8), "westmoori
         "sealots": (3, 6), "sfdowntown": (5, 14)}
 # Place categories, in the order the page lists them.
 CATS = ["food", "night", "shop", "culture", "worship", "school", "health", "sport",
-        "nature", "transport", "money", "civic", "history", "stay", "industry"]
+        "nature", "transport", "money", "civic", "history", "stay", "industry", "service"]
 
 def xy(lon, lat):
     return ((lon - LON0) * KX, (LAT0 - lat) * KY)
@@ -278,6 +278,11 @@ OVERTURE = {
     "history": "historic_site",
     "stay": "hotel lodging",
     "industry": "manufacturer",
+    "service": "personal_or_beauty_service personal_care_and_beauty_store wellness_service automotive_service professional_service "
+               "printing_service home_service social_or_community_service corporate_or_business_office real_estate_service "
+               "technical_service animal_or_pet_service b2b_service b2b_industrial_and_machine_service travel_service "
+               "event_or_party_service family_service financial_service tutoring_service wholesaler "
+               "physical_medicine_and_rehabilitation diagnostics_imaging_or_lab_service education",
 }
 OVERTURE = {kind: cat for cat, kinds in OVERTURE.items() for kind in kinds.split()}
 
