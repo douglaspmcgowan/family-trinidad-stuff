@@ -20,6 +20,7 @@ export default async phone => {
   await phone.tap('#handle');
   await phone.sleep(1500);
   await phone.tap('#dock button', 'Layers');
+  await phone.sleep(2000);
   await phone.tap('#layers [data-metric="density"]');
   phone.ok(await has(() => !document.getElementById('legend').hidden), 'neighbourhoods are coloured by a figure');
   await phone.tap('#layers-close');

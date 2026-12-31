@@ -362,7 +362,7 @@ function clouds() {
   group.userData.tick = (dt, t, dist, night) => {
     const o = Math.max(0, Math.min(1, (dist - 30) / 70)) * .5;
     group.visible = o > .01;
-    for (const s of list) { s.position.x += dt * .35; if (s.position.x > 100) s.position.x = -100; s.material.opacity = o * (1 - night * .7); }
+    for (const s of list) { s.position.x += dt * .35; if (s.position.x > 100) s.position.x = -100; s.material.opacity = o * (1 - night * .7) * (1 - .45 * SHARED.real.value); }
   };
   return group;
 }

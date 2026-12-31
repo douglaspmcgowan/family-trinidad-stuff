@@ -75,7 +75,7 @@ button{cursor:pointer}
 .rank{margin-top:8px}
 .rank thead th{font-size:12px;color:var(--ink-soft)}
 .rank tbody th button{border:0;background:none;padding:4px 0;text-align:left;text-decoration:underline;text-underline-offset:3px}
-#legend{position:fixed;left:50%;top:max(12px,env(safe-area-inset-top));transform:translateX(-50%);z-index:6;display:grid;grid-template-columns:auto auto;gap:3px 12px;padding:8px 14px;font-size:13px;min-width:220px;pointer-events:none}
+#legend{position:fixed;left:max(12px,env(safe-area-inset-left));bottom:calc(var(--dockh,190px) + 24px);z-index:6;display:grid;grid-template-columns:auto auto;gap:3px 12px;padding:8px 14px;font-size:13px;min-width:220px;pointer-events:none}
 #legend b{grid-column:1/-1;text-align:center}
 #legend i{grid-column:1/-1;height:8px;border-radius:99px;background:linear-gradient(90deg,#fff3c4,#fdbf6f,#f4733f,#c2244a,#5c1a6b)}
 #legend span:last-child{text-align:right}
@@ -295,7 +295,9 @@ body.still *,body.still *::before,body.still *::after{animation-play-state:pause
 .lb.hood[data-n]::after{content:attr(data-n);background:var(--ink);color:var(--paper);border-radius:99px;padding:0 7px;margin-left:2px;font:700 14px var(--body);position:static;border:0;animation:none}
 
 @media (prefers-reduced-motion:reduce){#panel-body>*,.art canvas,.barrow i,.glance div::after{animation:none}}
-@media (max-width:760px){#legend{top:auto;bottom:calc(var(--dockh,130px) + 62px)}#credit{left:8px;right:auto;bottom:auto;top:auto;display:none}.glance dd{font-size:17px}}
+@media (max-width:760px){#legend{left:50%;transform:translateX(-50%);bottom:calc(var(--dockh,130px) + 62px)}
+.art canvas{max-height:26vh;object-fit:cover}
+body:has(#panel:not(.closed)) #tools{opacity:0;pointer-events:none}#credit{left:8px;right:auto;bottom:auto;top:auto;display:none}.glance dd{font-size:17px}}
 
 </style>
 </head>
@@ -1492,7 +1494,7 @@ function clouds() {
   group.userData.tick = (dt, t, dist, night) => {
     const o = Math.max(0, Math.min(1, (dist - 30) / 70)) * .5;
     group.visible = o > .01;
-    for (const s of list) { s.position.x += dt * .35; if (s.position.x > 100) s.position.x = -100; s.material.opacity = o * (1 - night * .7); }
+    for (const s of list) { s.position.x += dt * .35; if (s.position.x > 100) s.position.x = -100; s.material.opacity = o * (1 - night * .7) * (1 - .45 * SHARED.real.value); }
   };
   return group;
 }
