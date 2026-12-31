@@ -297,7 +297,7 @@ def overture(key):
     for f in sorted(features, key=lambda f: -(f["properties"].get("confidence") or 0)):
         p = f["properties"]
         cat, name = OVERTURE.get(p.get("basic_category")), (p.get("names") or {}).get("primary")
-        if cat and name and 2 < len(name) <= 60 and (p.get("confidence") or 0) >= least:
+        if cat and name and '\ufffd' not in name and 2 < len(name) <= 60 and (p.get("confidence") or 0) >= least:
             out.append((cat, name.strip(), *xy(*f["geometry"]["coordinates"])))
     return out
 
